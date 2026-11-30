@@ -4,45 +4,59 @@ import {
   INQUIRY_NEXT_URL,
   INQUIRY_SUBJECT
 } from '../lib/contact-form';
+
+interface Props {
+  /**
+   * Distinguishes a second or third form on the same page.
+   * Empty keeps the original contact-* ids used by in-page links.
+   */
+  instance?: string;
+}
+
+const { instance = '' } = Astro.props;
+const prefix = instance ? `${instance}-` : '';
+const domId = (name: string) => `${prefix}${name}`;
 ---
 
 <form
-  id="contact-form"
+  id={domId('contact-form')}
+  data-inquiry-form
   class="mt-6 rounded-xl border border-gray-200 bg-white p-4 text-left sm:p-6"
   action={FORM_SUBMIT_ENDPOINT}
   method="POST"
   accept-charset="UTF-8"
-  aria-describedby="contact-form-note"
+  aria-describedby={domId('contact-form-note')}
 >
   <h2 class="text-xl font-bold text-gray-900">ご相談フォーム</h2>
-  <p id="contact-form-note" class="mt-2 text-sm leading-relaxed text-gray-600">
+  <p id={domId('contact-form-note')} class="mt-2 text-sm leading-relaxed text-gray-600">
     お名前、電話番号、メールアドレス、郵便番号、相談内容はすべて必須です。メールアドレスは返信先、郵便番号は出張エリアの確認に使います。
   </p>
 
-  <div id="contact-status" class="sr-only" aria-live="polite"></div>
+  <div id={domId('contact-status')} data-inquiry-part="status" class="sr-only" aria-live="polite"></div>
 
-  <div id="contact-success" class="mt-6 rounded-xl border border-primary/40 bg-primary/10 p-4" hidden>
+  <div id={domId('contact-success')} data-inquiry-part="success" class="mt-6 rounded-xl border border-primary/40 bg-primary/10 p-4" hidden>
     <h2 tabindex="-1" class="text-lg font-bold text-gray-900 outline-none">送信を受け付けました</h2>
     <p class="mt-2 text-sm leading-relaxed text-gray-700">
       担当者よりご連絡いたします。しばらくお待ちください。お急ぎの場合は、このページのお電話またはLINEをご利用ください。
     </p>
   </div>
 
-  <div id="contact-fields">
+  <div id={domId('contact-fields')} data-inquiry-part="fields">
     <input type="hidden" name="_subject" value={INQUIRY_SUBJECT} />
     <input type="hidden" name="_next" value={INQUIRY_NEXT_URL} />
     <div aria-hidden="true" style="display:none">
-      <label for="contact-honey">Leave blank</label>
-      <input id="contact-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" value="" />
+      <label for={domId('contact-honey')}>Leave blank</label>
+      <input id={domId('contact-honey')} type="text" name="_honey" tabindex="-1" autocomplete="off" value="" />
     </div>
 
     <div class="mt-5">
-      <label for="contact-name" class="block text-sm font-bold text-gray-900">
+      <label for={domId('contact-name')} class="block text-sm font-bold text-gray-900">
         お名前
         <span class="ml-1.5 inline-flex items-center rounded bg-cta-red px-1.5 py-0.5 align-middle text-[10px] font-bold leading-none text-white">必須</span>
       </label>
       <input
-        id="contact-name"
+        id={domId('contact-name')}
+        data-inquiry-field="name"
         name="お名前"
         type="text"
         required
@@ -51,16 +65,17 @@ import {
         placeholder="山田 太郎"
         class="mt-1 w-full min-h-12 rounded-lg border border-gray-300 px-3 py-3 text-[16px] text-gray-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900"
       />
-      <p id="contact-name-error" class="mt-1 text-sm font-bold text-cta-red" role="alert"></p>
+      <p id={domId('contact-name-error')} data-inquiry-error-for="name" class="mt-1 text-sm font-bold text-cta-red" role="alert"></p>
     </div>
 
     <div class="mt-4">
-      <label for="contact-phone" class="block text-sm font-bold text-gray-900">
+      <label for={domId('contact-phone')} class="block text-sm font-bold text-gray-900">
         電話番号
         <span class="ml-1.5 inline-flex items-center rounded bg-cta-red px-1.5 py-0.5 align-middle text-[10px] font-bold leading-none text-white">必須</span>
       </label>
       <input
-        id="contact-phone"
+        id={domId('contact-phone')}
+        data-inquiry-field="phone"
         name="電話番号"
         type="tel"
         inputmode="tel"
@@ -70,22 +85,23 @@ import {
         placeholder="070-8428-0866"
         pattern="0[0-9-]{9,15}"
         title="先頭の0を残した数字とハイフンで入力してください"
-        aria-describedby="contact-phone-hint"
+        aria-describedby={domId('contact-phone-hint')}
         class="mt-1 w-full min-h-12 rounded-lg border border-gray-300 px-3 py-3 text-[16px] text-gray-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900"
       />
-      <p id="contact-phone-hint" class="mt-1 text-xs leading-relaxed text-gray-600">
+      <p id={domId('contact-phone-hint')} data-inquiry-hint-for="phone" class="mt-1 text-xs leading-relaxed text-gray-600">
         先頭の0はそのまま残ります。ハイフンあり（070-8428-0866）でも送信できます。
       </p>
-      <p id="contact-phone-error" class="mt-1 text-sm font-bold text-cta-red" role="alert"></p>
+      <p id={domId('contact-phone-error')} data-inquiry-error-for="phone" class="mt-1 text-sm font-bold text-cta-red" role="alert"></p>
     </div>
 
     <div class="mt-4">
-      <label for="contact-email" class="block text-sm font-bold text-gray-900">
+      <label for={domId('contact-email')} class="block text-sm font-bold text-gray-900">
         メールアドレス
         <span class="ml-1.5 inline-flex items-center rounded bg-cta-red px-1.5 py-0.5 align-middle text-[10px] font-bold leading-none text-white">必須</span>
       </label>
       <input
-        id="contact-email"
+        id={domId('contact-email')}
+        data-inquiry-field="email"
         name="メールアドレス"
         type="email"
         inputmode="email"
@@ -94,22 +110,23 @@ import {
         autocomplete="email"
         placeholder="taro@example.com"
         title="返信先のメールアドレスを入力してください"
-        aria-describedby="contact-email-hint"
+        aria-describedby={domId('contact-email-hint')}
         class="mt-1 w-full min-h-12 rounded-lg border border-gray-300 px-3 py-3 text-[16px] text-gray-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900"
       />
-      <p id="contact-email-hint" class="mt-1 text-xs leading-relaxed text-gray-600">
+      <p id={domId('contact-email-hint')} data-inquiry-hint-for="email" class="mt-1 text-xs leading-relaxed text-gray-600">
         返信はこのアドレスに送ります。届かないアドレスだと、ご連絡できません。
       </p>
-      <p id="contact-email-error" class="mt-1 text-sm font-bold text-cta-red" role="alert"></p>
+      <p id={domId('contact-email-error')} data-inquiry-error-for="email" class="mt-1 text-sm font-bold text-cta-red" role="alert"></p>
     </div>
 
     <div class="mt-4">
-      <label for="contact-postal" class="block text-sm font-bold text-gray-900">
+      <label for={domId('contact-postal')} class="block text-sm font-bold text-gray-900">
         郵便番号
         <span class="ml-1.5 inline-flex items-center rounded bg-cta-red px-1.5 py-0.5 align-middle text-[10px] font-bold leading-none text-white">必須</span>
       </label>
       <input
-        id="contact-postal"
+        id={domId('contact-postal')}
+        data-inquiry-field="postalCode"
         name="郵便番号"
         type="text"
         inputmode="numeric"
@@ -119,22 +136,23 @@ import {
         placeholder="001-0000"
         pattern="[0-9]{3}-?[0-9]{4}"
         title="先頭の0を残した7桁で入力してください"
-        aria-describedby="contact-postal-hint"
+        aria-describedby={domId('contact-postal-hint')}
         class="mt-1 w-full min-h-12 rounded-lg border border-gray-300 px-3 py-3 text-[16px] text-gray-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900"
       />
-      <p id="contact-postal-hint" class="mt-1 text-xs leading-relaxed text-gray-600">
+      <p id={domId('contact-postal-hint')} data-inquiry-hint-for="postalCode" class="mt-1 text-xs leading-relaxed text-gray-600">
         先頭の0はそのまま残ります。ハイフンあり（001-0000）でも送信できます。
       </p>
-      <p id="contact-postal-error" class="mt-1 text-sm font-bold text-cta-red" role="alert"></p>
+      <p id={domId('contact-postal-error')} data-inquiry-error-for="postalCode" class="mt-1 text-sm font-bold text-cta-red" role="alert"></p>
     </div>
 
     <div class="mt-4">
-      <label for="contact-message" class="block text-sm font-bold text-gray-900">
+      <label for={domId('contact-message')} class="block text-sm font-bold text-gray-900">
         相談内容
         <span class="ml-1.5 inline-flex items-center rounded bg-cta-red px-1.5 py-0.5 align-middle text-[10px] font-bold leading-none text-white">必須</span>
       </label>
       <textarea
-        id="contact-message"
+        id={domId('contact-message')}
+        data-inquiry-field="message"
         name="相談内容"
         required
         maxlength="2000"
@@ -142,20 +160,22 @@ import {
         placeholder="車種、汚れの場所、希望日など"
         class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-3 text-[16px] leading-relaxed text-gray-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900"
       ></textarea>
-      <p id="contact-message-error" class="mt-1 text-sm font-bold text-cta-red" role="alert"></p>
+      <p id={domId('contact-message-error')} data-inquiry-error-for="message" class="mt-1 text-sm font-bold text-cta-red" role="alert"></p>
     </div>
 
-    <p id="contact-form-error" class="mt-4 text-sm font-bold text-cta-red" role="alert" hidden></p>
+    <p id={domId('contact-form-error')} data-inquiry-part="error" class="mt-4 text-sm font-bold text-cta-red" role="alert" hidden></p>
 
     <button
-      id="contact-submit"
+      id={domId('contact-submit')}
+      data-inquiry-part="submit"
       type="submit"
       class="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-gray-900 px-6 py-3 text-base font-bold text-white hover:bg-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900 disabled:cursor-not-allowed disabled:opacity-60"
     >
       送信する
     </button>
     <button
-      id="contact-native-submit"
+      id={domId('contact-native-submit')}
+      data-inquiry-part="native"
       type="submit"
       data-native-submit="true"
       hidden
