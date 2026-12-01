@@ -1,6 +1,7 @@
 ---
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
+import SizedImage from './SizedImage.astro';
 import AntimicrobialCampaignBanner from './AntimicrobialCampaignBanner.astro';
 import ContactInquiryForm from './ContactInquiryForm.astro';
 import CtaBundle from './CtaBundle.astro';
@@ -703,7 +704,22 @@ DIYは軽度向きで深部汚れは限界`}
         <p class="mt-2">
           店舗は<strong>作業場所・乾燥ラインが固定</strong>されている分、大型パーツを外して洗うような工程に強い場合があります。一方で、往復の手間・代車・預け期間が負担になる方には、出張が向きます。
         </p>
-        <img src="/hikakutenpo.jpg" alt="車内清掃の比較イメージ" class="mt-4 w-full rounded-xl border border-gray-200" loading="lazy" />
+        <picture class="mt-4 block w-full">
+          <source
+            type="image/webp"
+            srcset="/hikakutenpo-800.webp 800w, /hikakutenpo.webp 1040w"
+            sizes="(min-width: 1040px) 1040px, calc(100vw - 3rem)"
+          />
+          <img
+            src="/hikakutenpo.jpg"
+            alt="車内清掃の比較イメージ"
+            width="1040"
+            height="1024"
+            class="w-full rounded-xl border border-gray-200"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
       </div>
       <div>
         <h3 class="text-lg font-bold text-gray-900">自分で掃除（DIY）との違い（いつプロを頼るべきか）</h3>
@@ -824,7 +840,13 @@ DIYは軽度向きで深部汚れは限界`}
     <div class="mt-6 space-y-6">
       {surveyItems.map((item) => (
         <div class="bg-white rounded-2xl overflow-hidden shadow">
-          <Image src={item.image} alt={item.alt} class="w-full h-auto" />
+          <SizedImage
+            src={item.image}
+            alt={item.alt}
+            displayWidth={1104}
+            sizes="(min-width: 72rem) 1104px, calc(100vw - 3rem)"
+            class="w-full h-auto"
+          />
           <div class="p-4 text-sm leading-relaxed bg-gray-50">{item.text}</div>
         </div>
       ))}
@@ -833,14 +855,26 @@ DIYは軽度向きで深部汚れは限界`}
     <div class="mt-10 grid gap-4 md:grid-cols-2">
       {voiceGallery.map((item) => (
         <figure class="bg-white rounded-xl overflow-hidden shadow border border-gray-100">
-          <Image src={item.image} alt={item.caption} class="w-full h-auto" loading="lazy" />
+          <SizedImage
+            src={item.image}
+            alt={item.caption}
+            displayWidth={720}
+            sizes="(min-width: 72rem) 544px, (min-width: 48rem) calc((100vw - 3rem - 1rem) / 2), calc(100vw - 3rem)"
+            class="w-full h-auto"
+          />
           <figcaption class="p-3 text-sm font-semibold text-center text-gray-800 leading-snug">{item.caption}</figcaption>
         </figure>
       ))}
     </div>
 
     <figure class="mt-10 bg-white rounded-2xl overflow-hidden shadow">
-      <Image src={voice11} alt="O様 ホンダ 軽四 2025年 9月 助手席シートとマットがキレイになって、大感激頂きました。" class="w-full h-auto" />
+      <SizedImage
+        src={voice11}
+        alt="O様 ホンダ 軽四 2025年 9月 助手席シートとマットがキレイになって、大感激頂きました。"
+        displayWidth={1104}
+        sizes="(min-width: 72rem) 1104px, calc(100vw - 3rem)"
+        class="w-full h-auto"
+      />
       <figcaption class="p-4 text-sm">O様 ホンダ 軽四 2025年 9月 助手席シートとマットがキレイになって、大感激頂きました。</figcaption>
     </figure>
   </div>

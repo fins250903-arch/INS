@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import SizedImage from './SizedImage.astro';
 import voice01 from '../assets/images/202604-724x1024.jpg';
 import voice02 from '../assets/images/202603-724x1024.jpg';
 import voice03 from '../assets/images/202602-scaled.jpg';
@@ -35,7 +36,13 @@ const surveyVoices = [
     <div class="space-y-8 mb-16 max-w-3xl mx-auto">
       {surveyVoices.map((v) => (
         <figure class="bg-white rounded-2xl overflow-hidden shadow border border-gray-100">
-          <Image src={v.image} alt={`${v.title}のお客様の声`} class="w-full h-auto" loading="lazy" />
+          <SizedImage
+            src={v.image}
+            alt={`${v.title}のお客様の声`}
+            displayWidth={768}
+            sizes="(min-width: 48rem) 768px, calc(100vw - 2rem)"
+            class="w-full h-auto"
+          />
           <figcaption class="p-4 sm:p-6 text-sm sm:text-base leading-relaxed text-gray-800">
             <span class="font-bold text-primary">{v.title}</span>
             <span class="block mt-2">{v.body}</span>
