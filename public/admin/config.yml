@@ -12,7 +12,7 @@ local_backend: false
 
 site_url: https://insbs.net
 display_url: https://insbs.net
-logo_url: https://insbs.net/favicon.png
+logo_url: https://insbs.net/logo.jpg
 
 media_folder: public/blog-images
 public_folder: /blog-images
