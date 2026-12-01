@@ -16,8 +16,13 @@ import {
   emergencyVomitSteps,
   insuranceMatrixNote,
   insuranceMatrixRows,
+  keroseneBenefitLine,
+  keroseneDiyConclusion,
+  keroseneImmediateExtra,
   kerosenePriceNote,
+  keroseneSmellConclusion,
   LP_FV_BASE_PRICE_LINE,
+  osakaKeroseneFaqs,
   vomitPriceNote
 } from '../../data/lp-aio-content';
 import regionLpsMain from '../../data/region-lp.json';
@@ -127,8 +132,10 @@ const osakaSibling = isOsakaVomit
   : { href: '/osaka/shanai-outo/', label: '大阪の車内で嘔吐 清掃' };
 
 const pricingNotes = pricingNotesForRegion(regionSlug);
+const keroseneGuideFaqs = osakaKeroseneFaqs();
 const faqs = collapseNearDuplicateFaqs(
   [
+    ...(isOsakaKerosene ? keroseneGuideFaqs : []),
     ...(keyword.faqs ?? []).map((faq) => ({
       q: fillKeywordCopy(faq.q, regionName, regionFull),
       a: fillKeywordCopy(faq.a, regionName, regionFull)
@@ -270,7 +277,7 @@ const flowSteps = [
             </div>
             
             <!-- FV内CTAボタン -->
-            <div class="mt-8 flex flex-col sm:flex-row gap-4 max-w-xl">
+            <div class:list={['mt-8 flex max-w-xl gap-4', isOsakaKerosene ? 'flex-col' : 'flex-col sm:flex-row']}>
               <a href="tel:070-8428-0866" class="flex items-center justify-center gap-2 font-bold text-base px-6 py-4 rounded-xl shadow-lg transition-transform hover:-translate-y-0.5 bg-gradient-to-r from-amber-500 to-orange-600 text-white">
                 <span class="text-lg">📞</span>{fv.ctaPhone}
               </a>
@@ -278,6 +285,12 @@ const flowSteps = [
                 <span class="text-lg">💬</span>{fv.ctaLine}
               </a>
             </div>
+            {isOsakaKerosene && (
+              <div class="mt-6 max-w-xl rounded-2xl bg-white p-4 text-slate-900 shadow-lg sm:p-5">
+                <p class="text-sm font-bold leading-relaxed sm:text-base">{keroseneBenefitLine}</p>
+                <ContactInquiryForm instance="fv" />
+              </div>
+            )}
           </div>
         </div>
       </div>
@@ -346,8 +359,40 @@ const flowSteps = [
           <ol class="mt-4 list-decimal list-inside space-y-2 text-sm text-gray-700 leading-relaxed">
             {emergencyKeroseneSteps.map((step) => <li>{step}</li>)}
           </ol>
+          <p class="mt-4 text-sm font-bold leading-relaxed text-gray-900">{keroseneImmediateExtra}</p>
+          <details class="mt-3 rounded-xl border border-red-200 bg-white px-4 py-3">
+            <summary class="min-h-11 cursor-pointer text-sm font-bold text-gray-900">こぼした直後の詳しい手順</summary>
+            <p class="mt-3 text-sm leading-relaxed text-gray-700">{keroseneGuideFaqs[0].a}</p>
+          </details>
           <p class="mt-4 text-sm font-bold leading-relaxed text-gray-900">{kerosenePriceNote}</p>
           <p class="mt-3 text-sm text-gray-700">※灯油、ネコのおしっこニオイは、完全に除去できない場合があります。</p>
+        </div>
+      </section>
+    )}
+
+    {isOsakaKerosene && (
+      <section class="border-b border-slate-200 bg-white py-10" aria-labelledby="heading-kerosene-smell">
+        <div class="mx-auto max-w-6xl px-6">
+          <h2 id="heading-kerosene-smell" class="text-xl font-bold text-gray-900 sm:text-2xl">灯油の臭いが残る理由</h2>
+          <p class="mt-3 text-sm font-bold leading-relaxed text-gray-900 sm:text-base">{keroseneSmellConclusion}</p>
+          <details class="mt-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
+            <summary class="min-h-11 cursor-pointer text-sm font-bold text-gray-900">臭いが残る理由の詳細</summary>
+            <p class="mt-3 text-sm leading-relaxed text-gray-700">{keroseneGuideFaqs[1].a}</p>
+          </details>
+        </div>
+      </section>
+    )}
+
+    {isOsakaKerosene && (
+      <section class="border-b border-slate-200 bg-white py-10" aria-labelledby="heading-kerosene-diy">
+        <div class="mx-auto max-w-6xl px-6">
+          <h2 id="heading-kerosene-diy" class="text-xl font-bold text-gray-900 sm:text-2xl">自分で落とせる？業者に頼む目安</h2>
+          <p class="mt-3 text-sm font-bold leading-relaxed text-gray-900 sm:text-base">{keroseneDiyConclusion}</p>
+          <p class="mt-3 text-sm font-bold leading-relaxed text-gray-900">{kerosenePriceNote}</p>
+          <details class="mt-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
+            <summary class="min-h-11 cursor-pointer text-sm font-bold text-gray-900">自分で落とす場合と業者の目安</summary>
+            <p class="mt-3 text-sm leading-relaxed text-gray-700">{keroseneGuideFaqs[2].a}</p>
+          </details>
         </div>
       </section>
     )}
@@ -512,6 +557,9 @@ const flowSteps = [
     <!-- 中間緊急CTA -->
     <section class="py-12 bg-amber-50">
       <div class="max-w-4xl mx-auto px-6">
+        {isOsakaKerosene && (
+          <p class="mb-4 text-center text-base font-bold text-slate-900">{keroseneBenefitLine}</p>
+        )}
         <div class="text-center font-bold space-y-3">
           <p class="text-lg text-slate-800">「駐車スペースが狭い」「電源がない」という場合も近隣で対応可能です</p>
           <p class="text-base text-gray-600">※車両保険・個人賠償責任保険が適用可能なトラブルもございます。お気軽にご相談ください。</p>
@@ -885,10 +933,27 @@ const flowSteps = [
         </ul>
       </div>
     </section>
+
+    {isOsakaKerosene && (
+      <section class="border-t border-amber-200 bg-amber-50 py-12" aria-label="灯油こぼしの相談">
+        <div class="mx-auto max-w-4xl px-6">
+          <p class="text-center text-base font-bold text-slate-900">{keroseneBenefitLine}</p>
+          <CtaBundle
+            attention="＼ 灯油こぼしも　ニオイ徹底洗浄 ／"
+            benefitBadge="緊急対応"
+            benefitHighlight="見積無料・立会不要"
+            buttonMain="電話で相談"
+          />
+          <div class="mx-auto max-w-xl">
+            <ContactInquiryForm instance="foot" />
+          </div>
+        </div>
+      </section>
+    )}
   </main>
   
   <Footer regionFull={regionFull} regionName={regionName} />
-  <FloatingCTA />
+  <FloatingCTA phoneLabel={isOsakaKerosene ? '灯油の緊急' : undefined} />
 </Layout>
 
 <style>

@@ -18,6 +18,8 @@ draft: false
 - 最安だけだと奥染みは再発しやすい
 - 完全除去が難しい汚れ（灯油・猫尿）は先に説明がある店が安心
 
+<p style="margin:0.75rem 0 0;font-size:1rem;line-height:1.7;color:#111827;">嘔吐・ゲロと灯油の手順と料金は、<a href="/osaka/shanai-outo/" style="color:#9a3412;font-weight:800;text-decoration:underline;text-underline-offset:0.15em;">車の嘔吐・ゲロ清掃（大阪）の詳細と料金</a>と<a href="/osaka/touyu-kobosi/" style="color:#9a3412;font-weight:800;text-decoration:underline;text-underline-offset:0.15em;">車内の灯油こぼし清掃（大阪）の詳細</a>です。</p>
+
 [大阪府の出張・店舗持込・自分で掃除の比較](/osaka/#heading-compare-outreach)もあわせて確認できます。
 
 - [出張車内清掃の料金表](/osaka/#heading-pricing)
@@ -54,6 +56,20 @@ draft: false
 [KeePer LABO](https://keeperlabo.jp/)などガソリンスタンド系の車内清掃は、マットや内窓、軽い汚れの定期ケアに入りやすい。メニュー詳細は[キーパーLABOの車内清掃ページ](https://keeperlabo.jp/service/cleaning/)、近隣店舗は[キーパーLABO店舗検索](https://keeperlabo.jp/shop/)から探せる。洗車やコーティングと同日に済ませられるのも魅力。ただシートの芯まで染みた嘔吐や、灯油、定着したタバコ臭を根本まで、となると専門の出張洗浄の方が現実的なことが多い。安い＝全部同じ、ではない。
 
 ## トラブル汚れを丁寧に終わらせたいなら専門出張
+
+### 嘔吐・ゲロ
+
+<div style="margin:1rem 0;border:2px solid #d97706;background:#fffbeb;border-radius:12px;padding:16px;">
+  <p style="margin:0 0 12px;font-size:0.95rem;font-weight:700;color:#111827;">車内の嘔吐・ゲロ清掃</p>
+  <a href="/osaka/shanai-outo/" style="display:flex;align-items:center;justify-content:center;min-height:48px;padding:12px 16px;border-radius:12px;background:#b45309;color:#ffffff;font-weight:800;text-decoration:none;text-align:center;line-height:1.45;">車の嘔吐・ゲロ清掃（大阪）の詳細と料金</a>
+</div>
+
+### 灯油
+
+<div style="margin:1rem 0;border:2px solid #b45309;background:#fff7ed;border-radius:12px;padding:16px;">
+  <p style="margin:0 0 12px;font-size:0.95rem;font-weight:700;color:#111827;">車内の灯油こぼし清掃</p>
+  <a href="/osaka/touyu-kobosi/" style="display:flex;align-items:center;justify-content:center;min-height:48px;padding:12px 16px;border-radius:12px;background:#9a3412;color:#ffffff;font-weight:800;text-decoration:none;text-align:center;line-height:1.45;">車内の灯油こぼし清掃（大阪）の詳細</a>
+</div>
 
 嘔吐やおもらし、ペット粗相、雨の日だけ蒸し返す臭い。そういう相談が、[アイエヌエスINS](/osaka/)には多い。温水吸引で繊維の奥から濁った水を吸い上げ、必要ならオゾンも足す。365日受け付けて、立会いなしでも駐車場で完結できる。最安でサッと済ませたいだけなら、料金重視の店の方が合う場合もある。それでも「乗ると気持ち悪い」を終わらせたいなら、専門店の意味が出てくる。
 
