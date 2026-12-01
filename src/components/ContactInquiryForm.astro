@@ -29,7 +29,7 @@ const domId = (name: string) => `${prefix}${name}`;
 >
   <h2 class="text-xl font-bold text-gray-900">ご相談フォーム</h2>
   <p id={domId('contact-form-note')} class="mt-2 text-sm leading-relaxed text-gray-600">
-    お名前、電話番号、メールアドレス、郵便番号、相談内容はすべて必須です。メールアドレスは返信先、郵便番号は出張エリアの確認に使います。
+    お名前と相談内容は必須です。電話番号かメールアドレスは、どちらか一方で大丈夫です。メールアドレスは返信先、郵便番号（任意）は出張エリアの確認に使います。
   </p>
 
   <div id={domId('contact-status')} data-inquiry-part="status" class="sr-only" aria-live="polite"></div>
@@ -71,7 +71,7 @@ const domId = (name: string) => `${prefix}${name}`;
     <div class="mt-4">
       <label for={domId('contact-phone')} class="block text-sm font-bold text-gray-900">
         電話番号
-        <span class="ml-1.5 inline-flex items-center rounded bg-cta-red px-1.5 py-0.5 align-middle text-[10px] font-bold leading-none text-white">必須</span>
+        <span class="ml-1.5 text-xs font-normal text-gray-600">電話かメールのどちらか一方でOK</span>
       </label>
       <input
         id={domId('contact-phone')}
@@ -79,17 +79,16 @@ const domId = (name: string) => `${prefix}${name}`;
         name="電話番号"
         type="tel"
         inputmode="tel"
-        required
         maxlength="16"
         autocomplete="tel"
-        placeholder="070-8428-0866"
+        placeholder="090-1234-5678"
         pattern="0[0-9-]{9,15}"
         title="先頭の0を残した数字とハイフンで入力してください"
         aria-describedby={domId('contact-phone-hint')}
         class="mt-1 w-full min-h-12 rounded-lg border border-gray-300 px-3 py-3 text-[16px] text-gray-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900"
       />
       <p id={domId('contact-phone-hint')} data-inquiry-hint-for="phone" class="mt-1 text-xs leading-relaxed text-gray-600">
-        先頭の0はそのまま残ります。ハイフンあり（070-8428-0866）でも送信できます。
+        先頭の0はそのまま残ります。ハイフンあり（090-1234-5678）でも送信できます。
       </p>
       <p id={domId('contact-phone-error')} data-inquiry-error-for="phone" class="mt-1 text-sm font-bold text-cta-red" role="alert"></p>
     </div>
@@ -97,7 +96,7 @@ const domId = (name: string) => `${prefix}${name}`;
     <div class="mt-4">
       <label for={domId('contact-email')} class="block text-sm font-bold text-gray-900">
         メールアドレス
-        <span class="ml-1.5 inline-flex items-center rounded bg-cta-red px-1.5 py-0.5 align-middle text-[10px] font-bold leading-none text-white">必須</span>
+        <span class="ml-1.5 text-xs font-normal text-gray-600">電話かメールのどちらか一方でOK</span>
       </label>
       <input
         id={domId('contact-email')}
@@ -105,10 +104,9 @@ const domId = (name: string) => `${prefix}${name}`;
         name="メールアドレス"
         type="email"
         inputmode="email"
-        required
         maxlength="254"
         autocomplete="email"
-        placeholder="taro@example.com"
+        placeholder="example@mail.com"
         title="返信先のメールアドレスを入力してください"
         aria-describedby={domId('contact-email-hint')}
         class="mt-1 w-full min-h-12 rounded-lg border border-gray-300 px-3 py-3 text-[16px] text-gray-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900"
@@ -121,8 +119,7 @@ const domId = (name: string) => `${prefix}${name}`;
 
     <div class="mt-4">
       <label for={domId('contact-postal')} class="block text-sm font-bold text-gray-900">
-        郵便番号
-        <span class="ml-1.5 inline-flex items-center rounded bg-cta-red px-1.5 py-0.5 align-middle text-[10px] font-bold leading-none text-white">必須</span>
+        郵便番号（任意）
       </label>
       <input
         id={domId('contact-postal')}
@@ -130,17 +127,16 @@ const domId = (name: string) => `${prefix}${name}`;
         name="郵便番号"
         type="text"
         inputmode="numeric"
-        required
         maxlength="8"
         autocomplete="postal-code"
-        placeholder="001-0000"
+        placeholder="530-0001"
         pattern="[0-9]{3}-?[0-9]{4}"
         title="先頭の0を残した7桁で入力してください"
         aria-describedby={domId('contact-postal-hint')}
         class="mt-1 w-full min-h-12 rounded-lg border border-gray-300 px-3 py-3 text-[16px] text-gray-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900"
       />
       <p id={domId('contact-postal-hint')} data-inquiry-hint-for="postalCode" class="mt-1 text-xs leading-relaxed text-gray-600">
-        先頭の0はそのまま残ります。ハイフンあり（001-0000）でも送信できます。
+        未入力でも送信できます。入力する場合、先頭の0はそのまま残ります。ハイフンあり（530-0001）でも送信できます。
       </p>
       <p id={domId('contact-postal-error')} data-inquiry-error-for="postalCode" class="mt-1 text-sm font-bold text-cta-red" role="alert"></p>
     </div>

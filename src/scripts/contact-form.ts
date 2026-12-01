@@ -26,6 +26,10 @@ function readInput(form: HTMLFormElement): InquiryInput {
 
 function syncReplyTo(form: HTMLFormElement, email: string): void {
   let field = form.querySelector('input[name="_replyto"]');
+  if (!email) {
+    if (field instanceof HTMLInputElement) field.remove();
+    return;
+  }
   if (!(field instanceof HTMLInputElement)) {
     field = form.ownerDocument.createElement('input');
     field.type = 'hidden';
@@ -92,6 +96,11 @@ function bindOneContactForm(form: HTMLFormElement): void {
     const target = event.target;
     if (!(target instanceof HTMLElement)) return;
     const key = target.getAttribute('data-inquiry-field');
+    if (key === 'phone' || key === 'email') {
+      setFieldError(form, 'phone', undefined);
+      setFieldError(form, 'email', undefined);
+      return;
+    }
     if (key && FIELD_KEYS.includes(key as InquiryFieldKey)) {
       setFieldError(form, key as InquiryFieldKey, undefined);
     }
