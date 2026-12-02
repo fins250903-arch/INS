@@ -1,6 +1,6 @@
 import type { Faq, FlowStep, TouyuHokenRegion } from '../data/touyu-hoken';
 import { CUSTODY_LINE, FV_IMAGE, TOUYU_HOKEN_PHONE_DISPLAY, TOUYU_HOKEN_PUBLISHED } from '../data/touyu-hoken';
-import { BUSINESS_NAME } from '../data/site';
+import { BUSINESS_NAME, SITE_CANONICAL_ORIGIN } from '../data/site';
 import { canonicalUrl, pageId, SITE_ORGANIZATION_ID, SITE_PERSON_ID, SITE_WEBSITE_ID } from './canonical-url';
 import { buildJsonLdGraph } from './json-ld-graph';
 import { siteOrganizationNode, sitePersonNode, siteWebSiteNode } from './json-ld-site';
@@ -28,7 +28,9 @@ export function buildTouyuHokenJsonLd(input: {
   const howToId = `${baseId}#howto`;
   const breadcrumbId = `${baseId}#breadcrumb`;
   const webpageId = `${baseId}#webpage`;
-  const imageUrl = canonicalUrl(FV_IMAGE.desktop.src);
+  const origin = SITE_CANONICAL_ORIGIN.replace(/\/$/, '');
+  const imagePath = FV_IMAGE.desktop.src.startsWith('/') ? FV_IMAGE.desktop.src : `/${FV_IMAGE.desktop.src}`;
+  const imageUrl = `${origin}${imagePath}`;
 
   const webpage: Record<string, unknown> = {
     '@type': 'WebPage',
@@ -73,6 +75,7 @@ export function buildTouyuHokenJsonLd(input: {
     '@id': howToId,
     name: `${input.region.regionFull}で灯油がこぼれた車をお預かりして洗浄する流れ`,
     description: CUSTODY_LINE,
+    image: imageUrl,
     step: input.steps.map((step, index) => ({
       '@type': 'HowToStep',
       position: index + 1,

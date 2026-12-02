@@ -704,14 +704,25 @@ export function h1Text(region: TouyuHokenRegion): string {
   return H1_SHAPES[(shapeIndex(region) + 5) % H1_SHAPES.length](region);
 }
 
+const META_TAILS = [
+  '保険が使えるかと等級の扱いは契約により異なります。',
+  '等級や免責は保険会社・代理店にご確認ください。',
+  '車両保険が使える場合もご案内します。承認は保証しません。'
+] as const;
+
+/** One or two whole sentences, kept near 100 characters and never cut mid-sentence. */
+export function metaHook(paragraph: string): string {
+  const sentences = paragraph.match(/[^。]+。/g);
+  if (!sentences?.length) return paragraph;
+  let hook = sentences[0];
+  const second = sentences[1];
+  if (second && hook.length + second.length <= 100) hook += second;
+  return hook;
+}
+
 export function metaDescription(region: TouyuHokenRegion): string {
-  const hook = regionCopy(region.slug).paragraph.slice(0, 80);
-  const tails = [
-    '保険が使えるかと等級の扱いは契約により異なります。',
-    '等級や免責は保険会社・代理店にご確認ください。',
-    '車両保険が使える場合もご案内します。承認は保証しません。'
-  ];
-  return `${hook}${tails[shapeIndex(region) % tails.length]}`;
+  const hook = metaHook(regionCopy(region.slug).paragraph);
+  return `${hook}${META_TAILS[shapeIndex(region) % META_TAILS.length]}`;
 }
 
 export function introText(region: TouyuHokenRegion): string {
@@ -760,10 +771,6 @@ export function claimSteps(region: TouyuHokenRegion): string {
 
 export function faqsFor(region: TouyuHokenRegion): Faq[] {
   return [
-    {
-      q: `${region.regionFull}では、灯油こぼしに車両保険は使えますか？`,
-      a: '結論：使えるかは契約次第です。等級や免責は保険会社に確認してください。補償対象なら1等級ダウンとして扱われる場合があります。承認や費用ゼロは保証しません。'
-    },
     {
       q: `${region.regionName}で保険を使うとき、書類は何を渡せますか？`,
       a: `結論：${region.regionFull}の作業では、見積書・作業写真・報告書を保険会社に提出できます。連絡先はお客様の保険会社です。当社は適用を判断しません。`
@@ -828,6 +835,11 @@ function assertRegionCopy(region: TouyuHokenRegion): void {
   const paragraph = regionCopy(region.slug).paragraph;
   if (paragraph.length < 150 || paragraph.length > 250) {
     throw new Error(`paragraph length ${region.slug}: ${paragraph.length}`);
+  }
+  const hook = metaHook(paragraph);
+  const description = metaDescription(region);
+  if (!hook.endsWith('。') || !paragraph.startsWith(hook) || !description.startsWith(hook)) {
+    throw new Error(`meta cut mid-sentence: ${region.slug}`);
   }
   const blob = [
     pageTitle(region),
