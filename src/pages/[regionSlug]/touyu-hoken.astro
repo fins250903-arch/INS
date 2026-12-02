@@ -6,7 +6,6 @@ import TouyuHokenCta from '../../components/TouyuHokenCta.astro';
 import {
   CUSTODY_LINE,
   EXTRA_PROCESS_PHOTO,
-  ESTIMATE_LINE,
   FLOW_STEPS,
   FV_IMAGE,
   GALLERY,
@@ -33,6 +32,7 @@ import {
   publishedLabel,
   smellDetail,
   smellLead,
+  nearbyKobosiHref,
   touyuHokenPath,
   touyuKobosiHref
 } from '../../data/touyu-hoken';
@@ -54,6 +54,7 @@ const description = metaDescription(region);
 const faqs = faqsFor(region);
 const answer = directAnswer(region);
 const kobosi = touyuKobosiHref(region.slug);
+const nearbyKobosi = nearbyKobosiHref(region.slug);
 const crumbs = [
   { name: BUSINESS_NAME, path: SITE_HOME_PATH },
   ...(hasRegionalTopLp(region.slug) && region.slug !== 'osaka'
@@ -139,12 +140,12 @@ const updated = publishedLabel();
     </section>
 
     <section class="block" aria-labelledby="heading-intro">
-      <h2 id="heading-intro">{region.regionFull}では、車を預かって洗います</h2>
+      <h2 id="heading-intro">{region.regionFull}で灯油をこぼした車は、どう預ければよいですか？</h2>
       <p>{introText(region)}</p>
     </section>
 
     <section class="block" aria-labelledby="heading-immediate">
-      <h2 id="heading-immediate">{region.regionName}で灯油をこぼした直後にやること</h2>
+      <h2 id="heading-immediate">灯油をこぼした直後、まず何をすればよいですか？</h2>
       <p class="lead">{immediateLead(region)}</p>
       <details>
         <summary>直後の手順</summary>
@@ -153,7 +154,7 @@ const updated = publishedLabel();
     </section>
 
     <section class="block" aria-labelledby="heading-smell">
-      <h2 id="heading-smell">灯油の臭いが残る理由</h2>
+      <h2 id="heading-smell">灯油の臭いはなぜ残るのですか？</h2>
       <p class="lead">{smellLead(region)}</p>
       <details>
         <summary>臭いが戻る理由</summary>
@@ -162,7 +163,7 @@ const updated = publishedLabel();
     </section>
 
     <section class="block" aria-labelledby="heading-diy">
-      <h2 id="heading-diy">自分で落とせる？お預かりするのはどの段階？</h2>
+      <h2 id="heading-diy">自分で落とせますか？どの段階で預ければよいですか？</h2>
       <p class="lead">{diyLead(region)}</p>
       <details>
         <summary>自分で行う範囲と、預ける目安</summary>
@@ -171,7 +172,7 @@ const updated = publishedLabel();
     </section>
 
     <section class="block" aria-labelledby="heading-decide">
-      <h2 id="heading-decide">保険を使うか迷うときの判断材料</h2>
+      <h2 id="heading-decide">保険を使うか迷うときは、何を比べればよいですか？</h2>
       <ul>
         {decisionPoints(region).map((point) => <li>{point}</li>)}
       </ul>
@@ -181,7 +182,7 @@ const updated = publishedLabel();
     <TouyuHokenCta instance="" tone="band" />
 
     <section class="block" aria-labelledby="heading-flow">
-      <h2 id="heading-flow">{region.regionFull}の施工の流れ</h2>
+      <h2 id="heading-flow">{region.regionFull}では、施工はどのような順番ですか？</h2>
       <p class="lead">{CUSTODY_LINE}</p>
       <ol class="steps">
         {FLOW_STEPS.map((step, index) => (
@@ -215,7 +216,7 @@ const updated = publishedLabel();
     </section>
 
     <section class="block" aria-labelledby="heading-gallery">
-      <h2 id="heading-gallery">染みから、床を出して、戻すまで</h2>
+      <h2 id="heading-gallery">染みから戻すまで、何が分かりますか？</h2>
       <div class="gallery">
         {GALLERY.map((item) => (
           <figure>
@@ -234,7 +235,7 @@ const updated = publishedLabel();
     </section>
 
     <section class="block" aria-labelledby="heading-faq">
-      <h2 id="heading-faq">{region.regionFull}のよくある質問</h2>
+      <h2 id="heading-faq">{region.regionFull}でよくある質問は何ですか？</h2>
       <div class="faqs">
         {faqs.map((faq) => (
           <article>
@@ -246,16 +247,16 @@ const updated = publishedLabel();
     </section>
 
     <section class="block" aria-labelledby="heading-related">
-      <h2 id="heading-related">関連するページ</h2>
+      <h2 id="heading-related">関連するページはどこですか？</h2>
       <ul>
         {kobosi && (
           <li>
             <a href={kobosi}>{region.regionFull}で灯油をこぼした直後のページ</a>
           </li>
         )}
-        {region.slug !== 'osaka' && (
+        {nearbyKobosi && (
           <li>
-            <a href="/osaka/touyu-kobosi/">灯油をこぼした直後にやること（大阪の解説ページ）</a>
+            <a href={nearbyKobosi.href}>{nearbyKobosi.label}</a>
           </li>
         )}
         {KEROSENE_BLOG_LINKS.map((link) => (
@@ -264,7 +265,6 @@ const updated = publishedLabel();
           </li>
         ))}
       </ul>
-      <p class="fine">{ESTIMATE_LINE}</p>
     </section>
 
     <section class="block end-note" aria-label="監修">

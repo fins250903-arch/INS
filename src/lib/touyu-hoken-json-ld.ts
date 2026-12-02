@@ -1,5 +1,5 @@
 import type { Faq, FlowStep, TouyuHokenRegion } from '../data/touyu-hoken';
-import { CUSTODY_LINE, TOUYU_HOKEN_PHONE_DISPLAY, TOUYU_HOKEN_PUBLISHED } from '../data/touyu-hoken';
+import { CUSTODY_LINE, FV_IMAGE, TOUYU_HOKEN_PHONE_DISPLAY, TOUYU_HOKEN_PUBLISHED } from '../data/touyu-hoken';
 import { BUSINESS_NAME } from '../data/site';
 import { canonicalUrl, pageId, SITE_ORGANIZATION_ID, SITE_PERSON_ID, SITE_WEBSITE_ID } from './canonical-url';
 import { buildJsonLdGraph } from './json-ld-graph';
@@ -28,6 +28,7 @@ export function buildTouyuHokenJsonLd(input: {
   const howToId = `${baseId}#howto`;
   const breadcrumbId = `${baseId}#breadcrumb`;
   const webpageId = `${baseId}#webpage`;
+  const imageUrl = canonicalUrl(FV_IMAGE.desktop.src);
 
   const webpage: Record<string, unknown> = {
     '@type': 'WebPage',
@@ -42,6 +43,8 @@ export function buildTouyuHokenJsonLd(input: {
     author: { '@id': SITE_PERSON_ID },
     reviewedBy: { '@id': SITE_PERSON_ID },
     publisher: { '@id': SITE_ORGANIZATION_ID },
+    image: imageUrl,
+    primaryImageOfPage: imageUrl,
     about: { '@id': serviceId },
     mainEntity: { '@id': serviceId },
     breadcrumb: { '@id': breadcrumbId },
@@ -54,6 +57,7 @@ export function buildTouyuHokenJsonLd(input: {
     name: `${BUSINESS_NAME}｜${input.region.regionFull}の灯油こぼしお預かり洗浄`,
     serviceType: ['車内・荷室の灯油こぼし洗浄', '車両お預かり洗浄', '消臭'],
     description: input.description,
+    image: imageUrl,
     url: pageUrl,
     telephone: TOUYU_HOKEN_PHONE_DISPLAY,
     provider: { '@id': SITE_ORGANIZATION_ID },

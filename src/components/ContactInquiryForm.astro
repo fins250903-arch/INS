@@ -11,9 +11,12 @@ interface Props {
    * Empty keeps the original contact-* ids used by in-page links.
    */
   instance?: string;
+  /** This page must not use h2 for the form. Other pages keep h2. */
+  headingLevel?: 'h2' | 'h3';
 }
 
-const { instance = '' } = Astro.props;
+const { instance = '', headingLevel = 'h2' } = Astro.props;
+const Heading = headingLevel;
 const prefix = instance ? `${instance}-` : '';
 const domId = (name: string) => `${prefix}${name}`;
 ---
@@ -27,7 +30,7 @@ const domId = (name: string) => `${prefix}${name}`;
   accept-charset="UTF-8"
   aria-describedby={domId('contact-form-note')}
 >
-  <h2 class="text-xl font-bold text-gray-900">ご相談フォーム</h2>
+  <Heading class="text-xl font-bold text-gray-900">ご相談フォーム</Heading>
   <p id={domId('contact-form-note')} class="mt-2 text-sm leading-relaxed text-gray-600">
     お名前と相談内容は必須です。電話番号かメールアドレスは、どちらか一方で大丈夫です。メールアドレスは返信先、郵便番号（任意）は出張エリアの確認に使います。
   </p>
@@ -35,7 +38,7 @@ const domId = (name: string) => `${prefix}${name}`;
   <div id={domId('contact-status')} data-inquiry-part="status" class="sr-only" aria-live="polite"></div>
 
   <div id={domId('contact-success')} data-inquiry-part="success" class="mt-6 rounded-xl border border-primary/40 bg-primary/10 p-4" hidden>
-    <h2 tabindex="-1" class="text-lg font-bold text-gray-900 outline-none">送信を受け付けました</h2>
+    <Heading tabindex="-1" class="text-lg font-bold text-gray-900 outline-none">送信を受け付けました</Heading>
     <p class="mt-2 text-sm leading-relaxed text-gray-700">
       担当者よりご連絡いたします。しばらくお待ちください。お急ぎの場合は、このページのお電話またはLINEをご利用ください。
     </p>
