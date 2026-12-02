@@ -1,0 +1,112 @@
+import type { Faq, FlowStep, TouyuHokenRegion } from '../data/touyu-hoken';
+import { CUSTODY_LINE, TOUYU_HOKEN_PHONE_DISPLAY, TOUYU_HOKEN_PUBLISHED } from '../data/touyu-hoken';
+import { BUSINESS_NAME } from '../data/site';
+import { canonicalUrl, pageId, SITE_ORGANIZATION_ID, SITE_PERSON_ID, SITE_WEBSITE_ID } from './canonical-url';
+import { buildJsonLdGraph } from './json-ld-graph';
+import { siteOrganizationNode, sitePersonNode, siteWebSiteNode } from './json-ld-site';
+
+export type Crumb = { name: string; path: string };
+
+/**
+ * FAQPage + Service + HowTo + BreadcrumbList.
+ * No Offer, no price, no priceRange, no street address, no geo.
+ * The headquarters address stays on the shared Organization node.
+ */
+export function buildTouyuHokenJsonLd(input: {
+  region: TouyuHokenRegion;
+  path: string;
+  pageTitle: string;
+  description: string;
+  faqs: Faq[];
+  steps: FlowStep[];
+  breadcrumbs: Crumb[];
+}): Record<string, unknown> {
+  const pageUrl = canonicalUrl(input.path);
+  const baseId = pageId(input.path);
+  const serviceId = `${baseId}#service`;
+  const faqId = `${baseId}#faq`;
+  const howToId = `${baseId}#howto`;
+  const breadcrumbId = `${baseId}#breadcrumb`;
+  const webpageId = `${baseId}#webpage`;
+
+  const webpage: Record<string, unknown> = {
+    '@type': 'WebPage',
+    '@id': webpageId,
+    url: pageUrl,
+    name: input.pageTitle,
+    description: input.description,
+    isPartOf: { '@id': SITE_WEBSITE_ID },
+    inLanguage: 'ja-JP',
+    datePublished: TOUYU_HOKEN_PUBLISHED,
+    dateModified: TOUYU_HOKEN_PUBLISHED,
+    author: { '@id': SITE_PERSON_ID },
+    reviewedBy: { '@id': SITE_PERSON_ID },
+    publisher: { '@id': SITE_ORGANIZATION_ID },
+    about: { '@id': serviceId },
+    mainEntity: { '@id': serviceId },
+    breadcrumb: { '@id': breadcrumbId },
+    hasPart: [{ '@id': faqId }, { '@id': howToId }]
+  };
+
+  const service: Record<string, unknown> = {
+    '@type': 'Service',
+    '@id': serviceId,
+    name: `${BUSINESS_NAME}｜${input.region.regionFull}の灯油こぼしお預かり洗浄`,
+    serviceType: ['車内・荷室の灯油こぼし洗浄', '車両お預かり洗浄', '消臭'],
+    description: input.description,
+    url: pageUrl,
+    telephone: TOUYU_HOKEN_PHONE_DISPLAY,
+    provider: { '@id': SITE_ORGANIZATION_ID },
+    areaServed: {
+      '@type': 'AdministrativeArea',
+      name: input.region.regionFull
+    },
+    dateModified: TOUYU_HOKEN_PUBLISHED
+  };
+
+  const howTo: Record<string, unknown> = {
+    '@type': 'HowTo',
+    '@id': howToId,
+    name: `${input.region.regionFull}で灯油がこぼれた車をお預かりして洗浄する流れ`,
+    description: CUSTODY_LINE,
+    step: input.steps.map((step, index) => ({
+      '@type': 'HowToStep',
+      position: index + 1,
+      name: step.title,
+      text: step.text,
+      url: `${pageUrl}#step-${index + 1}`
+    }))
+  };
+
+  const faq: Record<string, unknown> = {
+    '@type': 'FAQPage',
+    '@id': faqId,
+    mainEntity: input.faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a }
+    }))
+  };
+
+  const breadcrumb: Record<string, unknown> = {
+    '@type': 'BreadcrumbList',
+    '@id': breadcrumbId,
+    itemListElement: input.breadcrumbs.map((crumb, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: crumb.name,
+      item: canonicalUrl(crumb.path)
+    }))
+  };
+
+  return buildJsonLdGraph([
+    siteOrganizationNode(),
+    sitePersonNode(),
+    siteWebSiteNode(),
+    webpage,
+    breadcrumb,
+    faq,
+    howTo,
+    service
+  ]);
+}

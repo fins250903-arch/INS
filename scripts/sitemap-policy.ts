@@ -10,6 +10,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { keywordLps } from '../src/data/keyword-lp.ts';
+import { TOUYU_HOKEN_PUBLISHED } from '../src/data/touyu-hoken.ts';
 import { SITE_CONTENT_UPDATED } from '../src/data/site.ts';
 import { sameOriginPath } from '../src/lib/canonical-url.ts';
 import { createMatcher, type RedirectRule } from '../workers/legacy-redirects/src/match';
@@ -37,6 +38,15 @@ export function includeInSitemap(pageUrl: string): boolean {
     pathname = new URL(pageUrl).pathname;
   } catch {
     return false;
+  }
+
+  const normalizedPath = pathname.endsWith('/') ? pathname : `${pathname}/`;
+  // Insurance pickup pages stay indexable. Okayama's other URLs are noindex
+  // and dropped here; /okayama/touyu-hoken/ is a new page and stays in the sitemap.
+  // Hiroshima uses the slug hiroshima because /hirosima/* still redirects home.
+  if (/^\/[^/]+\/touyu-hoken\/$/.test(normalizedPath)) {
+    if (/^\/(hokkaidou|hokkaido|okinawa)\//.test(normalizedPath)) return false;
+    return true;
   }
 
   if (
@@ -146,6 +156,7 @@ export function sitemapLastmod(pageUrl: string): string | undefined {
   const article = blogLastmod.get(normalized);
   if (article) return article;
   if (normalized === AIO_SUMMARY_URL) return SITE_CONTENT_UPDATED;
+  if (normalized.endsWith('/touyu-hoken/')) return TOUYU_HOKEN_PUBLISHED;
   if (landingPages.has(normalized)) return SITE_CONTENT_UPDATED;
   return undefined;
 }

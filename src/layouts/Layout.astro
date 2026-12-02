@@ -19,6 +19,8 @@ interface Props {
 	/** OGP / Twitter カード用の絶対 URL 画像 */
 	ogImage?: string;
 	ogType?: 'website' | 'article';
+	/** First-view image only. Other images stay lazy. */
+	preloadImages?: { href: string; media?: string }[];
 }
 
 const {
@@ -29,7 +31,8 @@ const {
 	noindex = false,
 	keywords,
 	ogImage,
-	ogType = 'website'
+	ogType = 'website',
+	preloadImages = []
 } = Astro.props;
 
 const resolvedCanonical =
@@ -46,6 +49,9 @@ const resolvedJsonLd =
 <!doctype html>
 <html lang="ja">
 	<head>
+		{preloadImages.map((image) => (
+			<link rel="preload" as="image" href={image.href} media={image.media} />
+		))}
 		<BaseHead
 			title={title}
 			description={description}

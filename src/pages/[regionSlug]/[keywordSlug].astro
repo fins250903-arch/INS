@@ -11,6 +11,7 @@ import Footer from '../../components/Footer.astro';
 import FloatingCTA from '../../components/FloatingCTA.astro';
 import { regionLpLinks } from '../../data/region-lp-links';
 import { fillKeywordCopy, keywordLps, resolveKeywordFv } from '../../data/keyword-lp';
+import { touyuHokenPath, touyuHokenRegion } from '../../data/touyu-hoken';
 import {
   emergencyIntro,
   emergencyKeroseneSteps,
@@ -127,6 +128,10 @@ const canonical = `/${regionSlug}/${keyword.slug}/`;
 const isVomitKeyword = keyword.slug === 'shanai-outo';
 const isOsakaVomit = regionSlug === 'osaka' && isVomitKeyword;
 const isOsakaKerosene = regionSlug === 'osaka' && keyword.slug === 'touyu-kobosi';
+const touyuHokenLink =
+  keyword.slug === 'touyu-kobosi' && touyuHokenRegion(regionSlug)
+    ? { href: touyuHokenPath(regionSlug), label: `${regionFull}の灯油お預かり洗浄（車両保険の相談）` }
+    : null;
 const isOsakaFocus = isOsakaVomit || isOsakaKerosene;
 const osakaSibling = isOsakaVomit
   ? { href: '/osaka/touyu-kobosi/', label: '大阪の車内 灯油 こぼし' }
@@ -304,6 +309,18 @@ const flowSteps = [
         </p>
       </div>
     </section>
+
+    {touyuHokenLink && (
+      <aside class="border-b border-amber-200 bg-amber-50" aria-label="灯油のお預かり洗浄">
+        <div class="max-w-6xl mx-auto px-6 py-5">
+          <p class="text-sm font-bold leading-relaxed text-slate-900 sm:text-base">
+            車を預けて洗う場合は
+            <a href={touyuHokenLink.href} class="text-emerald-800 underline">{touyuHokenLink.label}</a>
+            をご覧ください。補償の承認や費用ゼロは保証しません。
+          </p>
+        </div>
+      </aside>
+    )}
 
     {isOsakaFocus && (
       <nav class="border-b border-slate-200 bg-white" aria-label="関連ページ">
