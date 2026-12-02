@@ -13,15 +13,22 @@ interface Props {
   instance?: string;
   showForm?: boolean;
   tone?: 'band' | 'plain';
+  /**
+   * First view already states pickup and the grade caveat above this box.
+   * Show only the cost line so those sentences are not repeated.
+   */
+  costOnly?: boolean;
 }
 
-const { instance = '', showForm = true, tone = 'band' } = Astro.props;
+const { instance = '', showForm = true, tone = 'band', costOnly = false } = Astro.props;
 ---
 
 <div class:list={['touyu-cta', tone === 'band' && 'touyu-cta-band']}>
-  <ul class="touyu-benefits">
-    {BENEFITS.map((benefit) => <li>{benefit}</li>)}
-  </ul>
+  {!costOnly && (
+    <ul class="touyu-benefits">
+      {BENEFITS.map((benefit) => <li>{benefit}</li>)}
+    </ul>
+  )}
   <p class="touyu-estimate">{ESTIMATE_LINE}</p>
   <CtaBundle
     attention="＼ 灯油が染みた車は、お預かりして洗います ／"
