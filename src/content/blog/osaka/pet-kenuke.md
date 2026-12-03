@@ -5,7 +5,7 @@ date: "2026-12-03"
 region: "osaka"
 regionFull: "大阪府"
 areaLabel: "大阪・近畿エリア"
-draft: true
+draft: false
 canonicalUrl: "https://insbs.net/blog/osaka/pet-kenuke/"
 categories:
   - "blog"

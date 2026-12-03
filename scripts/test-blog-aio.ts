@@ -190,7 +190,7 @@ assert.ok(hairBlock.includes('/osaka/pet-ke/'));
 assert.equal(hairBlock.includes('毛の除去だけでは終わりません'), false);
 
 const hairArticle = fs.readFileSync(new URL('../src/content/blog/osaka/pet-kenuke.md', import.meta.url), 'utf8');
-assert.match(hairArticle, /^---[\s\S]*\ndraft: true\n/);
+assert.match(hairArticle, /^---[\s\S]*\ndraft: false\n/);
 assert.equal(hairArticle.includes('*'), false);
 assert.equal(hairArticle.includes('いかがでしたか'), false);
 const hairBody = hairArticle.replace(/^---[\s\S]*?---\r?\n/, '');
