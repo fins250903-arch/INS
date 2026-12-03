@@ -57,6 +57,7 @@ export const TOPIC_KEYWORD_SLUG: Record<string, string> = {
   urine: 'omorashi',
   kerosene: 'touyu-kobosi',
   pet: 'pet-nioi',
+  pethair: 'pet-ke',
   feces: 'unko',
   tobacco: 'tabako-yani',
   smell: 'shanai-nioi'

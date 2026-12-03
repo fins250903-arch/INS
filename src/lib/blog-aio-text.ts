@@ -154,6 +154,12 @@ export function buildTopicFaqs(input: {
 }): { q: string; a: string }[] {
   const topic = getBlogTopic(input.slug, input.title, input.categories);
   const regionFull = input.regionFull || '対応エリア';
+  if (topic.faqs && topic.faqs.length > 0) {
+    return topic.faqs.map((faq) => ({
+      q: replaceRegionPlaceholder(faq.q, regionFull),
+      a: replaceRegionPlaceholder(faq.a, regionFull)
+    }));
+  }
   const answer = replaceRegionPlaceholder(topic.answer, regionFull);
   return [
     { q: BLOG_TOPIC_FAQ_QUESTIONS[topic.id], a: answer },
