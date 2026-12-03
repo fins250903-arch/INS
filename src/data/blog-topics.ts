@@ -3,9 +3,32 @@
  * Used for Answer-First openings, related-article linking, and LP heading deep-links.
  */
 
-import { keiInteriorPriceClause, pricingKei, pricingLabel, pricingOptionByLabel } from './lp-pricing';
+import {
+  additionalNotes,
+  keiInteriorPriceClause,
+  pricingKei,
+  pricingLabel,
+  pricingOptionByLabel,
+  pricingPartial
+} from './lp-pricing';
+import {
+  BUSINESS_NAME,
+  HQ_ADDRESS_LINE,
+  SITE_PERSON_JOB_TITLE,
+  SITE_PERSON_NAME,
+  TEL_DISPLAY
+} from './site';
 
 const keroseneSeatPrice = pricingOptionByLabel('灯油').price;
+
+function additionalNote(part: string): string {
+  const note = additionalNotes.find((item) => item.includes(part));
+  if (!note) throw new Error(`Unknown additional note: ${part}`);
+  return note;
+}
+
+const petHairNote = additionalNote('ペット毛取り');
+const seatOnlyPrice = pricingPartial[0].price;
 
 export type LpHeadingId =
   | 'heading-what-is'
@@ -54,6 +77,7 @@ export type BlogTopicId =
   | 'blood'
   | 'gum'
   | 'rain'
+  | 'pethair'
   | 'general';
 
 export type LpHeadingLink = {
@@ -70,6 +94,8 @@ export type BlogTopic = {
   lpHeadings: LpHeadingLink[];
   relatedSlugs: string[];
   keywords: string[];
+  /** 5W2H answers for FAQPage. Omitted topics keep the shared five questions. */
+  faqs?: { q: string; a: string }[];
 };
 
 export const LP_HEADING_CATALOG: Record<LpHeadingId, string> = {
@@ -502,6 +528,50 @@ export const BLOG_TOPICS: Record<BlogTopicId, BlogTopic> = {
     relatedSlugs: ['yuka', 'kb1', 'diy3', 'no1'],
     keywords: ['車内雨漏り', 'シート水濡れ', '雨漏り臭い']
   },
+  pethair: {
+    id: 'pethair',
+    label: 'ペットの毛',
+    answer:
+      `犬や猫の毛がシート、フロアマット、トランクの織り目に絡んだときは、粘着ローラーで押し込まず、浮いている分だけつまんでください。家庭の掃除機で奥が残る場合は{regionFull}の出張車内清掃（${keiInteriorPriceClause()}）で扱います。セットの内容にペットの毛取りは含まれず、別途は「${petHairNote}」です。`,
+    bullets: [
+      '浮いている毛だけをつまみ、織り目へ押し込まない',
+      'セットの掃除機に、ペットの毛取りは含まれない',
+      '尿や嘔吐の臭いは、毛とは別に見る'
+    ],
+    lpHeadings: [H('heading-pricing'), H('heading-areas'), H('heading-compare-outreach')],
+    relatedSlugs: ['ozon1', 'siko', 'gorudendog1', 'pettoouto2'],
+    keywords: ['車内 ペットの毛', '犬の毛 取れない', '車内清掃 ペット 毛'],
+    faqs: [
+      {
+        q: '何を（What）：車に絡んだペットの毛は、何を取る仕事ですか？',
+        a: 'シート、フロアマット、トランクに絡んだ犬や猫の毛を、駐車場で取る出張の車内清掃です。セットの掃除機とは別に、ペットの毛取りがあります。尿や嘔吐の処理とは別のテーマです。'
+      },
+      {
+        q: 'なぜ（Why）：車の犬の毛は、なぜ家庭の掃除機で残りやすいのですか？',
+        a: '当店のペットの毛のページでは、シートやフロアマットの織り目に細い毛が絡まり、家庭用掃除機では吸い取れない、粘着ローラーを何枚使ってもキリがない、という悩みを掲げています。指でつまんでもキリがない毛は、専用ツールで取り除く、とも案内しています。'
+      },
+      {
+        q: '誰が（Who）：誰が車内のペットの毛を取りますか？',
+        a: `${BUSINESS_NAME}の${SITE_PERSON_JOB_TITLE}（${SITE_PERSON_NAME}）のサービスです。ご自宅や勤務先の駐車場へ専門スタッフが出ます。本社は${HQ_ADDRESS_LINE}です。電話は${TEL_DISPLAY}です。`
+      },
+      {
+        q: 'いつ（When）：いつ依頼できて、作業はどれくらいですか？',
+        a: '受付は365日24時間です。案内では、作業時間は2時間程で、汚れがひどい場合は4時間くらいかけて洗浄する、とあります。見積は無料で、清掃中の立会は不要です。'
+      },
+      {
+        q: 'どこで（Where）：どこで作業し、どの地域へ出張しますか？',
+        a: '{regionFull}では、ご自宅や勤務先の駐車場で作業します。対応市区は地区ページの出張対応エリアに掲載しています。指定エリア外（主に島しょ部）は出張費が加算されます。コインパーキングを使う場合、その料金は別です。'
+      },
+      {
+        q: 'どのように（How）：どのように依頼しますか？',
+        a: `電話 ${TEL_DISPLAY}、または問い合わせフォームです。訪問後に現車を確認して見積もり、了承のあとで作業を始めます。支払い方法は現金、または銀行振込（先入金のみ）です。`
+      },
+      {
+        q: 'いくら（How much）：ペットの毛の車内清掃はいくらですか？',
+        a: `${keiInteriorPriceClause()}。座席シート単体は${seatOnlyPrice}からです。セットの内容にペットの毛取りは含まれません。別途の記載は「${petHairNote}」です。加算欄の項目名は「嘔吐、うんち」で、毛そのものにこの加算が付くとは料金表に書いてありません。お見積り後の追加請求はありません。訪問後に現車を確認して見積もります。`
+      }
+    ]
+  },
   general: {
     id: 'general',
     label: '車内清掃（総合）',
@@ -553,6 +623,7 @@ export const BLOG_TOPIC_FAQ_QUESTIONS: Record<BlogTopicId, string> = {
   blood: '車のシートに血液のシミがついたらどうすればいい？',
   gum: '車のシートにガムがついたらどうすればいい？',
   rain: '車内が雨漏りしてシートが水濡れしたらどうすればいい？',
+  pethair: '何を（What）：車に絡んだペットの毛は、何を取る仕事ですか？',
   general: '車のシミや臭いが戻るときはどうすればいい？'
 };
 
@@ -666,6 +737,7 @@ export const SLUG_TO_TOPIC: Record<string, BlogTopicId> = {
   'ketsueki-shimi': 'blood',
   'gamu-betatsuki': 'gum',
   'amamori-mizunure': 'rain',
+  'pet-kenuke': 'pethair',
   '他人の車に嘔吐　個人賠償責任保険で解決できる': 'insurance',
   '車の魚臭さ撃退': 'fish'
 };
@@ -706,6 +778,7 @@ export function detectTopicId(
   if (/血液|鼻血|血のシミ/.test(haystack)) return 'blood';
   if (/ガム|溶けたチョコ|チョコレート|飴/.test(haystack)) return 'gum';
   if (/灯油/.test(haystack)) return 'kerosene';
+  if (/毛/.test(haystack) && /ペット|犬|猫/.test(haystack)) return 'pethair';
   if (/ペット|犬|猫/.test(haystack)) return 'pet';
   if (/タバコ|ヤニ/.test(haystack)) return 'tobacco';
   if (/雨漏り|水濡れ/.test(haystack)) return 'rain';

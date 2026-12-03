@@ -142,6 +142,7 @@ export const ARTICLE_TEMPLATES: ArticleTemplate[] = TEMPLATE_ORDER.map((id) => {
     blood: { description: 'シートの血液シミ（鼻血・けが・生理）', categories: ['stain', 'seisou'] },
     gum: { description: 'シートのガム・溶けたチョコやアイス', categories: ['stain', 'seisou'] },
     rain: { description: '車内の雨漏り・シートの水濡れ', categories: ['seisou'] },
+    pethair: { description: 'シート・マット・トランクに絡んだペットの毛', categories: ['pet', 'seisou'] },
     general: { description: '総合', categories: ['seisou'] }
   };
 

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import regionLpsExtra from '../src/data/region-lp-extra.json';
 import regionLpsMain from '../src/data/region-lp.json';
 import { BLOG_TOPIC_FAQ_QUESTIONS, detectTopicId, getBlogTopic } from '../src/data/blog-topics.ts';
@@ -28,6 +29,12 @@ assert.equal(detectTopicId('unknown-slug', 'チャイルドシートの下のベ
 assert.equal(detectTopicId('j1', '山崎家族の相棒'), 'diy');
 assert.equal(detectTopicId('amamori-mizunure'), 'rain');
 assert.equal(detectTopicId('unknown-slug', '大阪で車内が雨漏りした'), 'rain');
+assert.equal(detectTopicId('pet-kenuke'), 'pethair');
+assert.equal(detectTopicId('unknown-slug', '大阪で車内のペットの毛が取れない'), 'pethair');
+assert.equal(detectTopicId('unknown-slug', '車の犬の毛が取れない'), 'pethair');
+assert.equal(detectTopicId('siko'), 'pet');
+assert.equal(detectTopicId('unknown-slug', 'ペットが車で粗相したら'), 'pet');
+assert.equal(detectTopicId('ozon1'), 'ozone');
 assert.equal(detectTopicId('yuka'), 'floor');
 assert.equal(detectTopicId('kb1'), 'mold');
 
@@ -145,6 +152,54 @@ assert.equal(vomitFaqs[0].a.includes('大阪府'), true);
 const dontFaqs = buildTopicFaqs({ slug: 'outo2', regionFull: '滋賀県' });
 assert.equal(dontFaqs[0].q, '車の嘔吐物処理でやってはいけないことは？');
 assert.equal(dontFaqs[0].q, BLOG_TOPIC_FAQ_QUESTIONS['vomit-dont']);
+
+const hairFaqs = buildTopicFaqs({ slug: 'pet-kenuke', regionFull: '大阪府' });
+assert.equal(hairFaqs.length, 7);
+assert.equal(hairFaqs[0].q, BLOG_TOPIC_FAQ_QUESTIONS.pethair);
+for (const label of ['何を', 'なぜ', '誰が', 'いつ', 'どこで', 'どのように', 'いくら']) {
+  assert.equal(hairFaqs.some((faq) => faq.q.includes(label)), true, label);
+}
+const hairPrice = hairFaqs.find((faq) => faq.q.includes('いくら'));
+assert.ok(hairPrice);
+assert.match(hairPrice.a, /24,000円/);
+assert.match(hairPrice.a, /18,000円/);
+assert.match(hairPrice.a, /5,000円/);
+assert.match(hairPrice.a, /嘔吐、うんち/);
+assert.equal(hairPrice.a.includes('E-E-A-T'), false);
+const hairWhere = hairFaqs.find((faq) => faq.q.includes('どこで'));
+assert.ok(hairWhere);
+assert.match(hairWhere.a, /大阪府/);
+const hairWho = hairFaqs.find((faq) => faq.q.includes('誰が'));
+assert.ok(hairWho);
+assert.match(hairWho.a, /今井雄策/);
+assert.match(hairWho.a, /070-8428-0866/);
+assert.match(hairWho.a, /岡山県岡山市南区西市５９１/);
+
+const hairBlock = buildAnswerFirstMarkdown({
+  slug: 'pet-kenuke',
+  title: '大阪で車内のペットの毛が取れないとき',
+  regionFull: '大阪府',
+  regionSlug: 'osaka'
+});
+assert.ok(hairBlock.includes('<!-- aio-answer-first -->'));
+assert.ok(hairBlock.includes('## 結論（先に読む）'));
+assert.ok(hairBlock.includes('/osaka/#heading-pricing'));
+assert.ok(hairBlock.includes('/osaka/#heading-areas'));
+assert.ok(hairBlock.includes('/osaka/#heading-compare-outreach'));
+assert.ok(hairBlock.includes('/osaka/pet-ke/'));
+assert.equal(hairBlock.includes('毛の除去だけでは終わりません'), false);
+
+const hairArticle = fs.readFileSync(new URL('../src/content/blog/osaka/pet-kenuke.md', import.meta.url), 'utf8');
+assert.match(hairArticle, /^---[\s\S]*\ndraft: false\n/);
+assert.equal(hairArticle.includes('*'), false);
+assert.equal(hairArticle.includes('いかがでしたか'), false);
+const hairBody = hairArticle.replace(/^---[\s\S]*?---\r?\n/, '');
+const hairChars = hairBody
+  .replace(/<!--[\s\S]*?-->/g, '')
+  .replace(/^#+\s*/gm, '')
+  .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+  .replace(/[\s\u3000]+/g, '').length;
+assert.equal(hairChars, 980);
 for (const question of Object.values(BLOG_TOPIC_FAQ_QUESTIONS)) {
   assert.equal(question.includes('はどうすればいいですか'), false);
 }
