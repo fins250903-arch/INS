@@ -34,6 +34,10 @@ export const GRADE_LINE =
 export const ESTIMATE_LINE =
   '費用は状況により異なるため、写真を送っていただければ無料でお見積りします。';
 
+/** Owner fact: kerosene work is done at our factory after we take the car. */
+export const FACTORY_NOTE =
+  '灯油の車両保険対応は、お車をお預かりして自社工場で施工します。駐車場の条件は問いません。';
+
 export const BENEFITS = [
   'お車はお預かり。施工部隊が預かり、きれいにしてお返しします。',
   '車両保険の対象になれば、1等級ダウンとして扱われる場合があります。',
@@ -81,7 +85,7 @@ export const TOUYU_HOKEN_REGIONS: TouyuHokenRegion[] = [
     cities: ['仙台市', '石巻市', '大崎市'],
     climate: 'snow',
     voice: 2,
-    localFocus: '仙台市周辺は駐車場での受け渡しが中心で、石巻市など沿岸は日程を相談してから伺います。'
+    localFocus: '仙台市は平野の中心で、石巻市など沿岸は日程を相談してから伺います。'
   },
   {
     slug: 'akita',
@@ -90,7 +94,7 @@ export const TOUYU_HOKEN_REGIONS: TouyuHokenRegion[] = [
     cities: ['秋田市', '横手市', '大仙市'],
     climate: 'snow',
     voice: 3,
-    localFocus: '豪雪の日は、除雪できる駐車場が確保できる日にお預かりします。'
+    localFocus: '豪雪の日は、車を出せる日にお預かりします。'
   },
   {
     slug: 'yamagata',
@@ -144,7 +148,7 @@ export const TOUYU_HOKEN_REGIONS: TouyuHokenRegion[] = [
     cities: ['さいたま市', '川口市', '川越市'],
     climate: 'seasonal',
     voice: 1,
-    localFocus: 'さいたま市や川口市では、月極や戸建ての駐車場で鍵を受け渡すことが多いです。'
+    localFocus: 'さいたま市や川口市は市街が近く、日程を相談しやすい県です。'
   },
   {
     slug: 'tiba',
@@ -153,7 +157,7 @@ export const TOUYU_HOKEN_REGIONS: TouyuHokenRegion[] = [
     cities: ['千葉市', '船橋市', '柏市', '木更津市'],
     climate: 'seasonal',
     voice: 0,
-    localFocus: '湾岸と内房・外房で日を分けます。離島は写真を見たうえで可否をご案内します。'
+    localFocus: '湾岸と内房・外房で日を分けます。房総半島の端は海岸まで丘陵が近いです。'
   },
   {
     slug: 'tokyou',
@@ -162,7 +166,7 @@ export const TOUYU_HOKEN_REGIONS: TouyuHokenRegion[] = [
     cities: ['23区', '八王子市', '町田市'],
     climate: 'seasonal',
     voice: 3,
-    localFocus: '23区は機械式駐車場だと作業できないため、平置きへ移してからお預かりします。島しょ部は対象外です。'
+    localFocus: '23区と多摩で日を分けることがあります。島しょ部は対応エリア外です。'
   },
   {
     slug: 'kanagawa',
@@ -171,7 +175,7 @@ export const TOUYU_HOKEN_REGIONS: TouyuHokenRegion[] = [
     cities: ['横浜市', '川崎市', '相模原市', '藤沢市'],
     climate: 'seasonal',
     voice: 0,
-    localFocus: '横浜市・川崎市のマンション駐車場は、高さ制限と搬入経路を確認してから受け取ります。'
+    localFocus: '横浜市・川崎市は坂の多い市街で、受け取りの日は相談します。'
   },
   {
     slug: 'niigata',
@@ -180,7 +184,7 @@ export const TOUYU_HOKEN_REGIONS: TouyuHokenRegion[] = [
     cities: ['新潟市', '長岡市', '上越市'],
     climate: 'snow',
     voice: 3,
-    localFocus: '豪雪地帯は除雪できる駐車場でお預かりします。佐渡は写真と郵便番号で可否を確認します。'
+    localFocus: '豪雪地帯は雪の様子を見てお預かりします。佐渡は対応エリア外です。'
   },
   {
     slug: 'toyama',
@@ -252,7 +256,7 @@ export const TOUYU_HOKEN_REGIONS: TouyuHokenRegion[] = [
     cities: ['名古屋市', '豊田市', '岡崎市', '一宮市'],
     climate: 'seasonal',
     voice: 1,
-    localFocus: '名古屋市内の立体駐車場は高さ制限を確認し、平置きへ移してからお預かりします。'
+    localFocus: '名古屋市内と豊田市・岡崎市では、日を分けることがあります。'
   },
   {
     slug: 'mie',
@@ -279,7 +283,7 @@ export const TOUYU_HOKEN_REGIONS: TouyuHokenRegion[] = [
     cities: ['京都市', '宇治市', '舞鶴市'],
     climate: 'seasonal',
     voice: 0,
-    localFocus: '京都市・宇治市は駐車場の高さを確認し、府北部（舞鶴市方面）は日を分けて伺います。'
+    localFocus: '京都市・宇治市は盆地側で、府北部（舞鶴市方面）は日を分けて伺います。'
   },
   {
     slug: 'osaka',
@@ -288,7 +292,7 @@ export const TOUYU_HOKEN_REGIONS: TouyuHokenRegion[] = [
     cities: ['大阪市', '堺市', '豊中市', '高槻市'],
     climate: 'seasonal',
     voice: 1,
-    localFocus: '大阪市内の機械式駐車場では作業できないため、平置きの場所へ移してからお預かりします。'
+    localFocus: '大阪市内と北摂・堺では距離があります。当日のご相談にも対応します。'
   },
   {
     slug: 'hyougo',
@@ -324,7 +328,7 @@ export const TOUYU_HOKEN_REGIONS: TouyuHokenRegion[] = [
     cities: ['鳥取市', '米子市', '倉吉市'],
     climate: 'snow',
     voice: 1,
-    localFocus: '県東部と西部（米子市方面）で日を分け、降雪日は除雪後の駐車場でお預かりします。'
+    localFocus: '県東部と西部（米子市方面）で日を分け、降雪日は雪の様子を見てお預かりします。'
   },
   {
     slug: 'simane',
@@ -333,7 +337,7 @@ export const TOUYU_HOKEN_REGIONS: TouyuHokenRegion[] = [
     cities: ['松江市', '出雲市', '浜田市'],
     climate: 'seasonal',
     voice: 2,
-    localFocus: '松江市・出雲市が中心です。隠岐は写真と郵便番号を見たうえで可否をご案内します。'
+    localFocus: '松江市・出雲市が中心です。隠岐は対応エリア外です。'
   },
   {
     slug: 'okayama',
@@ -351,7 +355,7 @@ export const TOUYU_HOKEN_REGIONS: TouyuHokenRegion[] = [
     cities: ['広島市', '福山市', '呉市', '東広島市'],
     climate: 'seasonal',
     voice: 0,
-    localFocus: '広島市と福山市で日を分けることがあります。県北部の積雪期と島しょ部は、写真を見て可否と日程をご案内します。'
+    localFocus: '広島市と福山市で日を分けることがあります。離島は対応エリア外です。'
   },
   {
     slug: 'yamaguti',
@@ -378,7 +382,7 @@ export const TOUYU_HOKEN_REGIONS: TouyuHokenRegion[] = [
     cities: ['高松市', '丸亀市', '観音寺市'],
     climate: 'seasonal',
     voice: 3,
-    localFocus: '高松市・丸亀市が中心です。島しょ部は写真を見たうえで可否をご案内します。'
+    localFocus: '高松市・丸亀市が中心です。小豆島は対応エリア外です。'
   },
   {
     slug: 'ehime',
@@ -405,7 +409,7 @@ export const TOUYU_HOKEN_REGIONS: TouyuHokenRegion[] = [
     cities: ['福岡市', '北九州市', '久留米市'],
     climate: 'mild',
     voice: 2,
-    localFocus: '福岡市と北九州市で日を分けることがあります。立体駐車場は平置きへ移してからお預かりします。'
+    localFocus: '福岡市と北九州市で日を分けることがあります。筑後は内陸の平野です。'
   },
   {
     slug: 'saga',
@@ -423,7 +427,7 @@ export const TOUYU_HOKEN_REGIONS: TouyuHokenRegion[] = [
     cities: ['長崎市', '佐世保市', '諫早市'],
     climate: 'mild',
     voice: 0,
-    localFocus: '長崎市と佐世保市で日を分けることがあります。離島は写真と郵便番号で可否をご案内します。'
+    localFocus: '長崎市と佐世保市で日を分けることがあります。五島や対馬は対応エリア外です。'
   },
   {
     slug: 'kumamoto',
@@ -432,7 +436,7 @@ export const TOUYU_HOKEN_REGIONS: TouyuHokenRegion[] = [
     cities: ['熊本市', '八代市', '天草市'],
     climate: 'mild',
     voice: 1,
-    localFocus: '熊本市・八代市は通年で相談しやすく、天草方面は日をまとめて伺います。'
+    localFocus: '熊本市・八代市は通年で相談しやすく、船が必要な天草の離島は対応エリア外です。'
   },
   {
     slug: 'ooit',
@@ -459,7 +463,7 @@ export const TOUYU_HOKEN_REGIONS: TouyuHokenRegion[] = [
     cities: ['鹿児島市', '霧島市', '薩摩川内市'],
     climate: 'mild',
     voice: 0,
-    localFocus: '鹿児島市・霧島市が中心です。離島は写真と郵便番号を見たうえで可否をご案内します。'
+    localFocus: '鹿児島市・霧島市が中心です。奄美・屋久島・種子島は対応エリア外です。'
   }
 ];
 
@@ -726,7 +730,7 @@ export function metaDescription(region: TouyuHokenRegion): string {
 }
 
 export function introText(region: TouyuHokenRegion): string {
-  return `施工部隊がお車をお預かりし、内装を外して洗浄してからお返しします。${regionCopy(region.slug).paragraph}`;
+  return `${FACTORY_NOTE}${regionCopy(region.slug).paragraph}`;
 }
 
 export function directAnswer(region: TouyuHokenRegion): string {
@@ -771,6 +775,10 @@ export function claimSteps(region: TouyuHokenRegion): string {
 
 export function faqsFor(region: TouyuHokenRegion): Faq[] {
   return [
+    {
+      q: `${region.regionName}では、どこで施工しますか？`,
+      a: `結論：${FACTORY_NOTE}`
+    },
     {
       q: `${region.regionName}で保険を使うとき、書類は何を渡せますか？`,
       a: `結論：${region.regionFull}の作業では、見積書・作業写真・報告書を保険会社に提出できます。連絡先はお客様の保険会社です。当社は適用を判断しません。`
@@ -852,7 +860,10 @@ function assertRegionCopy(region: TouyuHokenRegion): void {
     ...faqsFor(region).flatMap((faq) => [faq.q, faq.a])
   ].join('\n');
   if (blob.includes('車両保険を活用')) throw new Error(`definitive insurance wording ${region.slug}`);
-  if (/対象外です|は対象外(?!とは)/.test(blob)) throw new Error(`flat island exclusion ${region.slug}`);
+  const parking = blob.replaceAll(FACTORY_NOTE, '');
+  if (/駐車場|機械式|立体駐車場|パレット|ご自宅か勤務先|同じ日にできる週/.test(parking)) {
+    throw new Error(`parking or weekly wording left in ${region.slug}`);
+  }
 }
 
 const seenSlug = new Set<string>();
