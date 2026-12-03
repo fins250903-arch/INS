@@ -6,13 +6,7 @@ import {
   validateInquiry
 } from '../lib/contact-form';
 
-const FIELD_IDS: Record<InquiryFieldKey, string> = {
-  name: 'contact-name',
-  phone: 'contact-phone',
-  email: 'contact-email',
-  postalCode: 'contact-postal',
-  message: 'contact-message'
-};
+const FIELD_KEYS: InquiryFieldKey[] = ['name', 'phone', 'email', 'postalCode', 'message'];
 
 function readInput(form: HTMLFormElement): InquiryInput {
   const data = new FormData(form);
@@ -32,6 +26,10 @@ function readInput(form: HTMLFormElement): InquiryInput {
 
 function syncReplyTo(form: HTMLFormElement, email: string): void {
   let field = form.querySelector('input[name="_replyto"]');
+  if (!email) {
+    if (field instanceof HTMLInputElement) field.remove();
+    return;
+  }
   if (!(field instanceof HTMLInputElement)) {
     field = form.ownerDocument.createElement('input');
     field.type = 'hidden';
@@ -41,22 +39,27 @@ function syncReplyTo(form: HTMLFormElement, email: string): void {
   field.value = email;
 }
 
-function describedBy(doc: Document, fieldId: string, invalid: boolean): string {
-  const ids: string[] = [];
-  if (doc.getElementById(`${fieldId}-hint`)) ids.push(`${fieldId}-hint`);
-  if (invalid) ids.push(`${fieldId}-error`);
-  return ids.join(' ');
+function part(form: HTMLFormElement, name: string): HTMLElement | null {
+  const node = form.querySelector(`[data-inquiry-part="${name}"]`);
+  return node instanceof HTMLElement ? node : null;
 }
 
-function setFieldError(doc: Document, key: InquiryFieldKey, message: string | undefined): void {
-  const field = doc.getElementById(FIELD_IDS[key]);
-  const error = doc.getElementById(`${FIELD_IDS[key]}-error`);
+function fieldElement(form: HTMLFormElement, key: InquiryFieldKey): Element | null {
+  return form.querySelector(`[data-inquiry-field="${key}"]`);
+}
+
+function setFieldError(form: HTMLFormElement, key: InquiryFieldKey, message: string | undefined): void {
+  const field = fieldElement(form, key);
+  const error = form.querySelector(`[data-inquiry-error-for="${key}"]`);
+  const hint = form.querySelector(`[data-inquiry-hint-for="${key}"]`);
   if (error) error.textContent = message ?? '';
   if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) {
-    const description = describedBy(doc, field.id, Boolean(message));
+    const ids: string[] = [];
+    if (hint instanceof HTMLElement && hint.id) ids.push(hint.id);
+    if (message && error instanceof HTMLElement && error.id) ids.push(error.id);
     if (message) field.setAttribute('aria-invalid', 'true');
     else field.removeAttribute('aria-invalid');
-    if (description) field.setAttribute('aria-describedby', description);
+    if (ids.length > 0) field.setAttribute('aria-describedby', ids.join(' '));
     else field.removeAttribute('aria-describedby');
   }
 }
@@ -68,23 +71,22 @@ function setBusy(form: HTMLFormElement, submit: HTMLButtonElement | null, busy: 
   submit.textContent = busy ? '送信しています…' : '送信する';
 }
 
-export function bindContactForm(doc: Document): void {
-  const form = doc.getElementById('contact-form');
-  if (!(form instanceof HTMLFormElement) || form.dataset.bound === 'true') return;
+function bindOneContactForm(form: HTMLFormElement): void {
+  if (form.dataset.bound === 'true') return;
   form.dataset.bound = 'true';
   form.noValidate = true;
 
-  const status = doc.getElementById('contact-status');
-  const formError = doc.getElementById('contact-form-error');
-  const success = doc.getElementById('contact-success');
-  const fields = doc.getElementById('contact-fields');
-  const fallback = doc.getElementById('contact-native-submit');
-  const submit = doc.getElementById('contact-submit');
+  const status = part(form, 'status');
+  const formError = part(form, 'error');
+  const success = part(form, 'success');
+  const fields = part(form, 'fields');
+  const fallback = part(form, 'native');
+  const submit = part(form, 'submit');
   const submitButton = submit instanceof HTMLButtonElement ? submit : null;
 
   const clearErrors = () => {
-    (Object.keys(FIELD_IDS) as InquiryFieldKey[]).forEach((key) => setFieldError(doc, key, undefined));
-    if (formError) {
+    FIELD_KEYS.forEach((key) => setFieldError(form, key, undefined));
+    if (formError instanceof HTMLElement) {
       formError.textContent = '';
       formError.hidden = true;
     }
@@ -92,9 +94,16 @@ export function bindContactForm(doc: Document): void {
 
   form.addEventListener('input', (event) => {
     const target = event.target;
-    if (!(target instanceof HTMLElement) || !target.id) return;
-    const key = (Object.keys(FIELD_IDS) as InquiryFieldKey[]).find((item) => FIELD_IDS[item] === target.id);
-    if (key) setFieldError(doc, key, undefined);
+    if (!(target instanceof HTMLElement)) return;
+    const key = target.getAttribute('data-inquiry-field');
+    if (key === 'phone' || key === 'email') {
+      setFieldError(form, 'phone', undefined);
+      setFieldError(form, 'email', undefined);
+      return;
+    }
+    if (key && FIELD_KEYS.includes(key as InquiryFieldKey)) {
+      setFieldError(form, key as InquiryFieldKey, undefined);
+    }
   });
 
   form.addEventListener('submit', async (event) => {
@@ -108,8 +117,8 @@ export function bindContactForm(doc: Document): void {
     const keys = Object.keys(errors) as InquiryFieldKey[];
     if (keys.length > 0) {
       event.preventDefault();
-      keys.forEach((key) => setFieldError(doc, key, errors[key]));
-      const first = doc.getElementById(FIELD_IDS[keys[0]]);
+      keys.forEach((key) => setFieldError(form, key, errors[key]));
+      const first = fieldElement(form, keys[0]);
       if (first instanceof HTMLElement) first.focus();
       if (status) status.textContent = '入力内容をご確認ください。';
       return;
@@ -144,7 +153,14 @@ export function bindContactForm(doc: Document): void {
       formError.hidden = false;
       formError.textContent = result.message;
     }
-    if (fallback instanceof HTMLElement) fallback.hidden = false;
+    if (fallback) fallback.hidden = false;
     if (status) status.textContent = result.message;
+  });
+}
+
+/** Binds every inquiry form on the page. Extra forms use data-inquiry-* inside the form. */
+export function bindContactForm(doc: Document): void {
+  doc.querySelectorAll('form[data-inquiry-form]').forEach((node) => {
+    if (node instanceof HTMLFormElement) bindOneContactForm(node);
   });
 }

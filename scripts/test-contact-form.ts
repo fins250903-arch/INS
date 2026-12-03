@@ -11,6 +11,7 @@ import {
   normalizePostalCode,
   parseFormSubmitResponse,
   submitInquiry,
+  CONTACT_METHOD_REQUIRED_ERROR,
   validateInquiry,
   type FetchLike
 } from '../src/lib/contact-form.ts';
@@ -66,19 +67,39 @@ assert.equal(FORM_SUBMIT_EMAIL_CONSTRAINT.defaultTemplate, 'basic');
 assert.equal(validateInquiry(sample).phone, undefined);
 assert.equal(validateInquiry(sample).email, undefined);
 assert.equal(validateInquiry(sample).postalCode, undefined);
-assert.ok(validateInquiry({ ...sample, phone: '' }).phone);
-assert.ok(validateInquiry({ ...sample, phone: '84280866' }).phone);
-assert.ok(validateInquiry({ ...sample, email: '' }).email);
+assert.equal(validateInquiry({ ...sample, phone: '' }).phone, undefined);
+assert.equal(validateInquiry({ ...sample, phone: '' }).email, undefined);
+assert.ok(validateInquiry({ ...sample, phone: '84280866', email: '' }).phone);
+assert.equal(validateInquiry({ ...sample, email: '' }).email, undefined);
+assert.equal(validateInquiry({ ...sample, email: '' }).phone, undefined);
 assert.ok(validateInquiry({ ...sample, email: 'not-an-email' }).email);
 assert.ok(validateInquiry({ ...sample, email: 'a@b' }).email);
 assert.equal(validateInquiry({ ...sample, email: 'taro@example.com' }).email, undefined);
-assert.ok(validateInquiry({ ...sample, postalCode: '' }).postalCode);
+assert.equal(validateInquiry({ ...sample, postalCode: '' }).postalCode, undefined);
 assert.ok(validateInquiry({ ...sample, postalCode: '123456' }).postalCode);
 assert.ok(validateInquiry({ ...sample, postalCode: '12345678' }).postalCode);
 assert.equal(validateInquiry({ ...sample, phone: '070-8428-0866', postalCode: '0010000' }).phone, undefined);
 assert.equal(validateInquiry({ ...sample, postalCode: '0010000' }).postalCode, undefined);
+assert.equal(validateInquiry({ ...sample, postalCode: '530-0001' }).postalCode, undefined);
 assert.equal(validateInquiry({ ...sample, postalCode: '001-0000' }).postalCode, undefined);
 assert.equal(Object.keys(validateInquiry({ ...sample, message: '' })).includes('message'), true);
+
+const bothMissing = validateInquiry({ ...sample, phone: '  ', email: '' });
+assert.equal(bothMissing.phone, CONTACT_METHOD_REQUIRED_ERROR);
+assert.equal(bothMissing.email, CONTACT_METHOD_REQUIRED_ERROR);
+assert.equal(bothMissing.postalCode, undefined);
+
+const phoneOnlyInput = validateInquiry({ ...sample, email: '', postalCode: '' });
+assert.equal(phoneOnlyInput.phone, undefined);
+assert.equal(phoneOnlyInput.email, undefined);
+assert.equal(phoneOnlyInput.postalCode, undefined);
+assert.equal(phoneOnlyInput.name, undefined);
+assert.equal(phoneOnlyInput.message, undefined);
+
+const emailOnlyInput = validateInquiry({ ...sample, phone: '', postalCode: '' });
+assert.equal(emailOnlyInput.phone, undefined);
+assert.equal(emailOnlyInput.email, undefined);
+assert.equal(emailOnlyInput.postalCode, undefined);
 
 let calls = 0;
 const mockFetch: FetchLike = async (url, init) => {
@@ -121,15 +142,47 @@ const blocked = await submitInquiry({ ...sample, name: '' }, async () => {
 assert.equal(blocked.ok, false);
 assert.match(blocked.message, /入力内容/);
 
-const blockedEmail = await submitInquiry({ ...sample, email: '' }, async () => {
+const blockedEmail = await submitInquiry({ ...sample, email: 'not-an-email' }, async () => {
   throw new Error('network must not be called');
 });
 assert.equal(blockedEmail.ok, false);
 
-const blockedPostal = await submitInquiry({ ...sample, postalCode: '' }, async () => {
+const blockedBoth = await submitInquiry({ ...sample, phone: '', email: '  ' }, async () => {
+  throw new Error('network must not be called');
+});
+assert.equal(blockedBoth.ok, false);
+assert.match(blockedBoth.message, /入力内容/);
+
+const blockedPostal = await submitInquiry({ ...sample, postalCode: '12' }, async () => {
   throw new Error('network must not be called');
 });
 assert.equal(blockedPostal.ok, false);
+
+let phoneOnlyCalls = 0;
+const phoneOnlySent = await submitInquiry({ ...sample, email: '', postalCode: '' }, async (_url, init) => {
+  phoneOnlyCalls += 1;
+  const body = new URLSearchParams(init.body);
+  assert.equal(body.get('電話番号'), '070-8428-0866');
+  assert.equal(body.get('メールアドレス'), '');
+  assert.equal(body.get('郵便番号'), '');
+  assert.equal(body.get('_replyto'), null);
+  assert.equal(body.get('_next'), 'https://insbs.net/thanks/');
+  return { status: 200, text: async () => JSON.stringify({ success: true }) };
+});
+assert.equal(phoneOnlyCalls, 1);
+assert.equal(phoneOnlySent.ok, true);
+
+let emailOnlyCalls = 0;
+const emailOnlySent = await submitInquiry({ ...sample, phone: '', postalCode: '' }, async (_url, init) => {
+  emailOnlyCalls += 1;
+  const body = new URLSearchParams(init.body);
+  assert.equal(body.get('電話番号'), '');
+  assert.equal(body.get('メールアドレス'), 'taro@example.com');
+  assert.equal(body.get('_replyto'), 'taro@example.com');
+  return { status: 200, text: async () => JSON.stringify({ success: true }) };
+});
+assert.equal(emailOnlyCalls, 1);
+assert.equal(emailOnlySent.ok, true);
 
 const failed = await submitInquiry(sample, async () => {
   throw new Error('offline');

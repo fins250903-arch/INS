@@ -172,6 +172,45 @@ export const emergencyKeroseneSteps = [
   `中性洗剤を薄めた液で表面を拭き、数日臭いが残る場合は専門洗浄へ（灯油専用洗浄 1席${keroseneSeatPrice}）`
 ];
 
+/** Existing on-page limit. Do not rephrase the amount or this sentence. */
+export const KEROSENE_REMOVAL_LIMIT =
+  '※灯油、ネコのおしっこニオイは、完全に除去できない場合があります。';
+
+/** Customer benefit repeated on the Osaka kerosene page (first view, mid-page, footer). */
+export const keroseneBenefitLine =
+  '見積無料・立会不要。365日24時間、駐車場で灯油の洗浄まで完結します。';
+
+/** One visible line under the existing immediate steps. */
+export const keroseneImmediateExtra =
+  'エンジンと暖房は止めたまま。水や洗剤はかけ流さない。';
+
+export const keroseneSmellConclusion =
+  '臭いが残るのは、シートのウレタンとフロアマットの下に染み、揮発が遅いためです。';
+
+export const keroseneDiyConclusion =
+  '表面の軽い量は吸い取りまで。臭いが残る、または範囲が広いときは業者です。';
+
+/**
+ * Osaka kerosene answers. Visible FAQ, <details>, and FAQPage JSON-LD share these strings.
+ * Prices are the existing 灯油専用洗浄 line and the 車内清掃 base line only.
+ */
+export function osakaKeroseneFaqs(): { q: string; a: string }[] {
+  return [
+    {
+      q: '車内に灯油をこぼした直後にやることは？',
+      a: `結論：火気を近づけず、全ドアを開けて換気し、液体はこすらず吸い取ってください。エンジンはかけず、暖房もエアコンも入れません。水や洗剤はかけ流さず、表面だけ中性洗剤を薄めた液で軽く拭きます。強い洗剤や熱湯は使いません。数日臭いが残る場合は専門洗浄へ（灯油専用洗浄 1席${keroseneSeatPrice}）。`
+    },
+    {
+      q: '灯油の臭いが車内に残る理由は？',
+      a: '結論：シートのウレタンとフロアマットの下に油分が染み、揮発が遅いためです。表面を拭いても芯に残ると、ドアを閉めたあとに臭いが戻ります。布シートほど染み込みやすく、マットの下まで届くと自分での除去は難しくなります。'
+    },
+    {
+      q: '灯油こぼしは自分で落とせますか？業者に頼む目安は？',
+      a: `結論：こぼした直後に表面だけ吸い取れた軽い量は、換気して様子を見てください。臭いが翌日以降も残る、シートやマットの下まで染みた、量が多い、頭痛がする、という場合は業者の目安です。${kerosenePriceNote}${LP_FV_BASE_PRICE_LINE}。保険の見積書発行に対応します。${KEROSENE_REMOVAL_LIMIT}`
+    }
+  ];
+}
+
 export const emergencyPetSteps = [
   '固形分を除去後、尿はタオルで吸い取る',
   '塩素系漂白剤は使用しない（シート劣化・臭い固定化の原因）',

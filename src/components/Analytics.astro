@@ -1,0 +1,126 @@
+---
+/**
+ * One GA4 tag for every public page.
+ * Measurement ID: PUBLIC_GA4_ID at build time, otherwise the production property.
+ */
+const FALLBACK_GA4_ID = 'G-LTFRTZY7FE';
+const configured = import.meta.env.PUBLIC_GA4_ID;
+const ga4Id =
+	typeof configured === 'string' && /^G-[A-Z0-9]+$/.test(configured) ? configured : FALLBACK_GA4_ID;
+---
+
+<!-- Google tag (gtag.js). Loaded once from the shared Layout. -->
+<script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`}></script>
+<script is:inline define:vars={{ ga4Id }}>
+	window.dataLayer = window.dataLayer || [];
+	function gtag() {
+		dataLayer.push(arguments);
+	}
+	gtag('js', new Date());
+	gtag('config', ga4Id);
+
+	function pagePath() {
+		return window.location.pathname || '/';
+	}
+
+	function send(name, params) {
+		params.transport_type = 'beacon';
+		gtag('event', name, params);
+	}
+
+	function isLineHost(hostname) {
+		var host = (hostname || '').toLowerCase();
+		return host === 'lin.ee' || host === 'line.me' || host.endsWith('.lin.ee') || host.endsWith('.line.me');
+	}
+
+	function isSameSite(url) {
+		if (url.origin === window.location.origin) return true;
+		return /(^|\.)insbs\.net$/i.test(url.hostname);
+	}
+
+	function isContactDestination(url) {
+		if (!isSameSite(url)) return false;
+		if (url.hash === '#contact-form') return true;
+		var path = (url.pathname || '/').replace(/\/+$/, '') || '/';
+		return path === '/contact';
+	}
+
+	document.addEventListener(
+		'click',
+		function (event) {
+			var node = event.target;
+			if (node && node.nodeType === 3) node = node.parentElement;
+			if (!node || !node.closest) return;
+
+			var anchor = node.closest('a');
+			var href = '';
+			if (anchor) {
+				href = anchor.getAttribute('href') || '';
+			} else {
+				var button = node.closest('button');
+				if (!button) return;
+				href = button.getAttribute('formaction') || button.getAttribute('data-href') || '';
+			}
+			if (!href) return;
+
+			if (/^tel:/i.test(href)) {
+				var telUrl = href;
+				try {
+					telUrl = new URL(href, window.location.href).href;
+				} catch (error) {
+					telUrl = href;
+				}
+				send('tel_click', { link_url: telUrl, page_path: pagePath() });
+				return;
+			}
+
+			var url;
+			try {
+				url = new URL(href, window.location.href);
+			} catch (error) {
+				return;
+			}
+
+			if (isLineHost(url.hostname)) {
+				send('line_click', { link_url: url.href, page_path: pagePath() });
+				return;
+			}
+
+			if (isContactDestination(url)) {
+				send('contact_click', { method: 'form', link_url: url.href, page_path: pagePath() });
+			}
+		},
+		true
+	);
+
+	var leadSent = false;
+	function sendLead() {
+		if (leadSent) return;
+		leadSent = true;
+		send('generate_lead', { method: 'form', page_path: pagePath() });
+	}
+
+	var path = pagePath().replace(/\/+$/, '') || '/';
+	if (path === '/thanks') sendLead();
+
+	function watchFormSuccess() {
+		var success = document.getElementById('contact-success');
+		if (!success || typeof MutationObserver !== 'function') return;
+		var sent = false;
+		var fire = function () {
+			if (sent || success.hasAttribute('hidden')) return;
+			sent = true;
+			sendLead();
+		};
+		new MutationObserver(fire).observe(success, {
+			attributes: true,
+			attributeFilter: ['hidden']
+		});
+	}
+
+	if (document.readyState === 'loading') {
+		document.addEventListener('DOMContentLoaded', watchFormSuccess);
+	} else {
+		watchFormSuccess();
+	}
+</script>

@@ -70,6 +70,9 @@ const EMAIL_ERROR = 'メールアドレスの形式で入力してください�
 const POSTAL_ERROR =
   '郵便番号は、先頭の0を残した7桁で入力してください。ハイフン（例: 001-0000）も使えます。';
 
+/** Shown when both phone and email are blank. Either one is enough. */
+export const CONTACT_METHOD_REQUIRED_ERROR = '電話番号かメールのどちらかを入力してください';
+
 /** Full-width digits and common hyphen characters. Does not drop leading zeros. */
 export function coerceNumericText(value: string): string {
   return value
@@ -105,14 +108,15 @@ export function validateInquiry(input: InquiryInput): FieldErrors {
   if (!name) errors.name = 'お名前を入力してください。';
   else if (name.length > 80) errors.name = 'お名前は80文字以内で入力してください。';
 
-  if (!phone) errors.phone = '電話番号を入力してください。';
-  else if (!isPhone(phone)) errors.phone = PHONE_ERROR;
+  if (!phone && !email) {
+    errors.phone = CONTACT_METHOD_REQUIRED_ERROR;
+    errors.email = CONTACT_METHOD_REQUIRED_ERROR;
+  } else {
+    if (phone && !isPhone(phone)) errors.phone = PHONE_ERROR;
+    if (email && !isEmail(email)) errors.email = EMAIL_ERROR;
+  }
 
-  if (!email) errors.email = 'メールアドレスを入力してください。';
-  else if (!isEmail(email)) errors.email = EMAIL_ERROR;
-
-  if (!postalCode) errors.postalCode = '郵便番号を入力してください。';
-  else if (!/^\d{3}-?\d{4}$/.test(postalCode)) errors.postalCode = POSTAL_ERROR;
+  if (postalCode && !/^\d{3}-?\d{4}$/.test(postalCode)) errors.postalCode = POSTAL_ERROR;
 
   if (!message) errors.message = '相談内容を入力してください。';
   else if (message.length > 2000) errors.message = '相談内容は2000文字以内で入力してください。';
@@ -135,17 +139,18 @@ function isPhone(value: string): boolean {
 /** Ordered fields. Reserved keys stay after the inquiry labels. */
 export function buildInquiryEntries(input: InquiryInput): Array<[string, string]> {
   const email = normalizeEmail(input.email);
-  return [
+  const entries: Array<[string, string]> = [
     ['お名前', input.name.trim()],
     ['電話番号', normalizePhone(input.phone)],
     ['メールアドレス', email],
     ['郵便番号', normalizePostalCode(input.postalCode)],
     ['相談内容', normalizeMessage(input.message)],
-    ['_subject', INQUIRY_SUBJECT],
-    ['_replyto', email],
-    ['_honey', input.honey ?? ''],
-    ['_next', INQUIRY_NEXT_URL]
+    ['_subject', INQUIRY_SUBJECT]
   ];
+  // Reply-To is the visitor address. Omit it when they left email blank and gave a phone number.
+  if (email) entries.push(['_replyto', email]);
+  entries.push(['_honey', input.honey ?? ''], ['_next', INQUIRY_NEXT_URL]);
+  return entries;
 }
 
 export function encodeInquiryBody(input: InquiryInput): string {
