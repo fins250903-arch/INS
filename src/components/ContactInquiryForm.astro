@@ -86,14 +86,14 @@ const domId = (name: string) => `${prefix}${name}`;
         inputmode="tel"
         maxlength="16"
         autocomplete="tel"
-        placeholder="090-1234-5678"
+        placeholder="0××-××××-××××"
         pattern="0[0-9-]{9,15}"
         title="先頭の0を残した数字とハイフンで入力してください"
         aria-describedby={domId('contact-phone-hint')}
         class="mt-1 w-full min-h-12 rounded-lg border border-gray-300 px-3 py-3 text-[16px] text-gray-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900"
       />
       <p id={domId('contact-phone-hint')} data-inquiry-hint-for="phone" class="mt-1 text-xs leading-relaxed text-gray-600">
-        先頭の0はそのまま残ります。ハイフンあり（090-1234-5678）でも送信できます。
+        先頭の0はそのまま残ります。ハイフンあり（0××-××××-××××）でも送信できます。
       </p>
       <p id={domId('contact-phone-error')} data-inquiry-error-for="phone" class="mt-1 text-sm font-bold text-cta-red" role="alert"></p>
     </div>
@@ -134,14 +134,14 @@ const domId = (name: string) => `${prefix}${name}`;
         inputmode="numeric"
         maxlength="8"
         autocomplete="postal-code"
-        placeholder="530-0001"
+        placeholder="×××-××××"
         pattern="[0-9]{3}-?[0-9]{4}"
         title="先頭の0を残した7桁で入力してください"
         aria-describedby={domId('contact-postal-hint')}
         class="mt-1 w-full min-h-12 rounded-lg border border-gray-300 px-3 py-3 text-[16px] text-gray-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900"
       />
       <p id={domId('contact-postal-hint')} data-inquiry-hint-for="postalCode" class="mt-1 text-xs leading-relaxed text-gray-600">
-        未入力でも送信できます。入力する場合、先頭の0はそのまま残ります。ハイフンあり（530-0001）でも送信できます。
+        未入力でも送信できます。入力する場合、先頭の0はそのまま残ります。ハイフンあり（×××-××××）でも送信できます。
       </p>
       <p id={domId('contact-postal-error')} data-inquiry-error-for="postalCode" class="mt-1 text-sm font-bold text-cta-red" role="alert"></p>
     </div>

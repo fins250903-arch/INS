@@ -9,7 +9,6 @@ import {
   FLOW_STEPS,
   FV_IMAGE,
   GALLERY,
-  GRADE_LINE,
   KEROSENE_BLOG_LINKS,
   TOUYU_HOKEN_AUTHOR_NOTE,
   TOUYU_HOKEN_LINE,
@@ -36,6 +35,11 @@ import {
   touyuHokenPath,
   touyuKobosiHref
 } from '../../data/touyu-hoken';
+import {
+  TOUYU_HOKEN_INDEX_PATH,
+  nearbyTouyuHokenRegions,
+  touyuHokenNeighborHref
+} from '../../data/touyu-hoken-nearby';
 import { BUSINESS_NAME, SITE_HOME_PATH } from '../../data/site';
 import Layout from '../../layouts/Layout.astro';
 import { buildTouyuHokenJsonLd } from '../../lib/touyu-hoken-json-ld';
@@ -72,6 +76,7 @@ const jsonLd = buildTouyuHokenJsonLd({
   breadcrumbs: crumbs
 });
 const updated = publishedLabel();
+const nearbyPages = nearbyTouyuHokenRegions(region.slug).map(touyuHokenNeighborHref);
 ---
 
 <Layout
@@ -111,10 +116,9 @@ const updated = publishedLabel();
         <p class="hero-badge">【{region.regionFull}】車内・荷室の灯油こぼし</p>
         <h1 id="touyu-h1">{h1Text(region)}</h1>
         <p class="hero-custody">{CUSTODY_LINE}</p>
-        <p class="hero-grade">{GRADE_LINE}</p>
         <div class="hero-actions">
           <a class="btn-phone" href={TOUYU_HOKEN_PHONE_HREF}>電話 {TOUYU_HOKEN_PHONE_DISPLAY}</a>
-          <a class="btn-line" href={TOUYU_HOKEN_LINE} target="_blank" rel="noopener noreferrer">LINEで写真を送る</a>
+          <a class="btn-line" href={TOUYU_HOKEN_LINE} target="_blank" rel="noopener noreferrer">LINE相談</a>
         </div>
       </div>
       <div class="hero-panel">
@@ -135,7 +139,7 @@ const updated = publishedLabel();
     </nav>
 
     <section class="block" aria-labelledby="heading-insurance">
-      <h2 id="heading-insurance">{region.regionFull}で車内や荷室に灯油をこぼしたら、車両保険は使えますか？</h2>
+      <h2 id="heading-insurance">{region.regionFull}の灯油こぼしは、車両保険を使う場合の洗浄です</h2>
       <p class="lead">{answer}</p>
     </section>
 
@@ -172,7 +176,7 @@ const updated = publishedLabel();
     </section>
 
     <section class="block" aria-labelledby="heading-decide">
-      <h2 id="heading-decide">保険を使うか迷うときは、何を比べればよいですか？</h2>
+      <h2 id="heading-decide">車両保険の確認で、保険会社に聞くことは何ですか？</h2>
       <ul>
         {decisionPoints(region).map((point) => <li>{point}</li>)}
       </ul>
@@ -246,6 +250,20 @@ const updated = publishedLabel();
       </div>
     </section>
 
+    <section class="block" aria-labelledby="heading-nearby">
+      <h2 id="heading-nearby">近くの県の灯油こぼし・車両保険</h2>
+      <ul class="nearby">
+        {nearbyPages.map((link) => (
+          <li>
+            <a href={link.href}>{link.label}</a>
+          </li>
+        ))}
+      </ul>
+      <p class="nearby-index">
+        <a href={TOUYU_HOKEN_INDEX_PATH}>対応エリア一覧を見る</a>
+      </p>
+    </section>
+
     <section class="block" aria-labelledby="heading-related">
       <h2 id="heading-related">関連ページ</h2>
       <ul>
@@ -275,7 +293,7 @@ const updated = publishedLabel();
     <TouyuHokenCta instance="foot" tone="band" />
   </main>
   <Footer regionFull={region.regionFull} regionName={region.regionName} copyMode="custody" />
-  <FloatingCTA phoneLabel="灯油の相談" />
+  <FloatingCTA phoneLabel="お電話ください" />
 </Layout>
 
 <style>
@@ -421,6 +439,16 @@ const updated = publishedLabel();
   }
   img { max-width: 100%; height: auto; }
   figcaption, .fine, .end-note { font-size: 0.85rem; color: #475569; }
+  .nearby {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .nearby a, .nearby-index a { color: #065f46; font-weight: 700; }
+  .nearby-index { margin: 0.8rem 0 0; }
   .gallery { grid-template-columns: 1fr; }
   @media (min-width: 800px) {
     h1 { font-size: 2.4rem; }

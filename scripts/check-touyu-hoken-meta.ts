@@ -20,6 +20,9 @@ for (const region of TOUYU_HOKEN_REGIONS) {
     description.includes('車内') &&
     description.includes('荷室') &&
     description.includes('お預かり') &&
+    description.includes('車両保険') &&
+    !description.includes('使える場合') &&
+    !description.includes('自社工場') &&
     (region.slug !== 'osaka' || description === OSAKA_META_DESCRIPTION) &&
     (!REMOTE_ISLAND_SLUGS.has(region.slug) || description.includes('離島は対応エリア外です。')) &&
     !seen.has(description);

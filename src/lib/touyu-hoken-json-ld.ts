@@ -73,7 +73,7 @@ export function buildTouyuHokenJsonLd(input: {
   const service: Record<string, unknown> = {
     '@type': 'Service',
     '@id': serviceId,
-    name: `${BUSINESS_NAME}｜${input.region.regionFull}の灯油こぼしお預かり洗浄`,
+    name: `${BUSINESS_NAME}｜${input.region.regionFull}の灯油こぼし（車両保険を使う場合）`,
     serviceType: ['車内・荷室の灯油こぼし洗浄', '車両お預かり洗浄', '消臭'],
     description: input.description,
     image: imageUrl,

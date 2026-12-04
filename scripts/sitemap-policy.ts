@@ -41,6 +41,7 @@ export function includeInSitemap(pageUrl: string): boolean {
   }
 
   const normalizedPath = pathname.endsWith('/') ? pathname : `${pathname}/`;
+  if (normalizedPath === '/touyu-hoken/') return true;
   // Insurance pickup pages stay indexable. Okayama's other URLs are noindex
   // and dropped here; /okayama/touyu-hoken/ is a new page and stays in the sitemap.
   // Hiroshima uses the slug hiroshima because /hirosima/* still redirects home.
