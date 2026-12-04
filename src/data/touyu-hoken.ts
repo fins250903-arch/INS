@@ -30,8 +30,9 @@ export const CUSTODY_LINE = '車両保険を使って、お車をお預かりし
 export const SERVICE_LINE = '車両保険を使う場合のサービスです。';
 
 /** Shared reason. Shown once in the lead and once in the FAQ, not in every paragraph. */
-export const INSURANCE_REQUIRED_LINE =
-  '車両保険が使えない場合は、費用が高額になるためお預かりできません。';
+export const INSURANCE_REQUIRED_LINE = '車両保険が使えない場合は、費用が高額になります。';
+
+export const H1_INSURANCE_LINE = '車両保険をご利用で徹底洗浄';
 
 export const GRADE_LINE =
   '可否や等級、免責は保険会社・代理店にご確認ください。承認は保証しません。補償対象になれば、1等級ダウン事故として扱われる場合があります（保険会社・ご契約内容により異なります）。';
@@ -726,8 +727,11 @@ export function pageTitle(region: TouyuHokenRegion): string {
 }
 
 export function h1Text(region: TouyuHokenRegion): string {
-  if (region.slug === 'tokyou') return '東京都の車内・荷室の灯油こぼし\n車両保険を使ってお預かりします';
-  return H1_SHAPES[(shapeIndex(region) + 5) % H1_SHAPES.length](region);
+  const shaped =
+    region.slug === 'tokyou'
+      ? '東京都の車内・荷室の灯油こぼし'
+      : H1_SHAPES[(shapeIndex(region) + 5) % H1_SHAPES.length](region).split('\n')[0];
+  return `${shaped}\n${H1_INSURANCE_LINE}`;
 }
 
 /** One or two whole sentences from the intro. Not used as the meta description. */
@@ -826,7 +830,7 @@ export function faqsFor(region: TouyuHokenRegion): Faq[] {
     ...regionCopy(region.slug).faqs,
     {
       q: `${region.regionName}の灯油こぼしは、いくらかかりますか？`,
-      a: `結論：${SERVICE_LINE}${ESTIMATE_LINE}可否は保険会社・代理店にご確認ください。`
+      a: `結論：${SERVICE_LINE}可否は保険会社・代理店にご確認ください。`
     }
   ];
 }
@@ -914,7 +918,14 @@ function assertRegionCopy(region: TouyuHokenRegion): void {
     ...decisionPoints(region),
     ...faqsFor(region).flatMap((faq) => [faq.q, faq.a])
   ].join('\n');
+  const h1Lines = h1Text(region).split('\n');
+  if (h1Lines.length !== 2 || h1Lines[1] !== H1_INSURANCE_LINE) {
+    throw new Error(`h1 insurance line ${region.slug}`);
+  }
   if (blob.includes('車両保険を活用')) throw new Error(`definitive insurance wording ${region.slug}`);
+  if (blob.includes('費用が高額になるためお預かりできません') || blob.includes(ESTIMATE_LINE)) {
+    throw new Error(`old cost wording ${region.slug}`);
+  }
   if (/使える場合|使えるかは|使うかどうか|自費|自社工場/.test(blob)) {
     throw new Error(`optional insurance or located factory wording ${region.slug}`);
   }

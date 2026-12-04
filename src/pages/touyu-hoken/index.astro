@@ -2,14 +2,14 @@
 import FloatingCTA from '../../components/FloatingCTA.astro';
 import Footer from '../../components/Footer.astro';
 import Header from '../../components/Header.astro';
-import { touyuHokenPath } from '../../data/touyu-hoken';
+import { INSURANCE_REQUIRED_LINE, touyuHokenPath } from '../../data/touyu-hoken';
 import { TOUYU_HOKEN_INDEX_PATH, touyuHokenAreaGroups } from '../../data/touyu-hoken-nearby';
 import Layout from '../../layouts/Layout.astro';
 import { buildTouyuHokenIndexJsonLd } from '../../lib/touyu-hoken-index-json-ld';
 
 const title = '灯油こぼしの対応エリア｜車両保険を使ってお預かり';
 const description =
-  '車内・荷室の灯油こぼしは、車両保険を使ってお車をお預かりし、工場で洗浄します。車両保険を使う場合のサービスです。車両保険が使えない場合は、費用が高額になるためお預かりできません。北海道・沖縄と離島は対応エリア外です。';
+  `車内・荷室の灯油こぼしは、車両保険を使ってお車をお預かりし、工場で洗浄します。車両保険を使う場合のサービスです。${INSURANCE_REQUIRED_LINE}北海道・沖縄と離島は対応エリア外です。`;
 const groups = touyuHokenAreaGroups();
 const jsonLd = buildTouyuHokenIndexJsonLd({ title, description });
 ---
