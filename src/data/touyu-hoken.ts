@@ -25,7 +25,7 @@ export const TOUYU_HOKEN_BUSINESS = BUSINESS_NAME;
 export const TOUYU_HOKEN_AUTHOR = '今井 雄策';
 export const TOUYU_HOKEN_AUTHOR_ROLE = SITE_PERSON_JOB_TITLE;
 
-export const CUSTODY_LINE = '車両保険を使って、お車をお預かりし、工場で洗浄します。';
+export const CUSTODY_LINE = '車両保険を使って、代車と入替で、お車をお預かりし、工場で洗浄します。';
 
 export const SERVICE_LINE = '車両保険を使う場合のサービスです。';
 
@@ -58,7 +58,7 @@ export const OSAKA_META_DESCRIPTION =
   '大阪府の車内・荷室の灯油こぼしは、車両保険を使ってお車をお預かりし、工場で洗浄します。車両保険を使う場合のサービスです。可否は保険会社・代理店にご確認ください。';
 
 export const BENEFITS = [
-  '車両保険を使って、お車をお預かりし、工場で洗浄します。',
+  '車両保険を使って、代車と入替で、お車をお預かりし、工場で洗浄します。',
   '車両保険を使う場合のサービスです。可否は保険会社・代理店にご確認ください。',
   '承認は保証しません。等級や免責は、保険会社・ご契約内容により異なります。'
 ] as const;
