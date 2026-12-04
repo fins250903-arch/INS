@@ -38,6 +38,7 @@ categories:
 - [100mlこぼれた灯油の臭いを消す！ボクシー専用5分でできる洗浄術](/blog/fukuoka/boxytoyu/)
 - [1Lこぼれた灯油の臭いを消す！ボクシー専用5分でできる洗浄術](/blog/fukuoka/boxytoyu1/)
 - [1Lこぼれた灯油の臭いを消す！セレナ専用5分でできる洗浄術](/blog/saitama/1l5/)
+- [灯油こぼしは車をお預かりして洗う（車両保険の相談）](/saitama/touyu-hoken/)
 <!-- /aio-answer-first -->
 
 大宮バイパスから少し入った住宅街。  

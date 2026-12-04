@@ -1,6 +1,8 @@
 export type FooterRegionProps = {
   regionName?: string;
   regionFull?: string;
+  /** Custody pages use factory wording. The default stays the visit copy. */
+  copyMode?: 'visit' | 'custody';
 };
 
 export type FooterCopy = { tagline: string; intro: string; area: string };
@@ -15,6 +17,14 @@ export function shortRegionLabel(full: string): string {
 export function resolveFooterCopy(props: FooterRegionProps): FooterCopy {
   const regionFull = props.regionFull?.trim();
   const regionName = (props.regionName ?? (regionFull ? shortRegionLabel(regionFull) : '')).trim();
+
+  if (props.copyMode === 'custody' && regionFull && regionName) {
+    return {
+      tagline: `${regionName}の灯油お預かり洗浄`,
+      intro: `${regionFull}の車内・荷室の灯油こぼしは、お車をお預かりして自社工場で洗浄します。365日24時間、ご相談を受け付けています。`,
+      area: '離島・島しょ部は対応エリア外です。受け渡しの段取りは、お電話でご確認ください。'
+    };
+  }
 
   if (regionFull === '大阪府') {
     return {

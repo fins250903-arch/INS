@@ -38,6 +38,7 @@ import {
   insuranceMatrixNote,
   insuranceMatrixRows
 } from '../data/lp-aio-content';
+import { TOUYU_HOKEN_REGIONS, touyuHokenPath } from '../data/touyu-hoken';
 import { buildRegionFaqs } from '../data/lp-faqs';
 import { keywordLps } from '../data/keyword-lp';
 import { regionLpLinks } from '../data/region-lp-links';
@@ -237,6 +238,10 @@ const pricingNotes = pricingNotesForRegion(regionSlug);
 const regionalIntro = getRegionalIntro(regionSlug, regionName, regionFull);
 const hasKeywordMatrix = Boolean(regionSlug && regionLpLinks.some((region) => region.slug === regionSlug));
 const vomitKeywordHref = hasKeywordMatrix ? `/${regionSlug}/shanai-outo/` : hrefForSlug('outo1');
+const touyuHokenHref =
+  regionSlug && TOUYU_HOKEN_REGIONS.some((region) => region.slug === regionSlug)
+    ? touyuHokenPath(regionSlug)
+    : '';
 
 const [updatedYear, updatedMonth, updatedDay] = SITE_CONTENT_UPDATED.split('-');
 const contentUpdatedJa = `${updatedYear}年${Number(updatedMonth)}月${Number(updatedDay)}日`;
@@ -423,6 +428,12 @@ const formatDate = (date: Date) => {
           {regionSlug === 'osaka' && (
             <>
               <a href="/osaka/touyu-kobosi/" class="font-semibold text-cta-red underline hover:text-primary">灯油こぼしの緊急ページを見る</a>
+              ／
+            </>
+          )}
+          {touyuHokenHref && (
+            <>
+              <a href={touyuHokenHref} class="font-semibold text-cta-red underline hover:text-primary">灯油こぼし・車両保険のご相談はこちら</a>
               ／
             </>
           )}
