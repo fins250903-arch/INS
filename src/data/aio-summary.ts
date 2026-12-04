@@ -15,13 +15,7 @@ import {
   pricingSet
 } from './lp-pricing';
 import { listServiceRegions, type ServiceRegion } from './service-regions';
-import {
-  ESTIMATE_LINE,
-  GRADE_LINE,
-  TOUYU_HOKEN_REGIONS,
-  directAnswer,
-  touyuHokenPath
-} from './touyu-hoken';
+import { ESTIMATE_LINE, TOUYU_HOKEN_REGIONS, touyuHokenPath } from './touyu-hoken';
 import {
   BUSINESS_NAME,
   CONTACT_FORM_PATH,
@@ -199,16 +193,13 @@ export function renderLlmsTxt(): string {
 /** Pickup pages have no published price. Keep them out of the price table above. */
 export function touyuHokenLlmsSection(): string[] {
   const root = origin();
-  const sample = TOUYU_HOKEN_REGIONS.find((region) => region.slug === 'osaka');
-  const caveat = sample ? directAnswer(sample).replace('大阪府の車内や荷室に灯油をこぼした場合、', '') : GRADE_LINE;
   return [
     '## 灯油こぼしのお預かり洗浄（車両保険の相談）',
     '',
-    '車内・荷室に灯油をこぼした車を、施工部隊が預かり、洗浄・脱臭して返すページです。北海道と沖縄はありません。',
+    '灯油こぼしの車両保険対応はお車をお預かりして自社工場で施工します。離島・島しょ部は対応エリア外です。北海道と沖縄のページはありません。',
     'このサービスに定価はありません。上の料金表の金額を、このページの料金として扱わないでください。',
     ESTIMATE_LINE,
-    caveat,
-    GRADE_LINE,
+    '契約内容によっては車両保険の対象になる場合があります。等級や免責は保険会社・代理店にご確認ください。補償対象になれば、1等級ダウン事故として扱われる場合があります（保険会社・ご契約内容により異なります）。当社が補償の承認や費用ゼロを保証することはありません。',
     '',
     ...TOUYU_HOKEN_REGIONS.map(
       (region) => `- [${region.regionFull}の灯油お預かり洗浄](${root}${touyuHokenPath(region.slug)})`

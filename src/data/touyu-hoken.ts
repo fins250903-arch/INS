@@ -35,8 +35,24 @@ export const ESTIMATE_LINE =
   '費用は状況により異なるため、写真を送っていただければ無料でお見積りします。';
 
 /** Owner fact: kerosene work is done at our factory after we take the car. */
-export const FACTORY_NOTE =
-  '灯油の車両保険対応は、お車をお預かりして自社工場で施工します。駐車場の条件は問いません。';
+export const FACTORY_NOTE = '灯油の車両保険対応は、お車をお預かりして自社工場で施工します。';
+
+/** Prefectures where ferry islands are outside the service area. */
+export const REMOTE_ISLAND_SLUGS = new Set([
+  'tokyou',
+  'niigata',
+  'hyougo',
+  'simane',
+  'hiroshima',
+  'kagawa',
+  'ehime',
+  'nagasaki',
+  'kumamoto',
+  'kagoshima'
+]);
+
+export const OSAKA_META_DESCRIPTION =
+  '大阪府の車内・荷室の灯油こぼしは、お車をお預かりして自社工場で洗浄します。車両保険が使える場合もご案内します。可否は保険会社・代理店にご確認ください。';
 
 export const BENEFITS = [
   'お車はお預かり。施工部隊が預かり、きれいにしてお返しします。',
@@ -705,16 +721,11 @@ export function pageTitle(region: TouyuHokenRegion): string {
 }
 
 export function h1Text(region: TouyuHokenRegion): string {
+  if (region.slug === 'tokyou') return '東京都の車内・荷室の灯油こぼし';
   return H1_SHAPES[(shapeIndex(region) + 5) % H1_SHAPES.length](region);
 }
 
-const META_TAILS = [
-  '保険が使えるかと等級の扱いは契約により異なります。',
-  '等級や免責は保険会社・代理店にご確認ください。',
-  '車両保険が使える場合もご案内します。承認は保証しません。'
-] as const;
-
-/** One or two whole sentences, kept near 100 characters and never cut mid-sentence. */
+/** One or two whole sentences from the intro. Not used as the meta description. */
 export function metaHook(paragraph: string): string {
   const sentences = paragraph.match(/[^。]+。/g);
   if (!sentences?.length) return paragraph;
@@ -725,8 +736,28 @@ export function metaHook(paragraph: string): string {
 }
 
 export function metaDescription(region: TouyuHokenRegion): string {
-  const hook = metaHook(regionCopy(region.slug).paragraph);
-  return `${hook}${META_TAILS[shapeIndex(region) % META_TAILS.length]}`;
+  if (region.slug === 'osaka') return OSAKA_META_DESCRIPTION;
+  const index = shapeIndex(region);
+  const openers = [
+    `${region.regionFull}の車内・荷室の灯油こぼしは、お車をお預かりして自社工場で洗浄します。`,
+    `${region.regionFull}では、車内・荷室にこぼした灯油の車をお預かりします。`,
+    `${region.regionFull}の車内・荷室の灯油は、${region.cities[0]}周辺の車もお預かりして洗います。`,
+    `車内・荷室の灯油こぼし（${region.regionFull}）は、お預かりして自社工場で洗浄します。`,
+    `${region.regionFull}の${region.cities[1]}方面でも、車内・荷室の灯油はお車をお預かりします。`,
+    `${region.regionFull}で灯油が車内・荷室に残った車は、お預かりして洗浄します。`
+  ];
+  const middles = [
+    '車両保険が使える場合もご案内します。',
+    '保険が使える場合のご案内もしています。',
+    '契約によって車両保険が使える場合もご案内します。'
+  ];
+  const ends = [
+    '可否は保険会社・代理店にご確認ください。',
+    '等級や免責は保険会社・代理店にご確認ください。',
+    '適用は保険会社・ご契約内容によります。'
+  ];
+  const island = REMOTE_ISLAND_SLUGS.has(region.slug) ? '離島は対応エリア外です。' : '';
+  return `${openers[index % openers.length]}${island}${middles[index % middles.length]}${ends[(index + 1) % ends.length]}`;
 }
 
 export function introText(region: TouyuHokenRegion): string {
@@ -845,13 +876,27 @@ function assertRegionCopy(region: TouyuHokenRegion): void {
     throw new Error(`paragraph length ${region.slug}: ${paragraph.length}`);
   }
   const hook = metaHook(paragraph);
+  if (!hook.endsWith('。') || !paragraph.startsWith(hook)) {
+    throw new Error(`intro cut mid-sentence: ${region.slug}`);
+  }
   const description = metaDescription(region);
-  if (!hook.endsWith('。') || !paragraph.startsWith(hook) || !description.startsWith(hook)) {
-    throw new Error(`meta cut mid-sentence: ${region.slug}`);
+  if (
+    !description.endsWith('。') ||
+    description.includes('承認は保証しません') ||
+    !description.includes('灯油') ||
+    !description.includes('車内') ||
+    !description.includes('荷室') ||
+    !description.includes('お預かり')
+  ) {
+    throw new Error(`meta description: ${region.slug}`);
+  }
+  if (REMOTE_ISLAND_SLUGS.has(region.slug) && !description.includes('離島は対応エリア外です。')) {
+    throw new Error(`meta missing island line: ${region.slug}`);
   }
   const blob = [
     pageTitle(region),
     h1Text(region),
+    description,
     introText(region),
     immediateLead(region),
     smellLead(region),
@@ -860,8 +905,7 @@ function assertRegionCopy(region: TouyuHokenRegion): void {
     ...faqsFor(region).flatMap((faq) => [faq.q, faq.a])
   ].join('\n');
   if (blob.includes('車両保険を活用')) throw new Error(`definitive insurance wording ${region.slug}`);
-  const parking = blob.replaceAll(FACTORY_NOTE, '');
-  if (/駐車場|機械式|立体駐車場|パレット|ご自宅か勤務先|同じ日にできる週/.test(parking)) {
+  if (/駐車場|機械式|立体駐車場|パレット|ご自宅か勤務先|同じ日にできる週/.test(blob)) {
     throw new Error(`parking or weekly wording left in ${region.slug}`);
   }
 }

@@ -106,8 +106,13 @@ export function buildTouyuHokenJsonLd(input: {
     }))
   };
 
+  const organization = siteOrganizationNode();
+  if (input.region.slug !== 'osaka') {
+    organization.url = `${origin}/`;
+  }
+
   return buildJsonLdGraph([
-    siteOrganizationNode(),
+    organization,
     sitePersonNode(),
     siteWebSiteNode(),
     webpage,

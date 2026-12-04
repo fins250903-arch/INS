@@ -13,9 +13,11 @@ interface Props {
   instance?: string;
   /** This page must not use h2 for the form. Other pages keep h2. */
   headingLevel?: 'h2' | 'h3';
+  /** Shown after 「郵便番号（任意）は」. Visit pages keep the area check. */
+  postalUse?: string;
 }
 
-const { instance = '', headingLevel = 'h2' } = Astro.props;
+const { instance = '', headingLevel = 'h2', postalUse = '出張エリアの確認に使います' } = Astro.props;
 const Heading = headingLevel;
 const prefix = instance ? `${instance}-` : '';
 const domId = (name: string) => `${prefix}${name}`;
@@ -32,7 +34,7 @@ const domId = (name: string) => `${prefix}${name}`;
 >
   <Heading class="text-xl font-bold text-gray-900">ご相談フォーム</Heading>
   <p id={domId('contact-form-note')} class="mt-2 text-sm leading-relaxed text-gray-600">
-    お名前と相談内容は必須です。電話番号かメールアドレスは、どちらか一方で大丈夫です。メールアドレスは返信先、郵便番号（任意）は出張エリアの確認に使います。
+    お名前と相談内容は必須です。電話番号かメールアドレスは、どちらか一方で大丈夫です。メールアドレスは返信先、郵便番号（任意）は{postalUse}。
   </p>
 
   <div id={domId('contact-status')} data-inquiry-part="status" class="sr-only" aria-live="polite"></div>

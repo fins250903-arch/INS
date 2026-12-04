@@ -85,7 +85,7 @@ const updated = publishedLabel();
     { href: FV_IMAGE.desktop.src, media: '(min-width: 800px)' }
   ]}
 >
-  <Header />
+  <Header variant="custody" />
   <main>
     <section class="hero" aria-labelledby="touyu-h1">
       <div class="hero-media">
@@ -274,7 +274,7 @@ const updated = publishedLabel();
 
     <TouyuHokenCta instance="foot" tone="band" />
   </main>
-  <Footer regionFull={region.regionFull} regionName={region.regionName} />
+  <Footer regionFull={region.regionFull} regionName={region.regionName} copyMode="custody" />
   <FloatingCTA phoneLabel="灯油の相談" />
 </Layout>
 

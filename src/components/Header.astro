@@ -1,6 +1,14 @@
 ---
 import { Image } from 'astro:assets';
 import logoMark from '../assets/images/logo.png';
+
+interface Props {
+  /** Custody pages replace the visit banner. Other pages keep the shared header. */
+  variant?: 'default' | 'custody';
+}
+
+const { variant = 'default' } = Astro.props;
+const custody = variant === 'custody';
 ---
 
 <header class="border-b border-gray-100 shadow-sm md:bg-white">
@@ -12,17 +20,21 @@ import logoMark from '../assets/images/logo.png';
           <Image src={logoMark} alt="INS CAR CLEAN" class="h-12 w-auto object-contain md:h-14" loading="eager" />
         </a>
         <a href="/osaka/" class="flex flex-col justify-center hover:opacity-80 transition-opacity min-w-0">
-          <span class="block text-[10px] md:text-xs text-gray-500 font-bold leading-tight">地域密着！出張車内クリーニング業者</span>
+          <span class="block text-[10px] md:text-xs text-gray-500 font-bold leading-tight">
+            {custody ? '灯油こぼしはお預かり。自社工場で洗浄' : '地域密着！出張車内クリーニング業者'}
+          </span>
           <span class="block text-lg md:text-2xl font-bold text-gray-800 tracking-tighter">アイエヌエス車内清掃</span>
         </a>
       </div>
 
       <div class="flex items-center space-x-4 lg:space-x-6">
-        <span
-          class="hidden xl:inline-flex items-center rounded-full border-2 border-amber-400 bg-amber-50 px-2.5 py-0.5 text-[11px] font-extrabold text-gray-900 whitespace-nowrap"
-        >
-          お客様満足度 92%
-        </span>
+        {!custody && (
+          <span
+            class="hidden xl:inline-flex items-center rounded-full border-2 border-amber-400 bg-amber-50 px-2.5 py-0.5 text-[11px] font-extrabold text-gray-900 whitespace-nowrap"
+          >
+            お客様満足度 92%
+          </span>
+        )}
         <div class="hidden lg:flex flex-col items-end">
           <span class="text-xs text-gray-500 font-bold mb-1">365日24時間受付中</span>
           <div class="flex items-center">
@@ -42,6 +54,8 @@ import logoMark from '../assets/images/logo.png';
   <div
     class="bg-amber-400 text-black text-xs sm:text-sm md:text-base py-2.5 px-3 sm:px-4 text-center font-black tracking-wider leading-snug whitespace-pre-line border-b border-amber-500"
   >
-    {`365日24時間受付中・迅速訪問\n立会も不要！ 嘔吐、お漏らし\n灯油こぼしも　ニオイ徹底洗浄`}
+    {custody
+      ? `365日24時間受付中\n車内・荷室の灯油はお預かり\n自社工場で洗浄してお返しします`
+      : `365日24時間受付中・迅速訪問\n立会も不要！ 嘔吐、お漏らし\n灯油こぼしも　ニオイ徹底洗浄`}
   </div>
 </header>
