@@ -7,6 +7,23 @@ import { siteOrganizationNode, sitePersonNode, siteWebSiteNode } from './json-ld
 
 export type Crumb = { name: string; path: string };
 
+/** Kerosene pickup does not cover these prefectures. Other pages keep them. */
+const KEROSENE_EXCLUDED_AREAS = new Set(['北海道', '沖縄県']);
+
+function omitKeroseneExcludedAreas(node: Record<string, unknown>): void {
+  const areas = node.areaServed;
+  const isExcluded = (area: unknown) => {
+    if (!area || typeof area !== 'object') return false;
+    const name = (area as { name?: unknown }).name;
+    return typeof name === 'string' && KEROSENE_EXCLUDED_AREAS.has(name);
+  };
+  if (Array.isArray(areas)) {
+    node.areaServed = areas.filter((area) => !isExcluded(area));
+    return;
+  }
+  if (isExcluded(areas)) delete node.areaServed;
+}
+
 /**
  * FAQPage + Service + HowTo + BreadcrumbList.
  * No Offer, no price, no priceRange, no street address, no geo.
@@ -107,6 +124,8 @@ export function buildTouyuHokenJsonLd(input: {
   };
 
   const organization = siteOrganizationNode();
+  omitKeroseneExcludedAreas(organization);
+  omitKeroseneExcludedAreas(service);
   if (input.region.slug !== 'osaka') {
     organization.url = `${origin}/`;
   }
