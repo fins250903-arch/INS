@@ -6,6 +6,7 @@ import TouyuHokenCta from '../../components/TouyuHokenCta.astro';
 import {
   CUSTODY_LINE,
   SERVICE_LINE,
+  INSURANCE_REQUIRED_LINE,
   EXTRA_PROCESS_PHOTO,
   FLOW_STEPS,
   FV_IMAGE,
@@ -119,6 +120,7 @@ const nearbyPages = nearbyTouyuHokenRegions(region.slug).map(touyuHokenNeighborH
         <h1 id="touyu-h1">{h1Text(region)}</h1>
         <p class="hero-custody">{CUSTODY_LINE}</p>
         <p class="hero-custody">{SERVICE_LINE}</p>
+        <p class="hero-custody">{INSURANCE_REQUIRED_LINE}</p>
         <p class="hero-grade">{GRADE_LINE}</p>
         <div class="hero-actions">
           <a class="btn-phone" href={TOUYU_HOKEN_PHONE_HREF}>電話 {TOUYU_HOKEN_PHONE_DISPLAY}</a>

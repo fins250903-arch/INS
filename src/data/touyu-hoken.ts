@@ -29,6 +29,10 @@ export const CUSTODY_LINE = '車両保険を使って、お車をお預かりし
 
 export const SERVICE_LINE = '車両保険を使う場合のサービスです。';
 
+/** Shared reason. Shown once in the lead and once in the FAQ, not in every paragraph. */
+export const INSURANCE_REQUIRED_LINE =
+  '車両保険が使えない場合は、費用が高額になるためお預かりできません。';
+
 export const GRADE_LINE =
   '可否や等級、免責は保険会社・代理店にご確認ください。承認は保証しません。補償対象になれば、1等級ダウン事故として扱われる場合があります（保険会社・ご契約内容により異なります）。';
 
@@ -766,7 +770,7 @@ export function introText(region: TouyuHokenRegion): string {
 }
 
 export function directAnswer(region: TouyuHokenRegion): string {
-  return `${region.regionFull}の車内・荷室の灯油こぼしは、${SERVICE_LINE}${CUSTODY_LINE}可否は保険会社・代理店にご確認ください。${GRADE_LINE}`;
+  return `${region.regionFull}の車内・荷室の灯油こぼしは、${SERVICE_LINE}${INSURANCE_REQUIRED_LINE}${CUSTODY_LINE}可否は保険会社・代理店にご確認ください。${GRADE_LINE}`;
 }
 
 export function immediateLead(region: TouyuHokenRegion): string {
@@ -809,7 +813,7 @@ export function faqsFor(region: TouyuHokenRegion): Faq[] {
   return [
     {
       q: `${region.regionName}の灯油洗浄は、どのような場合のサービスですか？`,
-      a: `結論：${SERVICE_LINE}${CUSTODY_LINE}可否は保険会社・代理店にご確認ください。承認は保証しません。`
+      a: `結論：${SERVICE_LINE}${INSURANCE_REQUIRED_LINE}${CUSTODY_LINE}可否は保険会社・代理店にご確認ください。承認は保証しません。`
     },
     {
       q: `${region.regionName}では、車をどのように洗いますか？`,
