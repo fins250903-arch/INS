@@ -25,17 +25,18 @@ export const TOUYU_HOKEN_BUSINESS = BUSINESS_NAME;
 export const TOUYU_HOKEN_AUTHOR = '今井 雄策';
 export const TOUYU_HOKEN_AUTHOR_ROLE = SITE_PERSON_JOB_TITLE;
 
-export const CUSTODY_LINE =
-  'お車はお預かり。当社の施工部隊がお預かりして、きれいにしてお返しします。';
+export const CUSTODY_LINE = '車両保険を使って、お車をお預かりし、工場で洗浄します。';
+
+export const SERVICE_LINE = '車両保険を使う場合のサービスです。';
 
 export const GRADE_LINE =
-  '車両保険の補償対象になれば、1等級ダウン事故として扱われる場合があります（保険会社・ご契約内容により異なります）。';
+  '可否や等級、免責は保険会社・代理店にご確認ください。承認は保証しません。補償対象になれば、1等級ダウン事故として扱われる場合があります（保険会社・ご契約内容により異なります）。';
 
 export const ESTIMATE_LINE =
   '費用は状況により異なるため、写真を送っていただければ無料でお見積りします。';
 
 /** Owner fact: kerosene work is done at our factory after we take the car. */
-export const FACTORY_NOTE = '灯油の車両保険対応は、お車をお預かりして自社工場で施工します。';
+export const FACTORY_NOTE = `${CUSTODY_LINE}${SERVICE_LINE}`;
 
 /** Prefectures where ferry islands are outside the service area. */
 export const REMOTE_ISLAND_SLUGS = new Set([
@@ -52,12 +53,12 @@ export const REMOTE_ISLAND_SLUGS = new Set([
 ]);
 
 export const OSAKA_META_DESCRIPTION =
-  '大阪府の車内・荷室の灯油こぼしは、お車をお預かりして自社工場で洗浄します。車両保険が使える場合もご案内します。可否は保険会社・代理店にご確認ください。';
+  '大阪府の車内・荷室の灯油こぼしは、車両保険を使ってお車をお預かりし、工場で洗浄します。車両保険を使う場合のサービスです。可否は保険会社・代理店にご確認ください。';
 
 export const BENEFITS = [
-  'お車はお預かり。施工部隊が預かり、きれいにしてお返しします。',
-  '車両保険の対象になれば、1等級ダウンとして扱われる場合があります。',
-  '等級や免責は、保険会社・ご契約内容により異なります。'
+  '車両保険を使って、お車をお預かりし、工場で洗浄します。',
+  '車両保険を使う場合のサービスです。可否は保険会社・代理店にご確認ください。',
+  '承認は保証しません。等級や免責は、保険会社・ご契約内容により異なります。'
 ] as const;
 
 export type Climate = 'snow' | 'seasonal' | 'mild';
@@ -579,7 +580,7 @@ export type FlowStep = {
 export const FLOW_STEPS: FlowStep[] = [
   {
     title: 'お預かり',
-    text: '施工部隊がご指定の場所でお車を受け取ります。灯油の染みの範囲と、鍵・貴重品の扱いをその場で確認します。',
+    text: '車両保険を使う場合に、お車をお預かりします。灯油の染みの範囲と、鍵・貴重品の扱いを確認します。',
     image: {
       src: '/lp/touyu-hoken/stain.webp',
       width: 720,
@@ -682,33 +683,33 @@ export const EXTRA_PROCESS_PHOTO: WorkPhoto = {
 export type Faq = { q: string; a: string };
 
 const TITLE_SHAPES: ((region: TouyuHokenRegion) => string)[] = [
-  (region) => `【${region.regionFull}】車内・荷室の灯油｜お預かり洗浄。車両保険が使える場合もご案内`,
-  (region) => `${region.regionName}でこぼした灯油はお預かり。保険が使える場合の相談も`,
-  (region) => `車内と荷室の灯油（${region.regionFull}）。使える場合に車両保険をご案内`,
-  (region) => `${region.regionFull}の灯油染みは預かり洗い。等級の扱いは契約次第`,
-  (region) => `灯油が荷室に染みた${region.regionName}の車。保険が使えるかはご契約の確認から`,
-  (region) => `${region.regionName}・${region.cities[0]}周辺の灯油こぼし。お預かりし、車両保険が使える場合もご案内`,
-  (region) => `${region.regionFull}｜灯油の臭いが残る車をお預かり。保険の可否は契約によります`,
-  (region) => `こぼした灯油を洗う${region.regionFull}のページ。車両保険が使える場合もご案内`,
-  (region) => `${region.regionName}の車内灯油。施工部隊が預かり、保険が使える場合はご案内`,
-  (region) => `荷室の灯油（${region.regionFull}）は写真でご相談。使える場合に車両保険をご案内`,
-  (region) => `${region.regionFull}で灯油をこぼしたら。お預かり洗浄と、保険が使える場合のご案内`,
-  (region) => `${region.regionFull}の灯油トラブル。契約により保険が使える場合もご案内します`
+  (region) => `【${region.regionFull}】車内の灯油は車両保険を使ってお預かり`,
+  (region) => `${region.regionName}の車内灯油。車両保険を使ってお預かりし工場で洗浄`,
+  (region) => `車内と荷室の灯油（${region.regionFull}）。車両保険を使う場合にお預かり`,
+  (region) => `${region.regionFull}の灯油染みは、車両保険を使ってお預かり洗浄`,
+  (region) => `灯油が荷室に染みた${region.regionName}の車。車両保険を使ってお預かり`,
+  (region) => `${region.regionName}・${region.cities[0]}周辺の灯油。車両保険を使ってお預かり`,
+  (region) => `${region.regionFull}｜灯油の臭いが残る車を、車両保険を使ってお預かり`,
+  (region) => `${region.regionFull}の車内灯油は、車両保険を使う場合にお預かりします`,
+  (region) => `${region.regionName}の車内・荷室の灯油。車両保険を使ってお預かり`,
+  (region) => `荷室の灯油（${region.regionFull}）は、車両保険を使ってお預かり`,
+  (region) => `${region.regionFull}で灯油をこぼしたら。車両保険を使ってお預かり`,
+  (region) => `${region.regionFull}の灯油は、車両保険を使う場合にお車をお預かり`
 ];
 
 const H1_SHAPES: ((region: TouyuHokenRegion) => string)[] = [
-  (region) => `${region.regionFull}の車内・荷室の灯油\n車両保険が使える場合もご案内`,
-  (region) => `${region.regionName}で灯油をこぼしたら\nお預かりして、保険が使える場合はご相談`,
-  (region) => `荷室に染みた灯油（${region.regionFull}）\n使える場合の車両保険もご案内します`,
-  (region) => `${region.regionName}・${region.cities[0]}周辺の灯油こぼし\nお車はお預かり。等級は契約次第`,
-  (region) => `${region.regionFull}で灯油が臭う車\n保険が使えるかはご契約の確認から`,
-  (region) => `灯油をこぼした${region.regionName}の車\n施工部隊が預かり、保険が使える場合もご案内`,
-  (region) => `${region.regionFull}の灯油は写真でご相談\n車両保険が使える場合も案内します`,
-  (region) => `車内・荷室の灯油、${region.regionName}\n契約により保険が使える場合もご案内`,
-  (region) => `${region.regionFull}の灯油染み\nお預かり洗浄。使える場合に保険をご案内`,
-  (region) => `${region.regionName}の荷室に灯油\n保険が使える場合の手続きもご相談`,
-  (region) => `灯油が残る${region.regionFull}の車内\nお預かりし、等級の扱いは契約によります`,
-  (region) => `${region.cities[1]}方面も含む${region.regionName}の灯油\n車両保険が使える場合もご案内`
+  (region) => `${region.regionFull}の車内・荷室の灯油\n車両保険を使ってお預かりします`,
+  (region) => `${region.regionName}で灯油をこぼしたら\n車両保険を使ってお預かりし、工場で洗浄`,
+  (region) => `荷室に染みた灯油（${region.regionFull}）\n車両保険を使う場合にお預かりします`,
+  (region) => `${region.regionName}・${region.cities[0]}周辺の灯油こぼし\n車両保険を使ってお預かり`,
+  (region) => `${region.regionFull}で灯油が臭う車\n車両保険を使ってお預かりします`,
+  (region) => `灯油をこぼした${region.regionName}の車\n車両保険を使ってお預かりし、工場で洗浄`,
+  (region) => `${region.regionFull}の車内の灯油\n車両保険を使う場合にお預かりします`,
+  (region) => `車内・荷室の灯油、${region.regionName}\n車両保険を使ってお預かり`,
+  (region) => `${region.regionFull}の灯油染み\n車両保険を使ってお預かり洗浄`,
+  (region) => `${region.regionName}の荷室に灯油\n車両保険を使う場合にお預かりします`,
+  (region) => `灯油が残る${region.regionFull}の車内\n車両保険を使ってお預かりします`,
+  (region) => `${region.cities[1]}方面も含む${region.regionName}の灯油\n車両保険を使ってお預かり`
 ];
 
 function shapeIndex(region: TouyuHokenRegion): number {
@@ -721,7 +722,7 @@ export function pageTitle(region: TouyuHokenRegion): string {
 }
 
 export function h1Text(region: TouyuHokenRegion): string {
-  if (region.slug === 'tokyou') return '東京都の車内・荷室の灯油こぼし';
+  if (region.slug === 'tokyou') return '東京都の車内・荷室の灯油こぼし\n車両保険を使ってお預かりします';
   return H1_SHAPES[(shapeIndex(region) + 5) % H1_SHAPES.length](region);
 }
 
@@ -739,17 +740,17 @@ export function metaDescription(region: TouyuHokenRegion): string {
   if (region.slug === 'osaka') return OSAKA_META_DESCRIPTION;
   const index = shapeIndex(region);
   const openers = [
-    `${region.regionFull}の車内・荷室の灯油こぼしは、お車をお預かりして自社工場で洗浄します。`,
-    `${region.regionFull}では、車内・荷室にこぼした灯油の車をお預かりします。`,
-    `${region.regionFull}の車内・荷室の灯油は、${region.cities[0]}周辺の車もお預かりして洗います。`,
-    `車内・荷室の灯油こぼし（${region.regionFull}）は、お預かりして自社工場で洗浄します。`,
-    `${region.regionFull}の${region.cities[1]}方面でも、車内・荷室の灯油はお車をお預かりします。`,
-    `${region.regionFull}で灯油が車内・荷室に残った車は、お預かりして洗浄します。`
+    `${region.regionFull}の車内・荷室の灯油こぼしは、車両保険を使ってお車をお預かりし、工場で洗浄します。`,
+    `${region.regionFull}では、車内・荷室の灯油を、車両保険を使ってお預かりします。`,
+    `${region.regionFull}の車内・荷室の灯油は、${region.cities[0]}周辺でも車両保険を使ってお預かりします。`,
+    `車内・荷室の灯油こぼし（${region.regionFull}）は、車両保険を使ってお預かりし、工場で洗浄します。`,
+    `${region.regionFull}の${region.cities[1]}方面でも、車内・荷室の灯油は車両保険を使ってお預かりします。`,
+    `${region.regionFull}で灯油が車内・荷室に残った車は、車両保険を使ってお預かりします。`
   ];
   const middles = [
-    '車両保険が使える場合もご案内します。',
-    '保険が使える場合のご案内もしています。',
-    '契約によって車両保険が使える場合もご案内します。'
+    '車両保険を使う場合のサービスです。',
+    'お預かりは、車両保険を使う場合のサービスです。',
+    'この洗浄は、車両保険を使う場合のサービスです。'
   ];
   const ends = [
     '可否は保険会社・代理店にご確認ください。',
@@ -765,7 +766,7 @@ export function introText(region: TouyuHokenRegion): string {
 }
 
 export function directAnswer(region: TouyuHokenRegion): string {
-  return `${region.regionFull}の車内や荷室に灯油をこぼした場合、契約内容によっては車両保険の対象になる場合があります。等級や免責は保険会社・代理店にご確認ください。補償対象になれば、1等級ダウン事故として扱われる場合があります（保険会社・ご契約内容により異なります）。当社が補償の承認や費用ゼロを保証することはありません。`;
+  return `${region.regionFull}の車内・荷室の灯油こぼしは、${SERVICE_LINE}${CUSTODY_LINE}可否は保険会社・代理店にご確認ください。${GRADE_LINE}`;
 }
 
 export function immediateLead(region: TouyuHokenRegion): string {
@@ -796,7 +797,7 @@ export function decisionPoints(region: TouyuHokenRegion): string[] {
   return [
     regionCopy(region.slug).decision,
     '免責の有無も、等級が下がったあとの保険料も、保険会社・代理店だけが答えられます。',
-    `${region.regionFull}で当社が出すのは、見積書・作業写真・報告書です。保険会社に提出できます。使うかどうかは決めません。`
+    `${region.regionFull}で当社が出すのは、見積書・作業写真・報告書です。保険会社に提出できます。適用の判断は保険会社です。`
   ];
 }
 
@@ -807,8 +808,12 @@ export function claimSteps(region: TouyuHokenRegion): string {
 export function faqsFor(region: TouyuHokenRegion): Faq[] {
   return [
     {
-      q: `${region.regionName}では、どこで施工しますか？`,
-      a: `結論：${FACTORY_NOTE}`
+      q: `${region.regionName}の灯油洗浄は、どのような場合のサービスですか？`,
+      a: `結論：${SERVICE_LINE}${CUSTODY_LINE}可否は保険会社・代理店にご確認ください。承認は保証しません。`
+    },
+    {
+      q: `${region.regionName}では、車をどのように洗いますか？`,
+      a: `結論：${CUSTODY_LINE}工場の住所や市区町村は掲載していません。`
     },
     {
       q: `${region.regionName}で保険を使うとき、書類は何を渡せますか？`,
@@ -817,7 +822,7 @@ export function faqsFor(region: TouyuHokenRegion): Faq[] {
     ...regionCopy(region.slug).faqs,
     {
       q: `${region.regionName}の灯油こぼしは、いくらかかりますか？`,
-      a: `結論：${ESTIMATE_LINE}保険の可否で金額が決まる、とはお伝えしません。`
+      a: `結論：${SERVICE_LINE}${ESTIMATE_LINE}可否は保険会社・代理店にご確認ください。`
     }
   ];
 }
@@ -886,7 +891,8 @@ function assertRegionCopy(region: TouyuHokenRegion): void {
     !description.includes('灯油') ||
     !description.includes('車内') ||
     !description.includes('荷室') ||
-    !description.includes('お預かり')
+    !description.includes('お預かり') ||
+    !description.includes('車両保険')
   ) {
     throw new Error(`meta description: ${region.slug}`);
   }
@@ -905,6 +911,9 @@ function assertRegionCopy(region: TouyuHokenRegion): void {
     ...faqsFor(region).flatMap((faq) => [faq.q, faq.a])
   ].join('\n');
   if (blob.includes('車両保険を活用')) throw new Error(`definitive insurance wording ${region.slug}`);
+  if (/使える場合|使えるかは|使うかどうか|自費|自社工場/.test(blob)) {
+    throw new Error(`optional insurance or located factory wording ${region.slug}`);
+  }
   if (/駐車場|機械式|立体駐車場|パレット|ご自宅か勤務先|同じ日にできる週/.test(blob)) {
     throw new Error(`parking or weekly wording left in ${region.slug}`);
   }

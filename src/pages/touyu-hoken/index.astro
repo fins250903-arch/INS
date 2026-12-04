@@ -7,9 +7,9 @@ import { TOUYU_HOKEN_INDEX_PATH, touyuHokenAreaGroups } from '../../data/touyu-h
 import Layout from '../../layouts/Layout.astro';
 import { buildTouyuHokenIndexJsonLd } from '../../lib/touyu-hoken-index-json-ld';
 
-const title = '灯油こぼしの対応エリア｜車内・荷室をお預かり';
+const title = '灯油こぼしの対応エリア｜車両保険を使ってお預かり';
 const description =
-  '車内・荷室の灯油こぼしは、お車をお預かりして自社工場で洗浄します。北海道・沖縄と離島は対応エリア外です。';
+  '車内・荷室の灯油こぼしは、車両保険を使ってお車をお預かりし、工場で洗浄します。北海道・沖縄と離島は対応エリア外です。';
 const groups = touyuHokenAreaGroups();
 const jsonLd = buildTouyuHokenIndexJsonLd({ title, description });
 ---
@@ -17,7 +17,7 @@ const jsonLd = buildTouyuHokenIndexJsonLd({ title, description });
 <Layout title={title} description={description} canonical={TOUYU_HOKEN_INDEX_PATH} jsonLd={jsonLd}>
   <Header variant="custody" />
   <main class="index">
-    <h1>灯油こぼし・車両保険の対応エリア</h1>
+    <h1>灯油こぼしの対応エリア（車両保険を使ってお預かり）</h1>
     <p class="lead">{description}</p>
     {groups.map((group) => (
       <section aria-labelledby={`area-${group.name}`}>

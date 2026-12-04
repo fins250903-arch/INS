@@ -31,7 +31,7 @@ const { instance = '', showForm = true, tone = 'band', costOnly = false } = Astr
   )}
   {costOnly && <p class="touyu-estimate">{ESTIMATE_LINE}</p>}
   <CtaBundle
-    attention="＼ 灯油が染みた車は、お預かりして洗います ／"
+    attention="＼ 車両保険を使う場合に、お預かりして洗います ／"
     benefitBadge="お預かり洗浄"
     benefitHighlight="写真を送れば見積無料"
     buttonMain="電話で相談"
@@ -43,7 +43,11 @@ const { instance = '', showForm = true, tone = 'band', costOnly = false } = Astr
   </p>
   {showForm && (
     <div class="touyu-form">
-      <ContactInquiryForm instance={instance} headingLevel="h3" postalUse="お預かりの段取りの確認に使います" />
+      <ContactInquiryForm
+        instance={instance}
+        headingLevel="h3"
+        postalUse="車両保険を使う場合のお預かりの段取りの確認に使います"
+      />
     </div>
   )}
 </div>

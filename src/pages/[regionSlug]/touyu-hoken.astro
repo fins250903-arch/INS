@@ -5,6 +5,7 @@ import Header from '../../components/Header.astro';
 import TouyuHokenCta from '../../components/TouyuHokenCta.astro';
 import {
   CUSTODY_LINE,
+  SERVICE_LINE,
   EXTRA_PROCESS_PHOTO,
   FLOW_STEPS,
   FV_IMAGE,
@@ -117,6 +118,7 @@ const nearbyPages = nearbyTouyuHokenRegions(region.slug).map(touyuHokenNeighborH
         <p class="hero-badge">【{region.regionFull}】車内・荷室の灯油こぼし</p>
         <h1 id="touyu-h1">{h1Text(region)}</h1>
         <p class="hero-custody">{CUSTODY_LINE}</p>
+        <p class="hero-custody">{SERVICE_LINE}</p>
         <p class="hero-grade">{GRADE_LINE}</p>
         <div class="hero-actions">
           <a class="btn-phone" href={TOUYU_HOKEN_PHONE_HREF}>電話 {TOUYU_HOKEN_PHONE_DISPLAY}</a>
@@ -141,7 +143,7 @@ const nearbyPages = nearbyTouyuHokenRegions(region.slug).map(touyuHokenNeighborH
     </nav>
 
     <section class="block" aria-labelledby="heading-insurance">
-      <h2 id="heading-insurance">{region.regionFull}で車内や荷室に灯油をこぼしたら、車両保険は使えますか？</h2>
+      <h2 id="heading-insurance">{region.regionFull}の灯油こぼしは、車両保険を使う場合の洗浄です</h2>
       <p class="lead">{answer}</p>
     </section>
 
@@ -178,7 +180,7 @@ const nearbyPages = nearbyTouyuHokenRegions(region.slug).map(touyuHokenNeighborH
     </section>
 
     <section class="block" aria-labelledby="heading-decide">
-      <h2 id="heading-decide">保険を使うか迷うときは、何を比べればよいですか？</h2>
+      <h2 id="heading-decide">車両保険の確認で、保険会社に聞くことは何ですか？</h2>
       <ul>
         {decisionPoints(region).map((point) => <li>{point}</li>)}
       </ul>
