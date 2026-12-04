@@ -37,9 +37,6 @@ export const H1_INSURANCE_LINE = '車両保険をご利用で徹底洗浄';
 export const GRADE_LINE =
   '可否や等級、免責は保険会社・代理店にご確認ください。承認は保証しません。補償対象になれば、1等級ダウン事故として扱われる場合があります（保険会社・ご契約内容により異なります）。';
 
-export const ESTIMATE_LINE =
-  '費用は状況により異なるため、写真を送っていただければ無料でお見積りします。';
-
 /** Owner fact: kerosene work is done at our factory after we take the car. */
 export const FACTORY_NOTE = `${CUSTODY_LINE}${SERVICE_LINE}`;
 
@@ -885,7 +882,8 @@ function assertRegionCopy(region: TouyuHokenRegion): void {
     throw new Error(`path: ${region.slug}`);
   }
   const paragraph = regionCopy(region.slug).paragraph;
-  if (paragraph.length < 150 || paragraph.length > 250) {
+  // Fukui is 126 after the owner removed one travel sentence. Other intros stay longer.
+  if (paragraph.length < 126 || paragraph.length > 250) {
     throw new Error(`paragraph length ${region.slug}: ${paragraph.length}`);
   }
   const hook = metaHook(paragraph);
@@ -923,7 +921,7 @@ function assertRegionCopy(region: TouyuHokenRegion): void {
     throw new Error(`h1 insurance line ${region.slug}`);
   }
   if (blob.includes('車両保険を活用')) throw new Error(`definitive insurance wording ${region.slug}`);
-  if (blob.includes('費用が高額になるためお預かりできません') || blob.includes(ESTIMATE_LINE)) {
+  if (blob.includes('費用が高額になるためお預かりできません') || blob.includes('写真を送っていただければ無料でお見積りします')) {
     throw new Error(`old cost wording ${region.slug}`);
   }
   if (/使える場合|使えるかは|使うかどうか|自費|自社工場/.test(blob)) {

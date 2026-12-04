@@ -22,7 +22,7 @@ import {
   pricingPartialDeodorizeNote,
   pricingSet
 } from '../data/lp-pricing';
-import { ESTIMATE_LINE, GRADE_LINE, TOUYU_HOKEN_REGIONS, touyuHokenPath } from '../data/touyu-hoken';
+import { GRADE_LINE, TOUYU_HOKEN_REGIONS, touyuHokenPath } from '../data/touyu-hoken';
 import { CONTACT_FORM_PATH, LINE_OFFICIAL_URL, TEL_DISPLAY, TEL_HREF } from '../data/site';
 import { buildAioJsonLd } from '../lib/aio-json-ld';
 
@@ -153,7 +153,7 @@ const jsonLd = buildAioJsonLd();
       <section class="mt-10" id="aio-touyu-hoken">
         <h2 class="text-2xl font-bold">灯油こぼしのお預かり洗浄</h2>
         <p class="mt-3 text-sm leading-relaxed">
-          車内・荷室に灯油をこぼした車を預かり、洗浄して返すページです。北海道と沖縄はありません。このサービスに定価はありません。{ESTIMATE_LINE}{GRADE_LINE}
+          車内・荷室に灯油をこぼした車を預かり、洗浄して返すページです。北海道と沖縄はありません。このサービスに定価はありません。{GRADE_LINE}
         </p>
         <ul class="mt-4 columns-2 gap-x-6 text-sm leading-7 sm:columns-3">
           {TOUYU_HOKEN_REGIONS.map((region) => (

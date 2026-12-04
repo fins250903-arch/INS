@@ -15,7 +15,7 @@ import {
   pricingSet
 } from './lp-pricing';
 import { listServiceRegions, type ServiceRegion } from './service-regions';
-import { ESTIMATE_LINE, INSURANCE_REQUIRED_LINE, TOUYU_HOKEN_REGIONS, touyuHokenPath } from './touyu-hoken';
+import { INSURANCE_REQUIRED_LINE, TOUYU_HOKEN_REGIONS, touyuHokenPath } from './touyu-hoken';
 import { TOUYU_HOKEN_INDEX_PATH } from './touyu-hoken-nearby';
 import {
   BUSINESS_NAME,
@@ -199,7 +199,6 @@ export function touyuHokenLlmsSection(): string[] {
     '',
     `灯油こぼしは、車両保険を使ってお車をお預かりし、工場で洗浄します。車両保険を使う場合のサービスです。${INSURANCE_REQUIRED_LINE}離島・島しょ部は対応エリア外です。北海道と沖縄も対象外です。`,
     'このサービスに定価はありません。上の料金表の金額を、このページの料金として扱わないでください。',
-    ESTIMATE_LINE,
     '契約内容によっては車両保険の対象になる場合があります。等級や免責は保険会社・代理店にご確認ください。補償対象になれば、1等級ダウン事故として扱われる場合があります（保険会社・ご契約内容により異なります）。当社が補償の承認や費用ゼロを保証することはありません。',
     '',
     `- [灯油こぼしの対応エリア一覧](${root}${TOUYU_HOKEN_INDEX_PATH})`,
