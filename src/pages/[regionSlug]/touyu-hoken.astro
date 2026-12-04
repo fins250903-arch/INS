@@ -5,13 +5,10 @@ import Header from '../../components/Header.astro';
 import TouyuHokenCta from '../../components/TouyuHokenCta.astro';
 import {
   CUSTODY_LINE,
-  SERVICE_LINE,
-  INSURANCE_REQUIRED_LINE,
   EXTRA_PROCESS_PHOTO,
   FLOW_STEPS,
   FV_IMAGE,
   GALLERY,
-  GRADE_LINE,
   KEROSENE_BLOG_LINKS,
   TOUYU_HOKEN_AUTHOR_NOTE,
   TOUYU_HOKEN_LINE,
@@ -119,9 +116,6 @@ const nearbyPages = nearbyTouyuHokenRegions(region.slug).map(touyuHokenNeighborH
         <p class="hero-badge">【{region.regionFull}】車内・荷室の灯油こぼし</p>
         <h1 id="touyu-h1">{h1Text(region)}</h1>
         <p class="hero-custody">{CUSTODY_LINE}</p>
-        <p class="hero-custody">{SERVICE_LINE}</p>
-        <p class="hero-custody">{INSURANCE_REQUIRED_LINE}</p>
-        <p class="hero-grade">{GRADE_LINE}</p>
         <div class="hero-actions">
           <a class="btn-phone" href={TOUYU_HOKEN_PHONE_HREF}>電話 {TOUYU_HOKEN_PHONE_DISPLAY}</a>
           <a class="btn-line" href={TOUYU_HOKEN_LINE} target="_blank" rel="noopener noreferrer">LINE相談</a>
@@ -299,7 +293,7 @@ const nearbyPages = nearbyTouyuHokenRegions(region.slug).map(touyuHokenNeighborH
     <TouyuHokenCta instance="foot" tone="band" />
   </main>
   <Footer regionFull={region.regionFull} regionName={region.regionName} copyMode="custody" />
-  <FloatingCTA phoneLabel="灯油の相談" />
+  <FloatingCTA phoneLabel="お電話ください" />
 </Layout>
 
 <style>
