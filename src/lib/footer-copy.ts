@@ -18,11 +18,18 @@ export function resolveFooterCopy(props: FooterRegionProps): FooterCopy {
   const regionFull = props.regionFull?.trim();
   const regionName = (props.regionName ?? (regionFull ? shortRegionLabel(regionFull) : '')).trim();
 
-  if (props.copyMode === 'custody' && regionFull && regionName) {
+  if (props.copyMode === 'custody') {
+    if (regionFull && regionName) {
+      return {
+        tagline: `${regionName}の灯油お預かり洗浄`,
+        intro: `${regionFull}の車内・荷室の灯油こぼしは、お車をお預かりして自社工場で洗浄します。365日24時間、ご相談を受け付けています。`,
+        area: '離島・島しょ部は対応エリア外です。受け渡しの段取りは、お電話でご確認ください。'
+      };
+    }
     return {
-      tagline: `${regionName}の灯油お預かり洗浄`,
-      intro: `${regionFull}の車内・荷室の灯油こぼしは、お車をお預かりして自社工場で洗浄します。365日24時間、ご相談を受け付けています。`,
-      area: '離島・島しょ部は対応エリア外です。受け渡しの段取りは、お電話でご確認ください。'
+      tagline: '灯油こぼしのお預かり洗浄',
+      intro: '車内・荷室の灯油こぼしは、お車をお預かりして自社工場で洗浄します。365日24時間、ご相談を受け付けています。',
+      area: '北海道・沖縄と離島・島しょ部は対応エリア外です。受け渡しの段取りは、お電話でご確認ください。'
     };
   }
 

@@ -36,6 +36,11 @@ import {
   touyuHokenPath,
   touyuKobosiHref
 } from '../../data/touyu-hoken';
+import {
+  TOUYU_HOKEN_INDEX_PATH,
+  nearbyTouyuHokenRegions,
+  touyuHokenNeighborHref
+} from '../../data/touyu-hoken-nearby';
 import { BUSINESS_NAME, SITE_HOME_PATH } from '../../data/site';
 import Layout from '../../layouts/Layout.astro';
 import { buildTouyuHokenJsonLd } from '../../lib/touyu-hoken-json-ld';
@@ -72,6 +77,7 @@ const jsonLd = buildTouyuHokenJsonLd({
   breadcrumbs: crumbs
 });
 const updated = publishedLabel();
+const nearbyPages = nearbyTouyuHokenRegions(region.slug).map(touyuHokenNeighborHref);
 ---
 
 <Layout
@@ -244,6 +250,20 @@ const updated = publishedLabel();
           </article>
         ))}
       </div>
+    </section>
+
+    <section class="block" aria-labelledby="heading-nearby">
+      <h2 id="heading-nearby">近くの県の灯油こぼし・車両保険</h2>
+      <ul class="nearby">
+        {nearbyPages.map((link) => (
+          <li>
+            <a href={link.href}>{link.label}</a>
+          </li>
+        ))}
+      </ul>
+      <p class="nearby-index">
+        <a href={TOUYU_HOKEN_INDEX_PATH}>対応エリア一覧を見る</a>
+      </p>
     </section>
 
     <section class="block" aria-labelledby="heading-related">
@@ -421,6 +441,16 @@ const updated = publishedLabel();
   }
   img { max-width: 100%; height: auto; }
   figcaption, .fine, .end-note { font-size: 0.85rem; color: #475569; }
+  .nearby {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .nearby a, .nearby-index a { color: #065f46; font-weight: 700; }
+  .nearby-index { margin: 0.8rem 0 0; }
   .gallery { grid-template-columns: 1fr; }
   @media (min-width: 800px) {
     h1 { font-size: 2.4rem; }
