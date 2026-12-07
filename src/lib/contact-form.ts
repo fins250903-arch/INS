@@ -68,7 +68,7 @@ const PHONE_ERROR =
   '電話番号は、先頭の0を残した10桁または11桁で入力してください。ハイフンはそのままで構いません。';
 const EMAIL_ERROR = 'メールアドレスの形式で入力してください。返信先として使います。';
 const POSTAL_ERROR =
-  '郵便番号は、先頭の0を残した7桁で入力してください。ハイフン（例: 001-0000）も使えます。';
+  '郵便番号は、先頭の0を残した7桁で入力してください。ハイフン（例: ×××-××××）も使えます。';
 
 /** Shown when both phone and email are blank. Either one is enough. */
 export const CONTACT_METHOD_REQUIRED_ERROR = '電話番号かメールのどちらかを入力してください';

@@ -1,7 +1,8 @@
 ---
 title: "大阪で車のシートにガムや溶けたチョコがついたとき、ベタつきを広げない"
 urlSlug: "gamu-betatsuki"
-date: "2026-11-26"
+date: "2026-12-03"
+updatedDate: "2026-12-03"
 region: "osaka"
 regionFull: "大阪府"
 areaLabel: "大阪・近畿エリア"
