@@ -140,7 +140,7 @@ export const TOUYU_HOKEN_REGIONS: TouyuHokenRegion[] = [
     cities: ['水戸市', 'つくば市', '日立市'],
     climate: 'seasonal',
     voice: 2,
-    localFocus: '県内の平地が中心です。山間の一部は写真と郵便番号で可否を確認します。'
+    localFocus: '県内の平地が中心です。山間の一部は郵便番号で可否をご案内します。'
   },
   {
     slug: 'totigi',

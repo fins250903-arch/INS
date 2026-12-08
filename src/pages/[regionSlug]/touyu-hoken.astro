@@ -118,16 +118,11 @@ const nearbyPages = nearbyTouyuHokenRegions(region.slug).map(touyuHokenNeighborH
         <p class="hero-custody">{CUSTODY_LINE}</p>
         <div class="hero-actions">
           <a class="btn-phone" href={TOUYU_HOKEN_PHONE_HREF}>電話 {TOUYU_HOKEN_PHONE_DISPLAY}</a>
-          <a class="btn-line" href={TOUYU_HOKEN_LINE} target="_blank" rel="noopener noreferrer">{region.slug === 'osaka' ? 'LINEでお問い合わせ' : 'LINE相談'}</a>
+          <a class="btn-line" href={TOUYU_HOKEN_LINE} target="_blank" rel="noopener noreferrer">LINEでお問い合わせ</a>
         </div>
       </div>
       <div class="hero-panel">
-        <TouyuHokenCta
-          instance="fv"
-          tone="plain"
-          costOnly
-          lineLabel={region.slug === 'osaka' ? 'LINEでお問い合わせ' : undefined}
-        />
+        <TouyuHokenCta instance="fv" tone="plain" costOnly />
       </div>
     </section>
 

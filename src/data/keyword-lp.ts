@@ -30,7 +30,7 @@ export const DEFAULT_FV_LEAD =
   '365日24時間受付中・迅速訪問・立会不要！\n頑固なシミ、お漏らし、灯油こぼし、ペットの抜け毛やニオイをプロが徹底洗浄・徹底消臭。';
 
 export const DEFAULT_CTA_PHONE = '電話で今すぐ相談 (24時間)';
-export const DEFAULT_CTA_LINE = 'LINEで無料見積もり';
+export const DEFAULT_CTA_LINE = 'LINEでお問い合わせ';
 
 export function fillKeywordCopy(text: string, regionName: string, regionFull: string): string {
   return text.replace(/{{region}}/g, regionName).replace(/{{regionFull}}/g, regionFull);
@@ -73,7 +73,7 @@ export const keywordLps: KeywordLp[] = [
     fvLead:
       `365日24時間・立会不要。市販スプレーはウレタンに臭いを固定します。固形分を吸ったあと、4日以内に駐車場へ出張洗浄。部分洗浄${partialSeatPrice}〜（税込）。`,
     ctaPhone: '嘔吐の緊急相談（電話・24時間）',
-    ctaLine: 'シート写真で嘔吐の概算をLINE',
+    ctaLine: 'LINEでお問い合わせ',
     troubles: [
       '子どもや同乗者が乗り物酔いでシートに嘔吐し、パニックになっている',
       '自分で拭いたが胃酸の酸っぱい臭いが取れず、ドアを開けると吐き気がする',
@@ -119,7 +119,7 @@ export const keywordLps: KeywordLp[] = [
     fvLead:
       '365日24時間・立会不要。尿はウレタン奥でアンモニア臭になります。こすらず吸い取り、塩素系漂白剤は使わず、酵素洗浄＋リンサー吸引で発生源から処理します。',
     ctaPhone: 'おもらしの緊急相談（電話）',
-    ctaLine: '写真でおもらしの概算をLINE',
+    ctaLine: 'LINEでお問い合わせ',
     troubles: [
       '子どもやペットがドライブ中にシートでおもらしをしてしまい、パニックになっている',
       'シートのウレタン内部までおしっこが染み込み、ツンとするアンモニア臭がどうしても取れない',
@@ -228,7 +228,7 @@ export const keywordLps: KeywordLp[] = [
     fvLead:
       `365日24時間。灯油は引火と樹脂劣化のリスクがあります。新聞紙で吸い取り、中性洗剤で表面を拭き、残臭は灯油専用洗浄（1席${keroseneSeatPrice}）。保険の見積書発行に対応します。`,
     ctaPhone: '灯油こぼしの緊急相談（電話）',
-    ctaLine: '写真で灯油洗浄の概算をLINE',
+    ctaLine: 'LINEでお問い合わせ',
     troubles: [
       'ガソリンスタンドから灯油缶を運ぶ途中に倒してしまい、トランクやシートに灯油がこぼれた',
       '車内に灯油特有の強烈な化学臭が立ち込め、頭痛やめまい、吐き気がしてまともに運転できない',

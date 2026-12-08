@@ -8,8 +8,6 @@ interface Props {
   benefitBadge?: string;
   benefitHighlight?: string;
   buttonMain?: string;
-  /** Visible label of the green LINE button. Default stays 「LINE相談」. */
-  lineLabel?: string;
   compact?: boolean;
 }
 const {
@@ -18,7 +16,6 @@ const {
   benefitBadge = '限定特典',
   benefitHighlight,
   buttonMain = '今すぐ相談！',
-  lineLabel = 'LINE相談',
   compact = false
 } = Astro.props;
 ---
@@ -61,7 +58,9 @@ const {
     >
       <span class="cta-line-kicker text-xs font-bold">24時間受付</span>
       <span class="cta-line-label text-lg font-bold flex items-center">
-        <span class="mr-1 text-xl" aria-hidden="true">💬</span>{lineLabel && lineLabel !== 'LINE相談' ? `\n${lineLabel}\n` : '\nLINE相談\n'}</span>
+        <span class="mr-1 text-xl" aria-hidden="true">💬</span>
+        LINEでお問い合わせ
+      </span>
     </a>
   </div>
 </div>
