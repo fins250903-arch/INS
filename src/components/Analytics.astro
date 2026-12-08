@@ -93,29 +93,46 @@ const ga4Id =
 		true
 	);
 
-	var leadSent = false;
-	function sendLead() {
-		if (leadSent) return;
-		leadSent = true;
-		send('generate_lead', { method: 'form', page_path: pagePath() });
+	function sendLead(formId) {
+		var params = { method: 'form', page_path: pagePath() };
+		if (formId) params.form_id = formId;
+		send('generate_lead', params);
 	}
 
 	var path = pagePath().replace(/\/+$/, '') || '/';
 	if (path === '/thanks') sendLead();
 
-	function watchFormSuccess() {
-		var success = document.getElementById('contact-success');
+	var watchedSuccess = [];
+
+	function formIdFor(success) {
+		var form = success.closest ? success.closest('form') : null;
+		if (form && form.id) return form.id;
+		if (success.id) return success.id;
+		return 'contact-form';
+	}
+
+	function watchSuccess(success) {
 		if (!success || typeof MutationObserver !== 'function') return;
+		for (var i = 0; i < watchedSuccess.length; i++) {
+			if (watchedSuccess[i] === success) return;
+		}
+		watchedSuccess.push(success);
 		var sent = false;
 		var fire = function () {
 			if (sent || success.hasAttribute('hidden')) return;
 			sent = true;
-			sendLead();
+			sendLead(formIdFor(success));
 		};
 		new MutationObserver(fire).observe(success, {
 			attributes: true,
 			attributeFilter: ['hidden']
 		});
+	}
+
+	function watchFormSuccess() {
+		var nodes = document.querySelectorAll('[data-inquiry-part="success"]');
+		for (var i = 0; i < nodes.length; i++) watchSuccess(nodes[i]);
+		watchSuccess(document.getElementById('contact-success'));
 	}
 
 	if (document.readyState === 'loading') {
