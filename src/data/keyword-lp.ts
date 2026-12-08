@@ -222,7 +222,7 @@ export const keywordLps: KeywordLp[] = [
   {
     slug: 'touyu-kobosi',
     keyword: '車内 灯油 こぼし',
-    fvCopy: '【{{region}}】車内にこぼした灯油の悪臭\nベタつく油分を特殊分解洗浄',
+    fvCopy: '【{{region}}】車内にこぼした灯油の悪臭\n油分を特殊分解洗浄',
     pageTitle: '【{{region}}】車内の灯油こぼし｜悪臭・油分の特殊分解洗浄｜INS',
     fvSub: ['火気厳禁で換気', 'こすらず吸い取る', `1席${keroseneSeatPrice}〜`],
     fvLead:
