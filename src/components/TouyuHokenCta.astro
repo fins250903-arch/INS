@@ -17,9 +17,11 @@ interface Props {
    * Show only the cost line so those sentences are not repeated.
    */
   costOnly?: boolean;
+  /** Overrides the green LINE button label. Omit to keep 「LINE相談」. */
+  lineLabel?: string;
 }
 
-const { instance = '', showForm = true, tone = 'band', costOnly = false } = Astro.props;
+const { instance = '', showForm = true, tone = 'band', costOnly = false, lineLabel } = Astro.props;
 ---
 
 <div class:list={['touyu-cta', tone === 'band' && 'touyu-cta-band']}>
@@ -33,6 +35,7 @@ const { instance = '', showForm = true, tone = 'band', costOnly = false } = Astr
     benefitBadge="お預かり洗浄"
     benefitHighlight="車両保険をご利用で徹底洗浄"
     buttonMain="電話で相談"
+    lineLabel={lineLabel}
   />
   <p class="touyu-phone">
     <a href={TOUYU_HOKEN_PHONE_HREF}>電話 {TOUYU_HOKEN_PHONE_DISPLAY}</a>

@@ -296,7 +296,7 @@ const flowSteps = [
                 <span class="text-lg">📞</span>{fv.ctaPhone}
               </a>
               <a href="https://lin.ee/Xs8Orp2" target="_blank" class="flex items-center justify-center gap-2 font-bold text-base px-6 py-4 rounded-xl shadow-lg transition-transform hover:-translate-y-0.5 bg-gradient-to-r from-[#06C755] to-[#05b04b] text-white">
-                <span class="text-lg">💬</span>{fv.ctaLine}
+                <span class="text-lg">💬</span>{regionSlug === 'osaka' ? 'LINEでお問い合わせ' : fv.ctaLine}
               </a>
             </div>
             {isOsakaKerosene && (
