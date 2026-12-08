@@ -34,6 +34,7 @@ import { buildRegionFaqs, collapseNearDuplicateFaqs } from '../../data/lp-faqs';
 import { getCaseStudiesForSlug } from '../../data/lp-region-case-studies';
 import { SITE_CONTENT_UPDATED } from '../../data/site';
 import { buildKeywordLpJsonLd } from '../../lib/lp-json-ld';
+import { osakaMunicipalityNames, osakaServiceAreas } from '../../data/service-areas/osaka';
 import { isNoindexRegion } from '../../data/noindex-regions';
 import { prepareRegionLpContent } from '../../lib/blog-lp-feed';
 
@@ -133,6 +134,12 @@ const touyuHokenLink =
     ? { href: touyuHokenPath(regionSlug), label: `${regionFull}の灯油お預かり洗浄（車両保険の相談）` }
     : null;
 const isOsakaFocus = isOsakaVomit || isOsakaKerosene;
+/** Osaka keyword LPs have no region-lp serviceAreas; reuse the /osaka/ list. */
+const OSAKA_AREA_CONCLUSION =
+  '大阪府内すべての市町村へ伺います（山間部は郵便番号で可否をご案内します）。';
+const keywordServiceAreas = isOsakaFocus
+  ? (regionDetail?.serviceAreas ?? osakaServiceAreas)
+  : regionDetail?.serviceAreas;
 const osakaSibling = isOsakaVomit
   ? { href: '/osaka/touyu-kobosi/', label: '大阪の車内 灯油 こぼし' }
   : { href: '/osaka/shanai-outo/', label: '大阪の車内で嘔吐 清掃' };
@@ -175,7 +182,8 @@ const jsonLd = buildKeywordLpJsonLd({
   keyword: keyword.keyword,
   faqs,
   caseStudies: regionCaseStudies,
-  localBusinessDescription: regionCaseStudies.lead
+  localBusinessDescription: regionCaseStudies.lead,
+  areaServedCityNames: isOsakaFocus ? osakaMunicipalityNames() : undefined
 });
 
 // お客様の声カルーセル
@@ -817,8 +825,8 @@ const flowSteps = [
             )}
           </p>
           <div class="mt-8 space-y-4 bg-slate-50 border border-slate-200 p-6 rounded-2xl text-sm text-slate-700 max-w-4xl mx-auto">
-            <p class="font-extrabold text-slate-900 text-base border-b border-slate-200 pb-2">■ {areaListTitlePrefix}内の出張対応エリア詳細</p>
-            {regionDetail.serviceAreas?.map((area) => (
+            <p class="font-extrabold text-slate-900 text-base border-b border-slate-200 pb-2">■ {areaListTitlePrefix}内の出張対応エリア詳細</p>{isOsakaFocus && <p class="leading-relaxed">{OSAKA_AREA_CONCLUSION}</p>}
+            {keywordServiceAreas?.map((area) => (
               <p class="leading-relaxed">
                 <strong class="text-emerald-600">{area.label}：</strong> {area.text}
               </p>
