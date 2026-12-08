@@ -21,3 +21,13 @@ export const osakaServiceAreas = [
     text: '堺市、岸和田市、泉大津市、貝塚市、泉佐野市、和泉市、高石市、泉南市、阪南市、忠岡町、熊取町、田尻町、岬町'
   }
 ] as const;
+
+/** Place names in `osakaServiceAreas`, in list order. Group labels are not places. */
+export function osakaMunicipalityNames(): string[] {
+  return osakaServiceAreas.flatMap((area) =>
+    area.text
+      .split('、')
+      .map((part) => part.trim())
+      .filter((part) => part.length > 0)
+  );
+}

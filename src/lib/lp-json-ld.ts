@@ -157,7 +157,38 @@ export type BuildLpJsonLdInput = {
   /** 地区FAQ（lp-faqs-region）用スラッグ */
   regionSlug?: string;
   breadcrumbMiddle?: { name: string; path: string };
+  /**
+   * Extra City names for Service and ProfessionalService areaServed.
+   * Omit on every page except the two Osaka keyword LPs so other graphs stay prefecture-only.
+   */
+  areaServedCityNames?: readonly string[];
 };
+
+/**
+ * Prefecture node, plus City entries only when names are passed.
+ * Default stays a single AdministrativeArea so other pages' JSON-LD does not change.
+ */
+function lpAreaServed(
+  regionFull: string,
+  cityNames?: readonly string[]
+): Record<string, unknown> | Record<string, unknown>[] {
+  const prefecture = {
+    '@type': 'AdministrativeArea',
+    name: regionFull
+  };
+  if (!cityNames || cityNames.length === 0) return prefecture;
+  return [
+    prefecture,
+    ...cityNames.map((name) => ({
+      '@type': 'City',
+      name,
+      containedInPlace: {
+        '@type': 'AdministrativeArea',
+        name: regionFull
+      }
+    }))
+  ];
+}
 
 /**
  * LP（トップ・エリア別・キーワード）用 JSON-LD（@graph 単一ドキュメント）
@@ -195,10 +226,7 @@ export function buildLpJsonLd(input: BuildLpJsonLdInput): Record<string, unknown
     url: pageUrl,
     dateModified: SITE_CONTENT_UPDATED,
     provider: { '@id': SITE_ORGANIZATION_ID },
-    areaServed: {
-      '@type': 'AdministrativeArea',
-      name: input.regionFull
-    },
+    areaServed: lpAreaServed(input.regionFull, input.areaServedCityNames),
     offers: interiorOfferCatalog(pageUrl),
     subjectOf
   };
@@ -222,10 +250,7 @@ export function buildLpJsonLd(input: BuildLpJsonLdInput): Record<string, unknown
     parentOrganization: { '@id': SITE_ORGANIZATION_ID },
     employee: { '@id': SITE_PERSON_ID },
     provider: { '@id': SITE_ORGANIZATION_ID },
-    areaServed: {
-      '@type': 'AdministrativeArea',
-      name: input.regionFull
-    },
+    areaServed: lpAreaServed(input.regionFull, input.areaServedCityNames),
     openingHoursSpecification: {
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: [
@@ -293,6 +318,8 @@ export function buildKeywordLpJsonLd(input: {
   faqs?: LpFaq[];
   caseStudies?: CaseStudiesBlock;
   localBusinessDescription?: string;
+  /** Passed through only for the two Osaka keyword LPs. */
+  areaServedCityNames?: readonly string[];
 }): Record<string, unknown> {
   const regionPath = `/${input.path.split('/').filter(Boolean)[0]}/`;
   return buildLpJsonLd({
@@ -310,6 +337,7 @@ export function buildKeywordLpJsonLd(input: {
     breadcrumbMiddle: {
       name: `${input.regionName}の出張車内清掃`,
       path: regionPath
-    }
+    },
+    areaServedCityNames: input.areaServedCityNames
   });
 }
