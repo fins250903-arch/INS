@@ -42,7 +42,7 @@ import { TOUYU_HOKEN_REGIONS, touyuHokenPath } from '../data/touyu-hoken';
 import { buildRegionFaqs } from '../data/lp-faqs';
 import { keywordLps } from '../data/keyword-lp';
 import { regionLpLinks } from '../data/region-lp-links';
-import { HQ_ADDRESS_LINE, SITE_CONTENT_UPDATED } from '../data/site';
+import { HQ_ADDRESS_LINE, LINE_OFFICIAL_URL, SITE_CONTENT_UPDATED, TEL_DISPLAY, TEL_HREF } from '../data/site';
 import type { CaseStudiesBlock } from '../data/lp-region-case-studies';
 import bgHero from '../assets/images/images-1-e1756888161530.jpg';
 import ctaBg from '../assets/images/carclean15kb.jpg';
@@ -233,6 +233,7 @@ const voiceGallery = [
   { image: voice09, caption: 'ガソスタ　コーティングのプロよりも正解' }
 ];
 
+const isOsakaHub = regionSlug === 'osaka';
 const faqs = buildRegionFaqs(regionName, regionFull, regionSlug);
 const pricingNotes = pricingNotesForRegion(regionSlug);
 const regionalIntro = getRegionalIntro(regionSlug, regionName, regionFull);
@@ -251,7 +252,7 @@ const formatDate = (date: Date) => {
 };
 ---
 
-<section class="lp-fv relative flex min-h-[min(36rem,88svh)] flex-col justify-center overflow-hidden text-white">
+<section class:list={['lp-fv relative flex min-h-[min(36rem,88svh)] flex-col justify-center overflow-hidden text-white', isOsakaHub && 'osaka-fv']}>
   <div class="absolute inset-0">
     <Image src={bgHero} alt="背景画像" class="lp-fv-photo h-full w-full object-cover" loading="eager" fetchpriority="high" />
     <div class="lp-fv-scrim absolute inset-0"></div>
@@ -264,6 +265,18 @@ const formatDate = (date: Date) => {
           <br />出張車内清掃
           <br />即日・立会不要
         </h1>
+        {isOsakaHub && (
+          <div class="osaka-fv-actions">
+            <p class="osaka-fv-merit">365日24時間受付・見積無料・立会不要</p>
+            <a href={TEL_HREF} class="osaka-fv-phone">
+              <span class="osaka-fv-phone-label">電話で今すぐ相談</span>
+              <span class="osaka-fv-phone-num">{TEL_DISPLAY}</span>
+            </a>
+            <a href={LINE_OFFICIAL_URL} target="_blank" rel="noopener noreferrer" class="osaka-fv-line">
+              LINEでお問い合わせ
+            </a>
+          </div>
+        )}
         <p class="fv-sub mt-5 text-sm font-bold tracking-wide text-white/95 sm:text-base">
           <span class="mr-3 inline-block border-b-2 border-primary pb-0.5">即日訪問</span>
           <span class="mr-3 inline-block border-b-2 border-primary pb-0.5">嘔吐・ゲロ対応</span>
@@ -308,16 +321,18 @@ const formatDate = (date: Date) => {
           </p>
           <FvServiceNotices regionSlug={regionSlug} insuranceHref="#heading-insurance-matrix" />
         </div>
-        <div class="mt-4 flex justify-start w-full">
-          <CtaBundle
-            className="!mx-0 !my-0 w-full max-w-[480px]"
-            attention="＼ 車内嘔吐は放置で臭いが固定化します ／"
-            benefitBadge="緊急対応"
-            benefitHighlight="嘔吐・ゲロの緊急相談"
-            buttonMain="嘔吐・ゲロの緊急相談"
-            compact={true}
-          />
-        </div>
+        {!isOsakaHub && (
+          <div class="mt-4 flex justify-start w-full">
+            <CtaBundle
+              className="!mx-0 !my-0 w-full max-w-[480px]"
+              attention="＼ 車内嘔吐は放置で臭いが固定化します ／"
+              benefitBadge="緊急対応"
+              benefitHighlight="嘔吐・ゲロの緊急相談"
+              buttonMain="嘔吐・ゲロの緊急相談"
+              compact={true}
+            />
+          </div>
+        )}
       </div>
     </div>
   </div>
@@ -1338,6 +1353,96 @@ DIYは軽度向きで深部汚れは限界`}
     .fv-partial-price {
       font-size: 1.35rem !important;
       line-height: 1.35 !important;
+    }
+  }
+
+  /*
+    Osaka hub only. Phone and LINE sit directly under the h1 so a 375px
+    screen shows both without scrolling. Other region LPs do not render
+    these classes.
+  */
+  .osaka-fv-actions {
+    margin-top: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    width: 100%;
+    max-width: 32rem;
+  }
+  .osaka-fv-merit {
+    margin: 0;
+    padding: 0.45rem 0.75rem;
+    border-radius: 9999px;
+    background: #ffffff;
+    color: #111827;
+    text-align: center;
+    font-size: 0.95rem;
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: 0.01em;
+  }
+  .osaka-fv-phone,
+  .osaka-fv-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 56px;
+    border-radius: 0.85rem;
+    font-weight: 900;
+    text-decoration: none !important;
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.32);
+  }
+  .osaka-fv-phone {
+    flex-direction: column;
+    gap: 0.05rem;
+    min-height: 64px;
+    padding: 0.7rem 1rem;
+    background: #dd0606;
+    color: #ffffff !important;
+  }
+  .osaka-fv-phone-label {
+    font-size: 16px;
+    line-height: 1.2;
+  }
+  .osaka-fv-phone-num {
+    font-size: 22px;
+    line-height: 1.15;
+    letter-spacing: 0.03em;
+  }
+  .osaka-fv-line {
+    padding: 0.85rem 1rem;
+    background: #06c755;
+    color: #ffffff !important;
+    font-size: 18px;
+    line-height: 1.25;
+  }
+  .osaka-fv-phone:focus-visible,
+  .osaka-fv-line:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 3px;
+  }
+  @media (max-width: 767px) {
+    .osaka-fv > .relative {
+      padding-top: 1rem;
+      padding-bottom: 1.25rem;
+    }
+    .osaka-fv-actions {
+      max-width: none;
+      margin-top: 0.75rem;
+    }
+    .osaka-fv-merit {
+      font-size: 0.92rem;
+    }
+    .osaka-fv-phone {
+      min-height: 64px;
+    }
+    .osaka-fv-line {
+      min-height: 56px;
+      font-size: 18px;
+    }
+    .osaka-fv-phone-num {
+      font-size: 22px;
     }
   }
 </style>
