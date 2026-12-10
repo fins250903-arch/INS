@@ -1,14 +1,24 @@
 ---
-title: "車の魚臭さ撃退！"
-date: "2026-02-15"
-region: "fukuoka"
-regionFull: "福岡県"
-areaLabel: "福岡・九州エリア"
-thumbnail: "513bd9fb4c81975c3a979906c4c1aba8_t.jpeg"
+title: 車の魚臭さ撃退！
+urlSlug: sa
+date: 2026-02-15
+updatedDate: 2026-12-10
+region: fukuoka
+regionFull: 福岡県
+areaLabel: 福岡・九州エリア
+thumbnail: 513bd9fb4c81975c3a979906c4c1aba8_t.jpeg
 draft: false
 categories:
-  - "souji"
-  - "seisou"
+  - souji
+  - seisou
+seo:
+  meta_description: |
+    こぼしたらすぐ吸い取り、こすらない
+    お酢や重曹は初動向き、奥染みは吸引が必要
+    夏場の湿気で生臭さが戻りやすい
+  noindex: false
+ogp:
+  og_type: article
 ---
 
 <!-- aio-answer-first -->
