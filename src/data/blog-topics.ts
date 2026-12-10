@@ -78,6 +78,7 @@ export type BlogTopicId =
   | 'gum'
   | 'rain'
   | 'pethair'
+  | 'beer'
   | 'general';
 
 export type LpHeadingLink = {
@@ -572,6 +573,50 @@ export const BLOG_TOPICS: Record<BlogTopicId, BlogTopic> = {
       }
     ]
   },
+  beer: {
+    id: 'beer',
+    label: 'ビール・お酒のこぼし',
+    answer:
+      `車のシートやフロアマットにビールやお酒をこぼしたときは、こすらず、乾いた布で浮いている分だけ吸い取ってください。表面が乾いても発酵臭が戻る場合は{regionFull}の出張車内清掃（${keiInteriorPriceClause()}）で吸引できます。`,
+    bullets: [
+      'こすらず、乾いた布を押し当てて吸う',
+      'ホースで床へ流さない',
+      '翌日も臭いが戻るときは、縫い目やマットの下を疑う'
+    ],
+    lpHeadings: [H('heading-pricing'), H('heading-areas'), H('heading-compare-outreach')],
+    relatedSlugs: ['yuka', '100kinnkohi', 'sakaimilk', 'gamu-betatsuki'],
+    keywords: ['車内 ビール こぼした', 'シート お酒 臭い', 'ビール 臭い 取れない'],
+    faqs: [
+      {
+        q: '何を（What）：車内にこぼしたビールやお酒は、何を扱う仕事ですか？',
+        a: 'シートやフロアマットにこぼしたビールやお酒を、駐車場で吸い上げる出張の車内清掃です。コーヒーの染み、牛乳、嘔吐の処理とは別のテーマです。'
+      },
+      {
+        q: 'なぜ（Why）：車内のビールの臭いは、なぜ翌日に戻ることがあるのですか？',
+        a: '表面が乾いても、シートの縫い目やフロアマットの下に液が残ると、ドアを開けたときに臭いが戻ることがあります。こすって押し込むと、液は繊維の奥へ広がりやすいです。'
+      },
+      {
+        q: '誰が（Who）：誰が車内のビールやお酒の汚れを洗いますか？',
+        a: `${BUSINESS_NAME}の${SITE_PERSON_JOB_TITLE}（${SITE_PERSON_NAME}）のサービスです。ご自宅や勤務先の駐車場へ専門スタッフが出ます。本社は${HQ_ADDRESS_LINE}です。電話は${TEL_DISPLAY}です。`
+      },
+      {
+        q: 'いつ（When）：いつ依頼できて、作業はどれくらいですか？',
+        a: '受付は365日24時間です。案内では、作業時間は2時間程で、汚れがひどい場合は4時間くらいかけて洗浄する、とあります。見積は無料で、清掃中の立会は不要です。'
+      },
+      {
+        q: 'どこで（Where）：どこで作業し、どの地域へ出張しますか？',
+        a: '{regionFull}では、ご自宅や勤務先の駐車場で作業します。対応市区は地区ページの出張対応エリアに掲載しています。指定エリア外（主に島しょ部）は出張費が加算されます。コインパーキングを使う場合、その料金は別です。'
+      },
+      {
+        q: 'どのように（How）：どのように依頼しますか？',
+        a: `電話 ${TEL_DISPLAY}、または問い合わせフォームです。訪問後に現車を確認して見積もり、了承のあとで作業を始めます。支払い方法は現金、または銀行振込（先入金のみ）です。`
+      },
+      {
+        q: 'いくら（How much）：ビールやお酒をこぼした車内清掃はいくらですか？',
+        a: `${keiInteriorPriceClause()}。座席シート単体は${seatOnlyPrice}からです。加算欄の項目名は「嘔吐、うんち」で、ビールやお酒にこの加算が付くとは料金表に書いてありません。お見積り後の追加請求はありません。訪問後に現車を確認して見積もります。`
+      }
+    ]
+  },
   general: {
     id: 'general',
     label: '車内清掃（総合）',
@@ -624,6 +669,7 @@ export const BLOG_TOPIC_FAQ_QUESTIONS: Record<BlogTopicId, string> = {
   gum: '車のシートにガムがついたらどうすればいい？',
   rain: '車内が雨漏りしてシートが水濡れしたらどうすればいい？',
   pethair: '何を（What）：車に絡んだペットの毛は、何を取る仕事ですか？',
+  beer: '何を（What）：車内にこぼしたビールやお酒は、何を扱う仕事ですか？',
   general: '車のシミや臭いが戻るときはどうすればいい？'
 };
 
@@ -738,6 +784,7 @@ export const SLUG_TO_TOPIC: Record<string, BlogTopicId> = {
   'gamu-betatsuki': 'gum',
   'amamori-mizunure': 'rain',
   'pet-kenuke': 'pethair',
+  'beer-kobosi': 'beer',
   '他人の車に嘔吐　個人賠償責任保険で解決できる': 'insurance',
   '車の魚臭さ撃退': 'fish'
 };
@@ -783,6 +830,7 @@ export function detectTopicId(
   if (/タバコ|ヤニ/.test(haystack)) return 'tobacco';
   if (/雨漏り|水濡れ/.test(haystack)) return 'rain';
   if (/魚|海鮮/.test(haystack)) return 'fish';
+  if (/ビール|お酒|日本酒|焼酎|ワイン|麦酒/.test(haystack)) return 'beer';
   if (/ニオイ|臭い|消臭/.test(haystack)) return 'smell';
   if (/ランキング|比較/.test(haystack)) return 'ranking';
 

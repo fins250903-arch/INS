@@ -32,6 +32,12 @@ assert.equal(detectTopicId('unknown-slug', '大阪で車内が雨漏りした'),
 assert.equal(detectTopicId('pet-kenuke'), 'pethair');
 assert.equal(detectTopicId('unknown-slug', '大阪で車内のペットの毛が取れない'), 'pethair');
 assert.equal(detectTopicId('unknown-slug', '車の犬の毛が取れない'), 'pethair');
+assert.equal(detectTopicId('beer-kobosi'), 'beer');
+assert.equal(detectTopicId('unknown-slug', '大阪で車内にビールをこぼした'), 'beer');
+assert.equal(detectTopicId('unknown-slug', '車のシートにお酒をこぼして臭い'), 'beer');
+assert.equal(detectTopicId('100kinnkohi'), 'coffee');
+assert.equal(detectTopicId('sakaimilk'), 'milk');
+assert.equal(detectTopicId('nioi1'), 'smell');
 assert.equal(detectTopicId('siko'), 'pet');
 assert.equal(detectTopicId('unknown-slug', 'ペットが車で粗相したら'), 'pet');
 assert.equal(detectTopicId('ozon1'), 'ozone');
@@ -200,6 +206,57 @@ const hairChars = hairBody
   .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
   .replace(/[\s\u3000]+/g, '').length;
 assert.equal(hairChars, 980);
+
+const beerFaqs = buildTopicFaqs({ slug: 'beer-kobosi', regionFull: '大阪府' });
+assert.equal(beerFaqs.length, 7);
+assert.equal(beerFaqs[0].q, BLOG_TOPIC_FAQ_QUESTIONS.beer);
+for (const label of ['何を', 'なぜ', '誰が', 'いつ', 'どこで', 'どのように', 'いくら']) {
+  assert.equal(beerFaqs.some((faq) => faq.q.includes(label)), true, label);
+}
+const beerPrice = beerFaqs.find((faq) => faq.q.includes('いくら'));
+assert.ok(beerPrice);
+assert.match(beerPrice.a, /24,000円/);
+assert.match(beerPrice.a, /18,000円/);
+assert.match(beerPrice.a, /嘔吐、うんち/);
+assert.equal(beerPrice.a.includes('E-E-A-T'), false);
+assert.equal(beerPrice.a.includes('熱湯'), false);
+assert.equal(beerPrice.a.includes('塩素'), false);
+const beerWho = beerFaqs.find((faq) => faq.q.includes('誰が'));
+assert.ok(beerWho);
+assert.match(beerWho.a, /今井雄策/);
+assert.match(beerWho.a, /070-8428-0866/);
+assert.match(beerWho.a, /岡山県岡山市南区西市５９１/);
+
+const beerBlock = buildAnswerFirstMarkdown({
+  slug: 'beer-kobosi',
+  title: '大阪で車内にビールやお酒をこぼしたとき',
+  regionFull: '大阪府',
+  regionSlug: 'osaka'
+});
+assert.ok(beerBlock.includes('<!-- aio-answer-first -->'));
+assert.ok(beerBlock.includes('## 結論（先に読む）'));
+assert.ok(beerBlock.includes('/osaka/#heading-pricing'));
+assert.ok(beerBlock.includes('/osaka/#heading-areas'));
+assert.ok(beerBlock.includes('/osaka/#heading-compare-outreach'));
+assert.equal(beerBlock.includes('/osaka/pet-ke/'), false);
+
+const beerArticle = fs.readFileSync(new URL('../src/content/blog/osaka/beer-kobosi.md', import.meta.url), 'utf8');
+assert.match(beerArticle, /^---[\s\S]*\ndraft: true\n/);
+assert.equal(beerArticle.includes('*'), false);
+assert.equal(beerArticle.includes('いかがでしたか'), false);
+assert.equal(beerArticle.includes('熱湯'), false);
+assert.equal(beerArticle.includes('塩素'), false);
+assert.equal(beerArticle.includes('ベタ'), false);
+const beerBody = beerArticle.replace(/^---[\s\S]*?---\r?\n/, '');
+const beerChars = beerBody
+  .replace(/<!--[\s\S]*?-->/g, '')
+  .replace(/^#+\s*/gm, '')
+  .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+  .replace(/[\s\u3000]+/g, '').length;
+assert.equal(beerChars, 980);
+assert.equal(sitemapLastmod('https://insbs.net/blog/osaka/beer-kobosi/'), undefined);
+assert.equal(sitemapLastmod('https://insbs.net/blog/osaka/childseat-yogore/'), undefined);
+
 for (const question of Object.values(BLOG_TOPIC_FAQ_QUESTIONS)) {
   assert.equal(question.includes('はどうすればいいですか'), false);
 }
