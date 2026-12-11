@@ -28,6 +28,7 @@ categories:
 ### 今すぐ兵庫県で依頼する
 
 - [電話 070-8428-0866](tel:070-8428-0866)（365日24時間・見積無料・立会不要）
+- [LINEでお問い合わせ](https://lin.ee/Xs8Orp2)
 - [メールで問い合わせ](/contact/)
 - [兵庫県の料金表](/hyougo/#heading-pricing)
 
@@ -36,7 +37,7 @@ categories:
 
 - [【実証済】愛車のニオイ撃退！プロ実践 車内徹底消臭クリーニング術](/blog/hyougo/no1/)
 - [3年目のホンダオデッセイが5分で蘇る！100均でできる3つの消臭術](/blog/hyougo/nioi1/)
-- [トヨタノア　車内臭 根本解決ガイド](/blog/hyougo/jd1/)
+- [兵庫でトヨタノア　車内臭 根本解決ガイド](/blog/hyougo/jd1/)
 - [犬臭が激減オゾン脱臭でスッキリ車内快適プロ技](/blog/hyougo/ozon1/)
 <!-- /aio-answer-first -->
 

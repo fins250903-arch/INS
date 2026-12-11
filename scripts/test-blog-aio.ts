@@ -53,6 +53,8 @@ assert.ok(block.includes('## 結論（先に読む）'));
 assert.ok(block.includes('大阪府'));
 assert.ok(block.includes('/osaka/#heading-emergency-first-aid'));
 assert.ok(block.includes('tel:070-8428-0866'));
+assert.ok(block.includes('LINEでお問い合わせ'));
+assert.ok(block.includes('https://lin.ee/Xs8Orp2'));
 assert.ok(block.includes('/contact/'));
 assert.ok(block.includes('#heading-pricing'));
 

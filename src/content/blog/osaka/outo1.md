@@ -16,10 +16,7 @@ categories:
   - outo1
   - seisou
 seo:
-  meta_description: |-
-    ゴム手袋＋ペーパーで「広げず」吸い取る
-    芳香剤・塩素系は臭いの固定化につながる
-    4日を超えるとウレタン内部への染み込みリスクが急上昇する
+  meta_description: "大阪で子供が乗り物酔いで車内に嘔吐したとき、安全な場所に停めてティッシュで拭き取り、こすらず自分で直す手順と、においとシミが残ったときの相談先です。"
   noindex: false
 ogp:
   og_type: article
@@ -42,6 +39,7 @@ ogp:
 ### 今すぐ大阪府で依頼する
 
 - [電話 070-8428-0866](tel:070-8428-0866)（365日24時間・見積無料・立会不要）
+- [LINEでお問い合わせ](https://lin.ee/Xs8Orp2)
 - [メールで問い合わせ](/contact/)
 - [大阪府の料金表](/osaka/#heading-pricing)
 
@@ -50,7 +48,7 @@ ogp:
 
 - [知らなかった！やってはいけない嘔吐物処理とは](/blog/osaka/outo2/)
 - [こまった！他人の車に嘔吐は、個人賠償責任保険で解決できる？](/blog/osaka/outo3-2/)
-- [3分でN-BOXの嘔吐臭を消す！シートベルト洗浄術とプロの相場](/blog/osaka/seatbeltwash/)
+- [大阪で3分でN-BOXの嘔吐臭を消す！シートベルト洗浄術とプロの相場](/blog/osaka/seatbeltwash/)
 - [アルファードでの家族ドライブを快適に！薬に頼らない「酔わせない」5つのコツ](/blog/osaka/ky1/)
 <!-- /aio-answer-first -->
 

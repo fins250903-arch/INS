@@ -26,6 +26,7 @@ draft: false
 ### 今すぐ福岡県で依頼する
 
 - [電話 070-8428-0866](tel:070-8428-0866)（365日24時間・見積無料・立会不要）
+- [LINEでお問い合わせ](https://lin.ee/Xs8Orp2)
 - [メールで問い合わせ](/contact/)
 - [福岡県の料金表](/fukuoka/#heading-pricing)
 
@@ -33,8 +34,8 @@ draft: false
 ### 関連する解説
 
 - [愛犬生後3か月ダックの車内おしっこ 完全消臭・シミ抜きガイド](/blog/fukuoka/siko/)
-- [シエンタ救済！大型犬の尿臭を15分で消す3つの自宅洗浄術](/blog/osaka/gorudendog1/)
-- [運転席の隙間も5分で無臭！愛犬の嘔吐跡を消す3つの手順](/blog/osaka/pettoouto2/)
+- [大阪でシエンタ救済！大型犬の尿臭を15分で消す3つの自宅洗浄術](/blog/osaka/gorudendog1/)
+- [大阪で運転席の隙間も5分で無臭！愛犬の嘔吐跡を消す3つの手順](/blog/osaka/pettoouto2/)
 - [犬臭が激減オゾン脱臭でスッキリ車内快適プロ技](/blog/hyougo/ozon1/)
 <!-- /aio-answer-first -->
 

@@ -1,5 +1,5 @@
 ---
-title: 車の魚臭さ撃退！
+title: 車の魚臭さの消し方｜釣り帰り・買い物帰りの生臭さ（福岡）
 urlSlug: sa
 date: 2026-02-15
 updatedDate: 2026-12-10
@@ -12,10 +12,7 @@ categories:
   - souji
   - seisou
 seo:
-  meta_description: |
-    こぼしたらすぐ吸い取り、こすらない
-    お酢や重曹は初動向き、奥染みは吸引が必要
-    夏場の湿気で生臭さが戻りやすい
+  meta_description: "福岡で釣り帰りや買い物帰りの魚の生臭さを、重曹とクエン酸、約40度のぬるま湯で叩いて自分で消す手順と、ウレタンまで染みて悪化したときの相談先です。"
   noindex: false
 ogp:
   og_type: article
@@ -38,14 +35,15 @@ ogp:
 ### 今すぐ福岡県で依頼する
 
 - [電話 070-8428-0866](tel:070-8428-0866)（365日24時間・見積無料・立会不要）
+- [LINEでお問い合わせ](https://lin.ee/Xs8Orp2)
 - [メールで問い合わせ](/contact/)
 - [福岡県の料金表](/fukuoka/#heading-pricing)
 
 
 ### 関連する解説
 
-- [【3分で無臭】魚の汁の臭いを家にある2つで消す簡単掃除術](/blog/fukuoka/sakananioi1/)
-- [【3分で無臭】魚の汁の臭いを家にある2つで消す簡単掃除術](/blog/osaka/sakananioi3/)
+- [福岡で【3分で無臭】魚の汁の臭いを家にある2つで消す簡単掃除術](/blog/fukuoka/sakananioi1/)
+- [大阪で【3分で無臭】魚の汁の臭いを家にある2つで消す簡単掃除術](/blog/osaka/sakananioi3/)
 - [オキアミ発酵臭をDIYで完全消去するためのロードマップ](/blog/fukuoka/okiami/)
 - [100均で揃う　家族のホンダ　フリード救うプロ直伝の魚臭撃退](/blog/osaka/ksc/)
 <!-- /aio-answer-first -->

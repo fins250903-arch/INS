@@ -1,4 +1,5 @@
 import { BLOG_TOPICS, type BlogTopicId } from './blog-topics';
+import { LINE_OFFICIAL_URL } from './site';
 
 export type ArticleTemplate = {
   id: BlogTopicId | 'blank';
@@ -46,6 +47,7 @@ ${bullets}
 ### 今すぐ対応エリアで依頼する
 
 - [電話 070-8428-0866](tel:070-8428-0866)（365日24時間・見積無料・立会不要）
+- [LINEでお問い合わせ](${LINE_OFFICIAL_URL})
 - [メールで問い合わせ](/contact/)
 - [料金表](/osaka/#heading-pricing)
 <!-- /aio-answer-first -->
@@ -102,6 +104,7 @@ export const ARTICLE_TEMPLATES: ArticleTemplate[] = TEMPLATE_ORDER.map((id) => {
 ### 今すぐ対応エリアで依頼する
 
 - [電話 070-8428-0866](tel:070-8428-0866)（365日24時間・見積無料・立会不要）
+- [LINEでお問い合わせ](${LINE_OFFICIAL_URL})
 - [メールで問い合わせ](/contact/)
 - [料金表](/osaka/#heading-pricing)
 <!-- /aio-answer-first -->

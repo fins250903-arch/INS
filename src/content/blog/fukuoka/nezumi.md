@@ -35,6 +35,7 @@ ogp:
 ### 今すぐ福岡県で依頼する
 
 - [電話 070-8428-0866](tel:070-8428-0866)（365日24時間・見積無料・立会不要）
+- [LINEでお問い合わせ](https://lin.ee/Xs8Orp2)
 - [メールで問い合わせ](/contact/)
 - [福岡県の料金表](/fukuoka/#heading-pricing)
 
@@ -42,7 +43,7 @@ ogp:
 ### 関連する解説
 
 - [車内の腐敗臭、原因特定やはりアレでした　処理は業者にお任せ。](/blog/fukuoka/nezumi2/)
-- [3分で完結！シエンタの車内を守る3つの動物侵入対策](/blog/fukuoka/sinnnyuubousi/)
+- [福岡で3分で完結！シエンタの車内を守る3つの動物侵入対策](/blog/fukuoka/sinnnyuubousi/)
 - [ノアのドアを開けた瞬間のあの絶望。車内のネズミ死骸臭、3分で決める「自力」か「プロ」かの境界線](/blog/osaka/nezuumi/)
 <!-- /aio-answer-first -->
 

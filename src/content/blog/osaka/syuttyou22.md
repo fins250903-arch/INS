@@ -28,15 +28,16 @@ categories:
 ### 今すぐ大阪府で依頼する
 
 - [電話 070-8428-0866](tel:070-8428-0866)（365日24時間・見積無料・立会不要）
+- [LINEでお問い合わせ](https://lin.ee/Xs8Orp2)
 - [メールで問い合わせ](/contact/)
 - [大阪府の料金表](/osaka/#heading-pricing)
 
 
 ### 関連する解説
 
-- [出張車内清掃で家族も笑顔に](/blog/osaka/syuttyou33/)
-- [出張車内清掃で家族も笑顔に](/blog/hyougo/syuttyou55/)
-- [3時間で新車気分。諦めていた「あの臭い」と決別するプロの車内清掃](/blog/osaka/sennjyou2/)
+- [大阪で出張車内清掃で家族も笑顔に](/blog/osaka/syuttyou33/)
+- [兵庫で出張車内清掃で家族も笑顔に](/blog/hyougo/syuttyou55/)
+- [大阪で3時間で新車気分。諦めていた「あの臭い」と決別するプロの車内清掃](/blog/osaka/sennjyou2/)
 - [大阪の車内清掃ランキング｜実績・安さ・トラブル汚れで選ぶ](/blog/osaka/ranking-osaka-carclean/)
 <!-- /aio-answer-first -->
 

@@ -1,5 +1,5 @@
 ---
-title: 100均5品で愛車フリード復活！1週間後の嘔吐臭を消す5手順
+title: 福岡で100均5品で愛車フリード復活！1週間後の嘔吐臭を消す5手順
 urlSlug: 100kinnsennsya
 date: 2026-10-02
 region: fukuoka
@@ -11,10 +11,7 @@ categories:
   - outo1
   - souji
 seo:
-  meta_description: |
-    ゴム手袋＋ペーパーで「広げず」吸い取る
-    芳香剤・塩素系は臭いの固定化につながる
-    4日を超えるとウレタン内部への染み込みリスクが急上昇する
+  meta_description: "福岡で1週間放置したフリードの嘔吐を、重曹水とアルカリ電解水でふやかしてタオルに移し、こすらず自分で直す手順と、シートの奥まで染みて悪化したときの相談先です。"
   noindex: false
 ogp:
   og_type: article
@@ -37,6 +34,7 @@ ogp:
 ### 今すぐ福岡県で依頼する
 
 * [電話 070-8428-0866](tel:070-8428-0866)（365日24時間・見積無料・立会不要）
+* [LINEでお問い合わせ](https://lin.ee/Xs8Orp2)
 * [メールで問い合わせ](/contact/)
 * [福岡県の料金表](/fukuoka/#heading-pricing)
 

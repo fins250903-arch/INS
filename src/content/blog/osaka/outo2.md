@@ -15,10 +15,7 @@ categories:
   - outo1
   - seisou
 seo:
-  meta_description: |
-    こすると繊維の奥へ押し込む
-    ノロ等が疑われる場合は使い捨ての手袋と袋を使う
-    表面がきれいに見えても内部の臭いが残ることが多い
+  meta_description: "大阪で車内の嘔吐物を処理するとき、放置せず手袋とマスクをつけてこすらず自分で片付ける手順と、熱湯や塩素、強い摩擦で悪化したときの相談先です。"
   noindex: false
 ogp:
   og_type: article
@@ -41,6 +38,7 @@ ogp:
 ### 今すぐ大阪府で依頼する
 
 - [電話 070-8428-0866](tel:070-8428-0866)（365日24時間・見積無料・立会不要）
+- [LINEでお問い合わせ](https://lin.ee/Xs8Orp2)
 - [メールで問い合わせ](/contact/)
 - [大阪府の料金表](/osaka/#heading-pricing)
 
@@ -49,7 +47,7 @@ ogp:
 
 - [車内で嘔吐！でも大丈夫な対応方法](/blog/osaka/outo1/)
 - [こまった！他人の車に嘔吐は、個人賠償責任保険で解決できる？](/blog/osaka/outo3-2/)
-- [3分でN-BOXの嘔吐臭を消す！シートベルト洗浄術とプロの相場](/blog/osaka/seatbeltwash/)
+- [大阪で3分でN-BOXの嘔吐臭を消す！シートベルト洗浄術とプロの相場](/blog/osaka/seatbeltwash/)
 <!-- /aio-answer-first -->
 
 おうちでも、仕事場でも　嘔吐物処理は　たいへん！！  

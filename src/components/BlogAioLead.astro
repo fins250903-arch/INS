@@ -1,5 +1,5 @@
 ---
-import { TEL_DISPLAY, TEL_HREF } from '../data/site';
+import { LINE_OFFICIAL_URL, TEL_DISPLAY, TEL_HREF } from '../data/site';
 import { resolveStoreLpPath } from '../data/region-lp-links';
 
 interface Props {
@@ -25,12 +25,20 @@ const storePath = resolveStoreLpPath(regionSlug) || resolveStoreLpPath(regionFul
       </ul>
     )
   }
-  <div class="mt-5 grid gap-2 sm:grid-cols-3">
+  <div class="mt-5 grid gap-2 sm:grid-cols-2">
     <a
       href={TEL_HREF}
       class="inline-flex items-center justify-center rounded-full bg-cta-red px-4 py-3 text-sm font-bold text-white hover:opacity-90"
     >
       電話 {TEL_DISPLAY}
+    </a>
+    <a
+      href={LINE_OFFICIAL_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex items-center justify-center rounded-full bg-[#06C755] px-4 py-3 text-sm font-bold text-white hover:opacity-90"
+    >
+      LINEでお問い合わせ
     </a>
     <a
       href="/contact/"
