@@ -11,10 +11,7 @@ categories:
   - outo1
   - seisou
 seo:
-  meta_description: |-
-    こすると繊維の奥へ押し込む
-    ノロ等が疑われる場合は使い捨ての手袋と袋を使う
-    表面がきれいに見えても内部の臭いが残ることが多い
+  meta_description: "福岡で車内の嘔吐物を処理するとき、放置せず手袋とマスクをつけてこすらず自分で片付ける手順と、熱湯や塩素、強い摩擦で悪化したときの相談先です。"
   noindex: false
 ogp:
   og_type: article
@@ -37,6 +34,7 @@ ogp:
 ### 今すぐ福岡県で依頼する
 
 - [電話 070-8428-0866](tel:070-8428-0866)（365日24時間・見積無料・立会不要）
+- [LINEでお問い合わせ](https://lin.ee/Xs8Orp2)
 - [メールで問い合わせ](/contact/)
 - [福岡県の料金表](/fukuoka/#heading-pricing)
 

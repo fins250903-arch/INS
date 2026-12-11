@@ -8,7 +8,7 @@ import {
 import { resolveStoreLpPath } from '../data/region-lp-links';
 import { TOPIC_KEYWORD_SLUG } from '../data/keyword-lp';
 import { basePriceFaqAnswer } from '../data/lp-pricing';
-import { TEL_DISPLAY, TEL_HREF } from '../data/site';
+import { LINE_OFFICIAL_URL, TEL_DISPLAY, TEL_HREF } from '../data/site';
 
 export type RelatedPostLink = {
   href: string;
@@ -67,6 +67,7 @@ ${bullets}
 ### 今すぐ${regionFull}で依頼する
 
 - [電話 ${TEL_DISPLAY}](${TEL_HREF})（365日24時間・見積無料・立会不要）
+- [LINEでお問い合わせ](${LINE_OFFICIAL_URL})
 - [メールで問い合わせ](/contact/)
 - [${regionFull}の料金表](${lpPath}#heading-pricing)${keywordLine}
 ${related}

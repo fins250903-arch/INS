@@ -13,10 +13,7 @@ categories:
   - seisou
 seo:
   noindex: false
-  meta_description: |
-    こすると繊維の奥へ押し込む
-    ノロ等が疑われる場合は使い捨ての手袋と袋を使う
-    表面がきれいに見えても内部の臭いが残ることが多い
+  meta_description: "滋賀で車内の嘔吐物を処理するとき、放置せず手袋とマスクをつけてこすらず自分で片付ける手順と、熱湯や塩素、強い摩擦で悪化したときの相談先です。"
 ogp:
   og_type: article
 ---
@@ -38,6 +35,7 @@ ogp:
 ### 今すぐ滋賀県で依頼する
 
 - [電話 070-8428-0866](tel:070-8428-0866)（365日24時間・見積無料・立会不要）
+- [LINEでお問い合わせ](https://lin.ee/Xs8Orp2)
 - [メールで問い合わせ](/contact/)
 - [滋賀県の料金表](/siga/#heading-pricing)
 
@@ -46,7 +44,7 @@ ogp:
 
 - [車内で嘔吐　落ち着いて対処！](/blog/siga/outo1/)
 - [一瞬でパニック友人の車に我が子が嘔吐　個人賠償責任保険使える？](/blog/siga/outo3-2/)
-- [3分でN-BOXの嘔吐臭を消す！シートベルト洗浄術とプロの相場](/blog/siga/seatbeltwash/)
+- [滋賀で3分でN-BOXの嘔吐臭を消す！シートベルト洗浄術とプロの相場](/blog/siga/seatbeltwash/)
 <!-- /aio-answer-first -->
 
 おうちでも、仕事場でも　嘔吐物処理は　たいへん！！  

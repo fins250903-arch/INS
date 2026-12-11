@@ -26,6 +26,7 @@ draft: false
 ### 今すぐ福岡県で依頼する
 
 - [電話 070-8428-0866](tel:070-8428-0866)（365日24時間・見積無料・立会不要）
+- [LINEでお問い合わせ](https://lin.ee/Xs8Orp2)
 - [メールで問い合わせ](/contact/)
 - [福岡県の料金表](/fukuoka/#heading-pricing)
 
