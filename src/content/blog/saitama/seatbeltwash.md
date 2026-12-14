@@ -1,5 +1,5 @@
 ---
-title: "栃木で3分でN-BOXの嘔吐臭を消す！シートベルト洗浄術とプロの相場"
+title: "埼玉で3分でN-BOXの嘔吐臭を消す！シートベルト洗浄術とプロの相場"
 urlSlug: "seatbeltwash"
 date: "2026-07-31"
 region: "saitama"
