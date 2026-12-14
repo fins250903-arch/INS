@@ -3,8 +3,8 @@ title: 滋賀で運転席の隙間も5分で無臭！愛犬の嘔吐跡を消す
 urlSlug: pettoouto2
 date: 2026-06-15
 region: siga
-regionFull: 豊田市
-areaLabel: 愛知県
+regionFull: 滋賀県
+areaLabel: 滋賀・近畿エリア
 thumbnail: /blog-images/image.jpg
 images:
   - /blog-images/image.jpg
@@ -24,23 +24,23 @@ ogp:
 <!-- aio-answer-first -->
 ## 結論（先に読む）
 
-**ペットの嘔吐・尿・獣臭は、毛の除去だけでは終わりません。酵素洗浄と吸引、必要ならオゾンを組み合わせます。豊田市では立会不要の駐車場施工が可能です。**
+**ペットの嘔吐・尿・獣臭は、毛の除去だけでは終わりません。酵素洗浄と吸引、必要ならオゾンを組み合わせます。滋賀県では立会不要の駐車場施工が可能です。**
 
 - 固形分を先に除去し、尿は吸い取る
 - 市販スプレーの重ねがけは獣臭を閉じ込める
 - 大型犬の尿はシート奥まで体重をかけて吸引する
 
-[豊田市のペット粗相の直後にやること](/siga/#heading-emergency-pet)もあわせて確認できます。
+[滋賀県のペット粗相の直後にやること](/siga/#heading-emergency-pet)もあわせて確認できます。
 
 - [嘔吐・灯油・ペット粗相の応急処置](/siga/#heading-emergency-first-aid)
 - [出張車内清掃の料金表](/siga/#heading-pricing)
 
-### 今すぐ豊田市で依頼する
+### 今すぐ滋賀県で依頼する
 
 - [電話 070-8428-0866](tel:070-8428-0866)（365日24時間・見積無料・立会不要）
 - [LINEでお問い合わせ](https://lin.ee/Xs8Orp2)
 - [メールで問い合わせ](/contact/)
-- [豊田市の料金表](/siga/#heading-pricing)
+- [滋賀県の料金表](/siga/#heading-pricing)
 
 
 ### 関連する解説
