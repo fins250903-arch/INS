@@ -241,7 +241,7 @@ assert.ok(beerBlock.includes('/osaka/#heading-compare-outreach'));
 assert.equal(beerBlock.includes('/osaka/pet-ke/'), false);
 
 const beerArticle = fs.readFileSync(new URL('../src/content/blog/osaka/beer-kobosi.md', import.meta.url), 'utf8');
-assert.match(beerArticle, /^---[\s\S]*\ndraft: true\n/);
+assert.match(beerArticle, /^---[\s\S]*\ndraft: false\n/);
 assert.equal(beerArticle.includes('*'), false);
 assert.equal(beerArticle.includes('いかがでしたか'), false);
 assert.equal(beerArticle.includes('熱湯'), false);
@@ -254,7 +254,8 @@ const beerChars = beerBody
   .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
   .replace(/[\s\u3000]+/g, '').length;
 assert.equal(beerChars, 980);
-assert.equal(sitemapLastmod('https://insbs.net/blog/osaka/beer-kobosi/'), undefined);
+assert.equal(includeInSitemap('https://insbs.net/blog/osaka/beer-kobosi/'), true);
+assert.equal(sitemapLastmod('https://insbs.net/blog/osaka/beer-kobosi/'), '2026-12-10');
 assert.equal(sitemapLastmod('https://insbs.net/blog/osaka/childseat-yogore/'), undefined);
 
 for (const question of Object.values(BLOG_TOPIC_FAQ_QUESTIONS)) {
