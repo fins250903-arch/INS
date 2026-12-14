@@ -12,10 +12,7 @@ categories:
   - souji
   - seisou
 seo:
-  meta_description: |
-    こぼしたらすぐ吸い取り、こすらない
-    お酢や重曹は初動向き、奥染みは吸引が必要
-    夏場の湿気で生臭さが戻りやすい
+  meta_description: "大阪でシエンタに残ったカニの汁を、クエン酸かお酢をぬるま湯に溶かし、体重をかけて自分で吸い出す手順と、クッションの奥まで染みて悪化したときの相談先です。"
   noindex: false
 ogp:
   og_type: article
@@ -38,13 +35,14 @@ ogp:
 ### 今すぐ大阪府で依頼する
 
 * [電話 070-8428-0866](tel:070-8428-0866)（365日24時間・見積無料・立会不要）
+* [LINEでお問い合わせ](https://lin.ee/Xs8Orp2)
 * [メールで問い合わせ](/contact/)
 * [大阪府の料金表](/osaka/#heading-pricing)
 
 ### 関連する解説
 
-* [【3分で無臭】魚の汁の臭いを家にある2つで消す簡単掃除術](/blog/fukuoka/sakananioi1/)
-* [【3分で無臭】魚の汁の臭いを家にある2つで消す簡単掃除術](/blog/osaka/sakananioi3/)
+* [福岡で【3分で無臭】魚の汁の臭いを家にある2つで消す簡単掃除術](/blog/fukuoka/sakananioi1/)
+* [大阪で【3分で無臭】魚の汁の臭いを家にある2つで消す簡単掃除術](/blog/osaka/sakananioi3/)
 * [車にオキアミ　悪臭をDIYで完全消去できるかも！！](/blog/osaka/okiami/)
 * [100均で揃う　家族のホンダ　フリード救うプロ直伝の魚臭撃退](/blog/osaka/ksc/)
 

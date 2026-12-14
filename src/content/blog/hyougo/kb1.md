@@ -1,5 +1,5 @@
 ---
-title: "車内のカビ・ニオイ対策ガイド"
+title: "兵庫で車内のカビ・ニオイ対策ガイド"
 urlSlug: "kb1"
 date: "2026-07-03"
 region: "hyougo"
@@ -26,6 +26,7 @@ draft: false
 ### 今すぐ兵庫県で依頼する
 
 - [電話 070-8428-0866](tel:070-8428-0866)（365日24時間・見積無料・立会不要）
+- [LINEでお問い合わせ](https://lin.ee/Xs8Orp2)
 - [メールで問い合わせ](/contact/)
 - [兵庫県の料金表](/hyougo/#heading-pricing)
 

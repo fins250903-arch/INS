@@ -11,10 +11,7 @@ categories:
   - souji
   - seisou
 seo:
-  meta_description: |
-    熱いままこすらない
-    油分は中性〜アルカリで分解する
-    フロアまでこぼれたらマット下も見る
+  meta_description: "兵庫でヤリスにこぼした豚骨スープを、アルカリ電解水と40度以上のお湯で脂を溶かし、こすらず自分で直す手順と、マット下まで染みて悪化したときの相談先です。"
   noindex: false
 ogp:
   og_type: article
@@ -37,6 +34,7 @@ ogp:
 ### 今すぐ兵庫県で依頼する
 
 * [電話 070-8428-0866](tel:070-8428-0866)（365日24時間・見積無料・立会不要）
+* [LINEでお問い合わせ](https://lin.ee/Xs8Orp2)
 * [メールで問い合わせ](/contact/)
 * [兵庫県の料金表](/hyougo/#heading-pricing)
 

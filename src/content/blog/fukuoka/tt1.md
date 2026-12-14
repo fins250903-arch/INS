@@ -28,6 +28,7 @@ categories:
 ### 今すぐ福岡県で依頼する
 
 - [電話 070-8428-0866](tel:070-8428-0866)（365日24時間・見積無料・立会不要）
+- [LINEでお問い合わせ](https://lin.ee/Xs8Orp2)
 - [メールで問い合わせ](/contact/)
 - [福岡県の料金表](/fukuoka/#heading-pricing)
 
@@ -35,7 +36,7 @@ categories:
 ### 関連する解説
 
 - [100mlこぼれた灯油の臭いを消す！ボクシー専用5分でできる洗浄術](/blog/fukuoka/boxytoyu/)
-- [1Lこぼれた灯油の臭いを消す！ボクシー専用5分でできる洗浄術](/blog/fukuoka/boxytoyu1/)
+- [福岡で1Lこぼれた灯油の臭いを消す！ボクシー専用5分でできる洗浄術](/blog/fukuoka/boxytoyu1/)
 - [1Lこぼれた灯油の臭いを消す！セレナ専用5分でできる洗浄術](/blog/saitama/1l5/)
 - [【さいたま市】日産 セレナの灯油漏れトラブルを根こそぎ脱臭洗浄](/blog/fukuoka/saitamaseren/)
 - [灯油こぼしは車をお預かりして洗う（車両保険の相談）](/fukuoka/touyu-hoken/)
