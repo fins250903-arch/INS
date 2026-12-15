@@ -219,7 +219,7 @@ export const regionFaqBySlug: Record<string, RegionFaqPack> = {
       },
       {
         q: '福岡県への出張、電源・水道は必要ですか？',
-        a: `発電機・給水タンクの持参で対応できる場合が多いですが、現場条件により電源・水道をお借りする場合があります（発電機持込オプション${generatorBringInPrice}）。事前にお電話でご確認ください。`
+        a: `電源・水道がなくても対応します（発電機持込オプション${generatorBringInPrice}）。事前にお電話でご確認ください。`
       }
     ]
   },
