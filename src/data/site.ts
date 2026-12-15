@@ -56,5 +56,9 @@ export const CONTACT_FORM_PATH = '/contact/#contact-form' as const;
 export const TEL_HREF = 'tel:070-8428-0866' as const;
 export const TEL_DISPLAY = '070-8428-0866' as const;
 
-/** 抗菌コートキャンペーン表記（バナー画像の日付と併記するテキスト） */
+/**
+ * Undated antimicrobial line. Still used outside the Osaka hub
+ * (other prefecture LPs and blog CTAs). The Osaka hub uses
+ * `osaka-antimicrobial-campaign.ts` and hides that offer after 2026-12-31 JST.
+ */
 export const ANTIMICROBIAL_CAMPAIGN_LINE = '今月末まで無料（通常2,000円）' as const;

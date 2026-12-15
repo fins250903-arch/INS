@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import LandingPage from '../components/LandingPage.astro';
 import { osakaServiceAreas } from '../data/service-areas/osaka';
 import { buildRegionFaqs } from '../data/lp-faqs';
+import { withOsakaAntimicrobialCampaignFaq } from '../data/osaka-antimicrobial-campaign';
 import { getCaseStudiesForSlug } from '../data/lp-region-case-studies';
 import { buildLpJsonLd } from '../lib/lp-json-ld';
 import Footer from '../components/Footer.astro';
@@ -31,7 +32,10 @@ const jsonLd = buildLpJsonLd({
 	regionName: '大阪',
 	description: layoutDescription,
 	pageTitle: layoutTitle,
-	faqs: buildRegionFaqs('大阪', '大阪府', 'osaka'),
+	faqs: buildRegionFaqs('大阪', '大阪府', 'osaka').map((faq) => ({
+		...faq,
+		a: withOsakaAntimicrobialCampaignFaq(faq.a)
+	})),
 	localBusinessDescription: mergedOsakaCaseStudies?.lead,
 	caseStudies: mergedOsakaCaseStudies,
 	regionSlug: 'osaka'
