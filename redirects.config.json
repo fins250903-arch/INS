@@ -53,6 +53,16 @@
       "status": 308
     },
     {
+      "from": "/blog/siga/-1",
+      "to": "/blog/siga/k1/",
+      "status": 301
+    },
+    {
+      "from": "/blog/siga/-1/",
+      "to": "/blog/siga/k1/",
+      "status": 301
+    },
+    {
       "from": "/hirosima",
       "to": "/",
       "status": 308

@@ -52,7 +52,9 @@ function toVercelRedirect(rule: RedirectRule): VercelRedirect {
   const redirect: VercelRedirect = {
     source,
     destination: toVercelDestination(rule.to, splat),
-    permanent: rule.status === 308
+    // Vercel only emits 308 (permanent: true) or 307 (permanent: false).
+    // 301 is a permanent redirect in public/_redirects, so keep it permanent here too.
+    permanent: rule.status === 308 || rule.status === 301
   };
   if (rule.host) redirect.has = [{ type: 'host', value: rule.host }];
   return redirect;
