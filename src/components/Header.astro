@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import logoMark from '../assets/images/logo.png';
+import { headerLogoHref } from '../data/service-regions';
 
 interface Props {
   /** Custody pages replace the visit banner. Other pages keep the shared header. */
@@ -9,6 +10,7 @@ interface Props {
 
 const { variant = 'default' } = Astro.props;
 const custody = variant === 'custody';
+const logoHref = headerLogoHref(Astro.url.pathname);
 ---
 
 <header class="border-b border-gray-100 shadow-sm md:bg-white">
@@ -16,10 +18,10 @@ const custody = variant === 'custody';
   <div class="hidden md:block max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex justify-between items-center h-20 md:h-28">
       <div class="flex-shrink-0 flex items-center gap-3">
-        <a href="/osaka/" class="shrink-0 hover:opacity-90 transition-opacity" aria-label="トップへ">
+        <a href={logoHref} class="shrink-0 hover:opacity-90 transition-opacity" aria-label="トップへ">
           <Image src={logoMark} alt="INS CAR CLEAN" class="h-12 w-auto object-contain md:h-14" loading="eager" />
         </a>
-        <a href="/osaka/" class="flex flex-col justify-center hover:opacity-80 transition-opacity min-w-0">
+        <a href={logoHref} class="flex flex-col justify-center hover:opacity-80 transition-opacity min-w-0">
           <span class="block text-[10px] md:text-xs text-gray-500 font-bold leading-tight">
             {custody ? '灯油は車両保険を使う場合にお預かり。工場で洗浄' : '地域密着！出張車内クリーニング業者'}
           </span>
