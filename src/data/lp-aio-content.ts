@@ -70,12 +70,12 @@ export const insuranceMatrixRows: InsuranceMatrixRow[] = [
 export const insuranceMatrixNote =
   '※保険の適用可否は契約内容により異なります。清掃前に写真撮影→保険会社確認→見積取得の順を推奨します。';
 
-/** 福岡・沖縄など現場の電源・水道をお借りする場合がある地域 */
-const POWER_BORROW_SLUGS = new Set(['fukuoka', 'okinawa']);
+/** Fukuoka and Okinawa: the customer does not need to supply power or water. */
+const POWER_SELF_CONTAINED_SLUGS = new Set(['fukuoka', 'okinawa']);
 
 export function getPowerWaterAnswer(regionSlug?: string): string {
-  if (regionSlug && POWER_BORROW_SLUGS.has(regionSlug)) {
-    return `多くの作業は発電機・給水タンクの持参で対応可能ですが、福岡・沖縄本島など一部エリアでは現場の電源・水道をお借りする場合があります（発電機持込オプション${generatorBringInPrice}）。立体駐車場・機械式駐車場では搬入経路と作業スペースの事前確認が必要です。まずお電話（070-8428-0866）で駐車場の状況をお知らせください。`;
+  if (regionSlug && POWER_SELF_CONTAINED_SLUGS.has(regionSlug)) {
+    return `電源・水道がなくても対応します（発電機持込オプション${generatorBringInPrice}）。立体駐車場・機械式駐車場では搬入経路と作業スペースの事前確認が必要です。まずお電話（070-8428-0866）で駐車場の状況をお知らせください。`;
   }
   return `多くの地域では発電機・給水タンクを持参し、電源・水道なしでも作業可能です（発電機持込オプション${generatorBringInPrice}）。立体駐車場・機械式駐車場では搬入経路と作業スペースの事前確認が必要です。まずお電話（070-8428-0866）で駐車場の状況をお知らせください。`;
 }
