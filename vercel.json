@@ -41,6 +41,16 @@
       "permanent": true
     },
     {
+      "source": "/blog/siga/-1",
+      "destination": "https://insbs.net/blog/siga/k1/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/siga/-1/",
+      "destination": "https://insbs.net/blog/siga/k1/",
+      "permanent": true
+    },
+    {
       "source": "/hirosima",
       "destination": "https://insbs.net/",
       "permanent": true
