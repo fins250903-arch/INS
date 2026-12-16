@@ -1,12 +1,21 @@
 ---
-title: "愛知で1Lこぼれた灯油の臭いを消す！ボクシー専用5分でできる洗浄術"
-urlSlug: "boxytoyu1"
-date: "2026-07-31"
-region: "aiti"
-regionFull: "愛知県"
-areaLabel: "愛知・東海エリア"
-thumbnail: "voxyback.jpg"
+title: 愛知で1Lこぼれた灯油の臭いを消す！ボクシー専用5分でできる洗浄術
+urlSlug: boxytoyu1
+date: 2026-07-31
+updatedDate: 2026-12-16
+region: aiti
+regionFull: 愛知県
+areaLabel: 愛知・東海エリア
+thumbnail: voxyback.jpg
 draft: false
+seo:
+  meta_description: |
+    火気厳禁・すぐに換気する
+    新聞紙や布で吸い取り、こすらない
+    フロア下・断熱材まで達すると家庭では取れない
+  noindex: false
+ogp:
+  og_type: article
 ---
 
 <!-- aio-answer-first -->
