@@ -308,6 +308,18 @@ const perfumeChars = perfumeBody
   .replace(/[\s\u3000]+/g, '').length;
 assert.equal(perfumeChars, 980);
 assert.equal(sitemapLastmod('https://insbs.net/blog/osaka/kousui-kobosi/'), undefined);
+
+function articleSentences(markdown: string): string[] {
+  const body = markdown.replace(/^---[\s\S]*?---\r?\n/, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+  return body
+    .split(/\n/)
+    .map((line) => line.replace(/^#+\s*/, '').trim())
+    .filter(Boolean)
+    .flatMap((line) => line.split(/(?<=[。！？])/).map((part) => part.trim()).filter(Boolean));
+}
+const beerSentences = new Set(articleSentences(beerArticle));
+const sharedSentences = articleSentences(perfumeArticle).filter((sentence) => beerSentences.has(sentence));
+assert.deepEqual(sharedSentences, []);
 assert.equal(sitemapLastmod('https://insbs.net/blog/osaka/childseat-yogore/'), undefined);
 
 for (const question of Object.values(BLOG_TOPIC_FAQ_QUESTIONS)) {
