@@ -35,6 +35,9 @@ assert.equal(detectTopicId('unknown-slug', '車の犬の毛が取れない'), 'p
 assert.equal(detectTopicId('beer-kobosi'), 'beer');
 assert.equal(detectTopicId('unknown-slug', '大阪で車内にビールをこぼした'), 'beer');
 assert.equal(detectTopicId('unknown-slug', '車のシートにお酒をこぼして臭い'), 'beer');
+assert.equal(detectTopicId('kousui-kobosi'), 'perfume');
+assert.equal(detectTopicId('unknown-slug', '大阪で車内に香水をこぼした'), 'perfume');
+assert.equal(detectTopicId('unknown-slug', '車 芳香剤 こぼした 臭い 取れない'), 'perfume');
 assert.equal(detectTopicId('100kinnkohi'), 'coffee');
 assert.equal(detectTopicId('sakaimilk'), 'milk');
 assert.equal(detectTopicId('nioi1'), 'smell');
@@ -258,6 +261,65 @@ const beerChars = beerBody
 assert.equal(beerChars, 980);
 assert.equal(includeInSitemap('https://insbs.net/blog/osaka/beer-kobosi/'), true);
 assert.equal(sitemapLastmod('https://insbs.net/blog/osaka/beer-kobosi/'), '2026-12-10');
+
+const perfumeFaqs = buildTopicFaqs({ slug: 'kousui-kobosi', regionFull: '大阪府' });
+assert.equal(perfumeFaqs.length, 7);
+assert.equal(perfumeFaqs[0].q, BLOG_TOPIC_FAQ_QUESTIONS.perfume);
+for (const label of ['何を', 'なぜ', '誰が', 'いつ', 'どこで', 'どのように', 'いくら']) {
+  assert.equal(perfumeFaqs.some((faq) => faq.q.includes(label)), true, label);
+}
+const perfumePrice = perfumeFaqs.find((faq) => faq.q.includes('いくら'));
+assert.ok(perfumePrice);
+assert.match(perfumePrice.a, /24,000円/);
+assert.match(perfumePrice.a, /18,000円/);
+assert.match(perfumePrice.a, /嘔吐、うんち/);
+assert.equal(perfumePrice.a.includes('E-E-A-T'), false);
+assert.equal(perfumePrice.a.includes('ベタ'), false);
+const perfumeWho = perfumeFaqs.find((faq) => faq.q.includes('誰が'));
+assert.ok(perfumeWho);
+assert.match(perfumeWho.a, /今井雄策/);
+assert.match(perfumeWho.a, /070-8428-0866/);
+assert.match(perfumeWho.a, /岡山県岡山市南区西市５９１/);
+
+const perfumeBlock = buildAnswerFirstMarkdown({
+  slug: 'kousui-kobosi',
+  title: '大阪で車内に香水や液体の芳香剤をこぼしたとき',
+  regionFull: '大阪府',
+  regionSlug: 'osaka'
+});
+assert.ok(perfumeBlock.includes('<!-- aio-answer-first -->'));
+assert.ok(perfumeBlock.includes('## 結論（先に読む）'));
+assert.ok(perfumeBlock.includes('LINEでお問い合わせ'));
+assert.ok(perfumeBlock.includes('/osaka/#heading-pricing'));
+assert.ok(perfumeBlock.includes('/osaka/#heading-areas'));
+assert.equal(perfumeBlock.includes('写真'), false);
+
+const perfumeArticle = fs.readFileSync(new URL('../src/content/blog/osaka/kousui-kobosi.md', import.meta.url), 'utf8');
+assert.match(perfumeArticle, /^---[\s\S]*\ndraft: true\n/);
+assert.equal(perfumeArticle.includes('*'), false);
+assert.equal(perfumeArticle.includes('いかがでしたか'), false);
+assert.equal(perfumeArticle.includes('ベタ'), false);
+assert.equal(perfumeArticle.includes('E-E-A-T'), false);
+const perfumeBody = perfumeArticle.replace(/^---[\s\S]*?---\r?\n/, '');
+const perfumeChars = perfumeBody
+  .replace(/<!--[\s\S]*?-->/g, '')
+  .replace(/^#+\s*/gm, '')
+  .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+  .replace(/[\s\u3000]+/g, '').length;
+assert.equal(perfumeChars, 980);
+assert.equal(sitemapLastmod('https://insbs.net/blog/osaka/kousui-kobosi/'), undefined);
+
+function articleSentences(markdown: string): string[] {
+  const body = markdown.replace(/^---[\s\S]*?---\r?\n/, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+  return body
+    .split(/\n/)
+    .map((line) => line.replace(/^#+\s*/, '').trim())
+    .filter(Boolean)
+    .flatMap((line) => line.split(/(?<=[。！？])/).map((part) => part.trim()).filter(Boolean));
+}
+const beerSentences = new Set(articleSentences(beerArticle));
+const sharedSentences = articleSentences(perfumeArticle).filter((sentence) => beerSentences.has(sentence));
+assert.deepEqual(sharedSentences, []);
 assert.equal(sitemapLastmod('https://insbs.net/blog/osaka/childseat-yogore/'), undefined);
 
 for (const question of Object.values(BLOG_TOPIC_FAQ_QUESTIONS)) {

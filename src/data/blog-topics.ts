@@ -79,6 +79,7 @@ export type BlogTopicId =
   | 'rain'
   | 'pethair'
   | 'beer'
+  | 'perfume'
   | 'general';
 
 export type LpHeadingLink = {
@@ -617,6 +618,50 @@ export const BLOG_TOPICS: Record<BlogTopicId, BlogTopic> = {
       }
     ]
   },
+  perfume: {
+    id: 'perfume',
+    label: '香水・芳香剤のこぼし',
+    answer:
+      `窓を閉めた車内に香水や液体の芳香剤がこもるときは、濡れた布で円を描かず、浮いている分だけ乾いた布へ移してください。別の芳香剤を上から足しても香りは抜けず、頭が痛くなることがあります。残る場合は{regionFull}の出張車内清掃（${keiInteriorPriceClause()}）で吸引できます。`,
+    bullets: [
+      '閉めた窓の内側に、香料はこもりやすい',
+      '浮いた分だけ布へ移し、床へ流さない',
+      '別の芳香剤を足すと、甘い膜が重なる'
+    ],
+    lpHeadings: [H('heading-pricing'), H('heading-areas'), H('heading-compare-outreach')],
+    relatedSlugs: ['beer-kobosi', 'yuka', 'no1', 'tt1'],
+    keywords: ['車内 香水 こぼした', '芳香剤 こぼした 臭い 取れない', '車内 香水 臭い'],
+    faqs: [
+      {
+        q: '何を（What）：窓を閉めた車に残る香水や芳香剤は、何を吸い上げる仕事ですか？',
+        a: 'シートやフロアマットに染みた香水と、液体の芳香剤を、駐車場で吸い上げる出張の車内清掃です。窓を閉めたあとに香りがこもり、頭が痛くなる相談を扱います。麦の発酵や嘔吐の処理とは、別の仕事です。'
+      },
+      {
+        q: 'なぜ（Why）：香水をこぼした車は、なぜ窓を閉めると頭が痛くなるのですか？',
+        a: '香料は、開いた窓より閉めた車室の内側に残りやすいです。表面が乾いても縫い目やマットの下にいると、翌朝また甘く立ちます。別の芳香剤を上から足すと香りが重なり、抜けにくくなります。濡れた布で円を描くと、織り目の奥へ逃げることもあります。'
+      },
+      {
+        q: '誰が（Who）：強い香りの車を、誰が洗いますか？',
+        a: `${BUSINESS_NAME}です。${SITE_PERSON_JOB_TITLE}の${SITE_PERSON_NAME}が担う出張で、専門スタッフがご自宅や勤務先の駐車場へ向かいます。本社の所在は${HQ_ADDRESS_LINE}。連絡の電話は${TEL_DISPLAY}です。`
+      },
+      {
+        q: 'いつ（When）：香りがこもった車は、いつ頼めますか？',
+        a: '電話の受付は365日、24時間です。見積は無料で、清掃のあいだに立ち会う必要はありません。案内では作業は2時間程、汚れがひどい場合は4時間くらいかけて洗浄する、とあります。'
+      },
+      {
+        q: 'どこで（Where）：香水の染みた車は、どこで洗いますか？',
+        a: '{regionFull}では、ご自宅か勤務先の駐車場が作業場所です。出す市区は、地区ページの出張対応エリアに並んでいます。指定エリアの外、主に島しょ部では出張費が加算されます。コインパーキングを使うとき、その料金は別にかかります。'
+      },
+      {
+        q: 'どのように（How）：芳香剤をこぼした車は、どのように頼みますか？',
+        a: `電話 ${TEL_DISPLAY} か、問い合わせフォームから知らせてください。スタッフが訪問し、現車を見て見積もります。了承のあとで洗い始めます。代金は、現金か銀行振込（先入金のみ）です。`
+      },
+      {
+        q: 'いくら（How much）：香水や芳香剤をこぼした車内清掃は、いくらですか？',
+        a: `基本は${keiInteriorPriceClause()}です。一脚だけの座席シートは${seatOnlyPrice}からです。料金表の加算欄は「嘔吐、うんち」という名前で、香水や芳香剤へこの加算が付くとは書かれていません。見積もったあとから、追加で請求することはありません。金額は、訪問して現車を見てから出します。`
+      }
+    ]
+  },
   general: {
     id: 'general',
     label: '車内清掃（総合）',
@@ -670,6 +715,7 @@ export const BLOG_TOPIC_FAQ_QUESTIONS: Record<BlogTopicId, string> = {
   rain: '車内が雨漏りしてシートが水濡れしたらどうすればいい？',
   pethair: '何を（What）：車に絡んだペットの毛は、何を取る仕事ですか？',
   beer: '何を（What）：車内にこぼしたビールやお酒は、何を扱う仕事ですか？',
+  perfume: '何を（What）：窓を閉めた車に残る香水や芳香剤は、何を吸い上げる仕事ですか？',
   general: '車のシミや臭いが戻るときはどうすればいい？'
 };
 
@@ -785,6 +831,7 @@ export const SLUG_TO_TOPIC: Record<string, BlogTopicId> = {
   'amamori-mizunure': 'rain',
   'pet-kenuke': 'pethair',
   'beer-kobosi': 'beer',
+  'kousui-kobosi': 'perfume',
   '他人の車に嘔吐　個人賠償責任保険で解決できる': 'insurance',
   '車の魚臭さ撃退': 'fish'
 };
@@ -831,6 +878,7 @@ export function detectTopicId(
   if (/雨漏り|水濡れ/.test(haystack)) return 'rain';
   if (/魚|海鮮/.test(haystack)) return 'fish';
   if (/ビール|お酒|日本酒|焼酎|ワイン|麦酒/.test(haystack)) return 'beer';
+  if (/香水|芳香剤/.test(haystack)) return 'perfume';
   if (/ニオイ|臭い|消臭/.test(haystack)) return 'smell';
   if (/ランキング|比較/.test(haystack)) return 'ranking';
 

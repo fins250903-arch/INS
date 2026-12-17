@@ -147,6 +147,7 @@ export const ARTICLE_TEMPLATES: ArticleTemplate[] = TEMPLATE_ORDER.map((id) => {
     rain: { description: '車内の雨漏り・シートの水濡れ', categories: ['seisou'] },
     pethair: { description: 'シート・マット・トランクに絡んだペットの毛', categories: ['pet', 'seisou'] },
     beer: { description: 'シート・フロアマットにこぼしたビールやお酒', categories: ['stain', 'seisou'] },
+    perfume: { description: 'シート・フロアマットにこぼした香水や液体の芳香剤', categories: ['stain', 'seisou'] },
     general: { description: '総合', categories: ['seisou'] }
   };
 
