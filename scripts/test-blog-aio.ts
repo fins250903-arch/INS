@@ -295,7 +295,7 @@ assert.ok(perfumeBlock.includes('/osaka/#heading-areas'));
 assert.equal(perfumeBlock.includes('写真'), false);
 
 const perfumeArticle = fs.readFileSync(new URL('../src/content/blog/osaka/kousui-kobosi.md', import.meta.url), 'utf8');
-assert.match(perfumeArticle, /^---[\s\S]*\ndraft: true\n/);
+assert.match(perfumeArticle, /^---[\s\S]*\ndraft: false\n/);
 assert.equal(perfumeArticle.includes('*'), false);
 assert.equal(perfumeArticle.includes('いかがでしたか'), false);
 assert.equal(perfumeArticle.includes('ベタ'), false);
@@ -307,7 +307,7 @@ const perfumeChars = perfumeBody
   .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
   .replace(/[\s\u3000]+/g, '').length;
 assert.equal(perfumeChars, 980);
-assert.equal(sitemapLastmod('https://insbs.net/blog/osaka/kousui-kobosi/'), undefined);
+assert.equal(sitemapLastmod('https://insbs.net/blog/osaka/kousui-kobosi/'), '2026-12-17');
 
 function articleSentences(markdown: string): string[] {
   const body = markdown.replace(/^---[\s\S]*?---\r?\n/, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
