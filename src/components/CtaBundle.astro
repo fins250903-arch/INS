@@ -1,5 +1,12 @@
 ---
 // CtaBundle.astro
+import {
+  ANTIMICROBIAL_COAT_LABEL,
+  OSAKA_ANTIMICROBIAL_CAMPAIGN_OFFER,
+  OSAKA_ANTIMICROBIAL_DEADLINE_LABEL,
+  OSAKA_ANTIMICROBIAL_FREE_LABEL,
+  OSAKA_ANTIMICROBIAL_USUAL_LABEL
+} from '../data/osaka-antimicrobial-campaign';
 import { LINE_OFFICIAL_URL } from '../data/site';
 
 interface Props {
@@ -9,6 +16,11 @@ interface Props {
   benefitHighlight?: string;
   buttonMain?: string;
   compact?: boolean;
+  /**
+   * Osaka hub only. Dated antimicrobial offer, hidden after 2026-12-31 JST
+   * by OsakaAntimicrobialCampaignExpiry. Ignored when benefitHighlight is set.
+   */
+  osakaAntimicrobialCampaign?: boolean;
 }
 const {
   className = '',
@@ -16,20 +28,29 @@ const {
   benefitBadge = '限定特典',
   benefitHighlight,
   buttonMain = '今すぐ相談！',
-  compact = false
+  compact = false,
+  osakaAntimicrobialCampaign = false
 } = Astro.props;
+const showOsakaAntimicrobial = osakaAntimicrobialCampaign && !benefitHighlight;
 ---
 <div class={`cta-bundle-box ${compact ? 'cta-bundle-compact' : ''} ${className}`}>
-  <div class="cta-attention">
+  <div class="cta-attention" data-osaka-antimicrobial={showOsakaAntimicrobial ? 'promo' : undefined}>
     <span>{attention}</span>
   </div>
-  <div class="cta-benefit">
+  <div class="cta-benefit" data-osaka-antimicrobial={showOsakaAntimicrobial ? 'promo' : undefined}>
     <span class="cta-benefit-badge">{benefitBadge}</span>
-    <p class="cta-benefit-text">
+    <p
+      class="cta-benefit-text"
+      aria-label={showOsakaAntimicrobial ? OSAKA_ANTIMICROBIAL_CAMPAIGN_OFFER : undefined}
+    >
       {benefitHighlight ? (
         <>
           {benefitHighlight}
           <span class="cta-subtext cta-subtext-line">365日24時間・見積無料</span>
+        </>
+      ) : showOsakaAntimicrobial ? (
+        <>
+          {ANTIMICROBIAL_COAT_LABEL} {OSAKA_ANTIMICROBIAL_DEADLINE_LABEL}<span class="cta-highlight">{OSAKA_ANTIMICROBIAL_FREE_LABEL}</span><span class="cta-subtext cta-usual">{OSAKA_ANTIMICROBIAL_USUAL_LABEL}</span>
         </>
       ) : (
         <>
@@ -142,6 +163,10 @@ const {
   .cta-subtext-line {
     display: block;
     margin-top: 0.2rem;
+    white-space: nowrap;
+  }
+
+  .cta-usual {
     white-space: nowrap;
   }
 

@@ -1,0 +1,42 @@
+---
+import {
+  ANTIMICROBIAL_FAQ_CAMPAIGN_CLAUSE,
+  ANTIMICROBIAL_FAQ_REGULAR_CLAUSE,
+  OSAKA_ANTIMICROBIAL_CAMPAIGN_ENDS_AT
+} from '../data/osaka-antimicrobial-campaign';
+
+/**
+ * Rendered only on the Osaka hub, ahead of the offer markup.
+ * The offer stays hidden unless this script confirms the Japan-time deadline
+ * has not passed, so a static build cannot keep showing "free" after it.
+ * `Date.parse` of an offset instant does not use the visitor's local zone.
+ */
+const endIso = OSAKA_ANTIMICROBIAL_CAMPAIGN_ENDS_AT;
+const campaignClause = ANTIMICROBIAL_FAQ_CAMPAIGN_CLAUSE;
+const regularClause = ANTIMICROBIAL_FAQ_REGULAR_CLAUSE;
+---
+
+<style is:inline>
+  html:not(.osaka-antimicrobial-active) [data-osaka-antimicrobial="promo"],
+  html:not(.osaka-antimicrobial-active) [data-osaka-antimicrobial="campaign"] {
+    display: none !important;
+  }
+  html.osaka-antimicrobial-active [data-osaka-antimicrobial="regular"] {
+    display: none !important;
+  }
+</style>
+<script is:inline define:vars={{ endIso, campaignClause, regularClause }}>
+  (function () {
+    var end = Date.parse(endIso);
+    if (!(Date.now() >= end)) {
+      document.documentElement.classList.add('osaka-antimicrobial-active');
+      return;
+    }
+    var nodes = document.querySelectorAll('script[type="application/ld+json"]');
+    for (var i = 0; i < nodes.length; i++) {
+      var text = nodes[i].textContent || '';
+      if (text.indexOf(campaignClause) === -1) continue;
+      nodes[i].textContent = text.split(campaignClause).join(regularClause);
+    }
+  })();
+</script>

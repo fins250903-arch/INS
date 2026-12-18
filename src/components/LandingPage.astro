@@ -3,6 +3,7 @@ import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import SizedImage from './SizedImage.astro';
 import AntimicrobialCampaignBanner from './AntimicrobialCampaignBanner.astro';
+import OsakaAntimicrobialCampaignExpiry from './OsakaAntimicrobialCampaignExpiry.astro';
 import ContactInquiryForm from './ContactInquiryForm.astro';
 import CtaBundle from './CtaBundle.astro';
 import FvServiceNotices from './FvServiceNotices.astro';
@@ -42,6 +43,13 @@ import { TOUYU_HOKEN_REGIONS, touyuHokenPath } from '../data/touyu-hoken';
 import { buildRegionFaqs } from '../data/lp-faqs';
 import { keywordLps } from '../data/keyword-lp';
 import { regionLpLinks } from '../data/region-lp-links';
+import {
+  ANTIMICROBIAL_COAT_LABEL,
+  OSAKA_ANTIMICROBIAL_CAMPAIGN_LINE,
+  OSAKA_ANTIMICROBIAL_CAMPAIGN_OFFER,
+  OSAKA_ANTIMICROBIAL_CAMPAIGN_PRICE,
+  withOsakaAntimicrobialCampaignFaq
+} from '../data/osaka-antimicrobial-campaign';
 import { HQ_ADDRESS_LINE, LINE_OFFICIAL_URL, SITE_CONTENT_UPDATED, TEL_DISPLAY, TEL_HREF } from '../data/site';
 import type { CaseStudiesBlock } from '../data/lp-region-case-studies';
 import bgHero from '../assets/images/images-1-e1756888161530.jpg';
@@ -234,7 +242,11 @@ const voiceGallery = [
 ];
 
 const isOsakaHub = regionSlug === 'osaka';
-const faqs = buildRegionFaqs(regionName, regionFull, regionSlug);
+const faqs = buildRegionFaqs(regionName, regionFull, regionSlug).map((faq) => {
+  if (!isOsakaHub) return { ...faq, campaignAnswer: '' };
+  const campaignAnswer = withOsakaAntimicrobialCampaignFaq(faq.a);
+  return { ...faq, campaignAnswer: campaignAnswer === faq.a ? '' : campaignAnswer };
+});
 const pricingNotes = pricingNotesForRegion(regionSlug);
 const regionalIntro = getRegionalIntro(regionSlug, regionName, regionFull);
 const hasKeywordMatrix = Boolean(regionSlug && regionLpLinks.some((region) => region.slug === regionSlug));
@@ -251,6 +263,8 @@ const formatDate = (date: Date) => {
   return `${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, '0')}.${String(date.getDate()).padStart(2, '0')}`;
 };
 ---
+
+{isOsakaHub && <OsakaAntimicrobialCampaignExpiry />}
 
 <section class:list={['lp-fv relative flex min-h-[min(36rem,88svh)] flex-col justify-center overflow-hidden text-white', isOsakaHub && 'osaka-fv']}>
   <div class="absolute inset-0">
@@ -541,7 +555,7 @@ const formatDate = (date: Date) => {
       </a>
     </p>
     <div class="mt-6">
-      <CtaBundle />
+      <CtaBundle osakaAntimicrobialCampaign={isOsakaHub} />
     </div>
   </div>
 </section>
@@ -938,9 +952,16 @@ DIYは軽度向きで深部汚れは限界`}
   </div>
 </section>
 
-<section class="py-8 bg-white">
+<section class="py-8 bg-white" data-osaka-antimicrobial={isOsakaHub ? 'promo' : undefined}>
   <div class="max-w-4xl mx-auto flex justify-center px-6">
-    <AntimicrobialCampaignBanner />
+    {isOsakaHub ? (
+      <AntimicrobialCampaignBanner
+        line={OSAKA_ANTIMICROBIAL_CAMPAIGN_LINE}
+        ariaLabel={OSAKA_ANTIMICROBIAL_CAMPAIGN_OFFER}
+      />
+    ) : (
+      <AntimicrobialCampaignBanner />
+    )}
   </div>
 </section>
 
@@ -1009,7 +1030,17 @@ DIYは軽度向きで深部汚れは限界`}
       {faqs.map((faq) => (
         <div class="border rounded-xl overflow-hidden">
           <div class="bg-gray-50 px-4 py-3 font-semibold">Q. {faq.q}</div>
-          <div class="px-4 py-3 text-sm">A. {faq.a}</div>
+          <div class="px-4 py-3 text-sm">
+            A.
+            {faq.campaignAnswer ? (
+              <>
+                <span data-osaka-antimicrobial="campaign">{faq.campaignAnswer}</span>
+                <span data-osaka-antimicrobial="regular">{faq.a}</span>
+              </>
+            ) : (
+              faq.a
+            )}
+          </div>
         </div>
       ))}
     </div>
@@ -1130,7 +1161,16 @@ DIYは軽度向きで深部汚れは限界`}
                 id={row.label.includes('灯油') ? 'heading-pricing-kerosene' : undefined}
               >
                 <td class="p-3">{row.label}</td>
-                <td class="p-3 font-semibold">{row.price}</td>
+                <td class="p-3 font-semibold">
+                  {isOsakaHub && row.label === ANTIMICROBIAL_COAT_LABEL ? (
+                    <>
+                      <span data-osaka-antimicrobial="campaign">{OSAKA_ANTIMICROBIAL_CAMPAIGN_PRICE}</span>
+                      <span data-osaka-antimicrobial="regular">{row.price}</span>
+                    </>
+                  ) : (
+                    row.price
+                  )}
+                </td>
               </tr>
             ))}
           </tbody>
@@ -1164,7 +1204,7 @@ DIYは軽度向きで深部汚れは限界`}
     <p class="text-sm sm:text-base text-gray-600 mb-8 max-w-xl mx-auto leading-relaxed">
       「こんなにキレイになるなら、もっと早く頼めばよかった」とお喜びの声をいただいています。<br class="hidden sm:inline" />お見積りは完全無料です。お見積り後の追加請求はありません。
     </p>
-    <CtaBundle />
+    <CtaBundle osakaAntimicrobialCampaign={isOsakaHub} />
   </div>
 </section>
 
@@ -1248,7 +1288,7 @@ DIYは軽度向きで深部汚れは限界`}
     </p>
     
     <div class="mt-10 max-w-lg mx-auto text-gray-900">
-      <CtaBundle />
+      <CtaBundle osakaAntimicrobialCampaign={isOsakaHub} />
     </div>
     
     <a href="#contact-form" class="mt-6 block text-center text-sm text-white/70 underline hover:text-white transition-colors">メールで相談する</a>
