@@ -6,6 +6,8 @@ region: "hyougo"
 regionFull: "兵庫県"
 areaLabel: "兵庫県明石市・近畿エリア"
 thumbnail: "----7.jpg"
+seo:
+  meta_description: "兵庫県で、故障を防ぎ寿命を延ばす！日産ノート床下洗浄10分3つのコツについてまとめています。ホースの丸洗いを避け、水分を管理しながら吸引する手順です。"
 draft: false
 ---
 

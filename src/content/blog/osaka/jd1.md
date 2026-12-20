@@ -6,6 +6,8 @@ region: "osaka"
 regionFull: "大阪府"
 areaLabel: "大阪・近畿エリア"
 thumbnail: "pose_kusai_woman.jpg"
+seo:
+  meta_description: "大阪府で、トヨタノア車内臭根こそぎ簡単な解決ガイドについてまとめています。芳香剤で隠さず、シート奥の汚れから落とす手順です。"
 draft: false
 ---
 

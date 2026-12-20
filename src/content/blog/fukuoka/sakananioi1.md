@@ -6,6 +6,8 @@ region: "fukuoka"
 regionFull: "福岡県"
 areaLabel: "福岡・九州エリア"
 thumbnail: "pose_kusai_woman.jpg"
+seo:
+  meta_description: "福岡県で、【3分で無臭】魚の汁の臭いを家にある2つで消す簡単掃除術についてまとめています。魚の汁やオキアミの臭いを中和し、フロア下まで確認する手順です。"
 draft: false
 ---
 

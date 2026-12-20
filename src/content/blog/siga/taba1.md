@@ -6,6 +6,8 @@ region: "siga"
 regionFull: "滋賀県"
 areaLabel: "滋賀・近畿エリア"
 thumbnail: "febreze-smell-tobacco_3.jpg"
+seo:
+  meta_description: "滋賀県で、業者不要！8年分の車タバコ臭を3手順で撃退する裏技についてまとめています。天井のヤニとタバコ臭を、芳香剤で隠さない落とし方です。"
 draft: false
 ---
 

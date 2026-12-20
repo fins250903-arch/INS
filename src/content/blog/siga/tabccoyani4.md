@@ -6,6 +6,8 @@ region: "siga"
 regionFull: "滋賀県"
 areaLabel: "滋賀・近畿エリア"
 thumbnail: "-------------------0803-1.jpg"
+seo:
+  meta_description: "滋賀県で、5分で激落ち！車内天井のヤニを真っ白にする3つの時短テクについてまとめています。天井のヤニとタバコ臭を、芳香剤で隠さない落とし方です。"
 draft: false
 ---
 

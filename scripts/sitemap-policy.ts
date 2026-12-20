@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { keywordLps } from '../src/data/keyword-lp.ts';
 import { TOUYU_HOKEN_PUBLISHED } from '../src/data/touyu-hoken.ts';
 import { SITE_CONTENT_UPDATED } from '../src/data/site.ts';
+import { CHIIKI_REGIONS } from '../src/data/blog-chiiki.ts';
 import { sameOriginPath } from '../src/lib/canonical-url.ts';
 import { createMatcher, type RedirectRule } from '../workers/legacy-redirects/src/match';
 
@@ -63,12 +64,37 @@ export function includeInSitemap(pageUrl: string): boolean {
   if (isLegacyBlogSlugPage(pathname)) return false;
   if (matchApexRedirect(APEX_HOST, pathname)) return false;
   if (canonicalizedAway.has(normalizeSitemapUrl(pageUrl))) return false;
+  if (noindexBlogUrls.has(normalizeSitemapUrl(pageUrl))) return false;
+  if (emptyChiikiUrls.has(normalizeSitemapUrl(pageUrl))) return false;
   return true;
 }
 
 function frontmatterValue(block: string, key: string): string | undefined {
   const matched = block.match(new RegExp(`^${key}:\\s*["']?([^\\n"']+)`, 'm'));
   return matched?.[1]?.trim();
+}
+
+function parseCategories(block: string): string[] {
+  const inline = block.match(/^categories:\s*\[(.*)\]\s*$/m);
+  if (inline) {
+    return inline[1]
+      .split(',')
+      .map((item) => item.trim().replace(/^["']|["']$/g, ''))
+      .filter(Boolean);
+  }
+  const csv = block.match(/^categories:[ \t]+([^[\n].*)$/m);
+  if (csv) {
+    return csv[1]
+      .split(',')
+      .map((item) => item.trim().replace(/^["']|["']$/g, ''))
+      .filter(Boolean);
+  }
+  const listed = block.match(/^categories:\s*\n((?:[ \t]*-[ \t].*\n?)*)/m);
+  if (!listed) return [];
+  return listed[1]
+    .split('\n')
+    .map((line) => line.replace(/^[ \t]*-[ \t]*/, '').trim().replace(/^["']|["']$/g, ''))
+    .filter(Boolean);
 }
 
 function walkMarkdown(dir: string, files: string[] = []): string[] {
@@ -127,6 +153,46 @@ function loadCanonicalizedAway(): Set<string> {
 }
 
 const canonicalizedAway = loadCanonicalizedAway();
+
+function loadNoindexBlogUrls(): Set<string> {
+  const excluded = new Set<string>();
+  const root = path.join(ROOT, 'src/content/blog');
+  for (const file of walkMarkdown(root)) {
+    const raw = readFileSync(file, 'utf8');
+    const frontmatter = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+    if (!frontmatter) continue;
+    const block = frontmatter[1];
+    if (frontmatterValue(block, 'draft') === 'true') continue;
+    if (!/^\s*noindex:\s*true\s*$/m.test(block)) continue;
+    const region = frontmatterValue(block, 'region');
+    if (!region) continue;
+    excluded.add(`${SITE_ORIGIN}/blog/${region}/${path.basename(file, '.md')}/`);
+  }
+  return excluded;
+}
+
+function loadEmptyChiikiUrls(): Set<string> {
+  const used = new Set<string>();
+  const root = path.join(ROOT, 'src/content/blog');
+  for (const file of walkMarkdown(root)) {
+    const raw = readFileSync(file, 'utf8');
+    const frontmatter = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+    if (!frontmatter) continue;
+    const block = frontmatter[1];
+    if (frontmatterValue(block, 'draft') === 'true') continue;
+    for (const category of parseCategories(block)) used.add(category);
+  }
+  const excluded = new Set<string>();
+  for (const region of CHIIKI_REGIONS) {
+    if (!used.has(region.categoryLabel)) {
+      excluded.add(`${SITE_ORIGIN}/blog/chiiki/${region.slug}/`);
+    }
+  }
+  return excluded;
+}
+
+const noindexBlogUrls = loadNoindexBlogUrls();
+const emptyChiikiUrls = loadEmptyChiikiUrls();
 
 function landingPageUrls(): Set<string> {
   const urls = new Set<string>();

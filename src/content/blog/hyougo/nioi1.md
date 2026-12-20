@@ -6,6 +6,8 @@ region: "hyougo"
 regionFull: "兵庫県"
 areaLabel: "兵庫県明石市・近畿エリア"
 thumbnail: "nioi1.jpg"
+seo:
+  meta_description: "兵庫県で、3年目のホンダオデッセイが5分で蘇る！100均でできる3つの消臭術についてまとめています。芳香剤で隠さず、シート奥の汚れから落とす手順です。"
 draft: false
 ---
 

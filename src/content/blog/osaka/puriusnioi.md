@@ -5,6 +5,8 @@ region: "osaka"
 regionFull: "大阪府"
 areaLabel: "大阪・近畿エリア"
 thumbnail: "puriusu-usirou-e1776345130150.jpg"
+seo:
+  meta_description: "大阪府で、5分でプリウスが新車の香り？家族に喜ばれる消臭術3選についてまとめています。芳香剤で隠さず、シート奥の汚れから落とす手順です。"
 draft: false
 categories:
   - "blog"

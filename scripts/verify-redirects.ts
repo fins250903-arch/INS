@@ -21,6 +21,14 @@ type Expectation = [host: string, pathname: string, destination: string | null];
 const CASES: Expectation[] = [
   // Apex domain: rules compiled into public/_redirects.
   ['insbs.net', '/', '/osaka/'],
+  ['insbs.net', '/touyuo', '/osaka/touyu-kobosi/'],
+  ['insbs.net', '/touyuo/', '/osaka/touyu-kobosi/'],
+  ['insbs.net', '/osakatouyu/', '/osaka/touyu-kobosi/'],
+  ['insbs.net', '/osikoo/', '/osaka/omorashi/'],
+  ['insbs.net', '/coffeeo/', '/osaka/'],
+  ['insbs.net', '/nioio/', '/osaka/shanai-nioi/'],
+  ['insbs.net', '/houkouzaio/', '/osaka/'],
+  ['insbs.net', '/outoseeto/', '/kyouto/shanai-outo/'],
   ['insbs.net', '/osaka/', null],
   ['insbs.net', '/osaka/shanai-outo/', null],
   ['insbs.net', '/osaka/touyu-kobosi/', null],

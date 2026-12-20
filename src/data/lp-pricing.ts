@@ -98,7 +98,6 @@ export function keiInteriorPriceClause(): string {
 
 export const additionalNotes = [
   '革張りシートは、洗剤保湿剤が変わる為 5,000円',
-  'エアコン内部洗浄（簡易洗浄） 10,000円',
   'ペット毛取り ピンセット抜き手作業増加 5,000円',
   '指定エリア外は、出張料金加算（主に島しょ部）',
   '駐車場利用料金（コインパーキング利用時のみ）'

@@ -2,7 +2,7 @@ import { basePriceFaqAnswer, pricingOptions } from './lp-pricing';
 
 /**
  * Osaka hub (`/osaka/`, and the `/` document that redirects there) only.
- * Other prefecture LPs keep the undated line in `ANTIMICROBIAL_CAMPAIGN_LINE`.
+ * Other prefecture LPs use the dated line in `ANTIMICROBIAL_CAMPAIGN_LINE`.
  *
  * The offer is valid through 2026-12-31 Japan time. The first instant it is
  * over is 2027-01-01 00:00:00+09:00. The browser compares `Date.now()` to this

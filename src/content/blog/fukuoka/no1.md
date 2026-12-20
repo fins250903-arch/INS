@@ -5,6 +5,8 @@ region: "fukuoka"
 regionFull: "福岡県"
 areaLabel: "福岡・九州エリア"
 thumbnail: "88022677.png"
+seo:
+  meta_description: "福岡県で、【実証済み】愛車のニオイ撃退！プロが教える車内徹底消臭クリーニング術についてまとめています。芳香剤で隠さず、シート奥の汚れから落とす手順です。"
 draft: false
 categories:
   - "souji"

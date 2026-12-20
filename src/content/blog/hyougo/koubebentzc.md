@@ -5,6 +5,8 @@ region: "hyougo"
 regionFull: "兵庫県"
 areaLabel: "兵庫・近畿エリア"
 thumbnail: "5cc49e9d257840ffb3db902d28ba6fbf-768x629-1-e1775037846259.png"
+seo:
+  meta_description: "兵庫県で、【神戸市】メルセデス・ベンツCクラス革シートの黒ずみを改善についてまとめています。研磨剤を避け、水分を抑えて内装を傷めない手入れです。"
 draft: false
 categories:
   - "blog"

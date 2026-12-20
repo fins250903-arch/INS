@@ -5,6 +5,8 @@ region: "hyougo"
 regionFull: "兵庫県"
 areaLabel: "兵庫・近畿エリア"
 thumbnail: "こひ.jpg"
+seo:
+  meta_description: "兵庫県で、車のシートに、うっかりこぼしたコーヒーのシミ、諦めないで！についてまとめています。熱を加えず、吸い取りと中和でシミを広げる前に止める手順です。"
 draft: false
 categories:
   - "seisou"

@@ -5,6 +5,8 @@ region: "fukuoka"
 regionFull: "福岡県"
 areaLabel: "福岡・九州エリア"
 thumbnail: "touyukoboreta.jpg"
+seo:
+  meta_description: "福岡県で、車内の灯油臭を消す5つの手順！家にある物で今すぐできる消臭術についてまとめています。火気厳禁で換気し、こすらず吸い取る初動と残臭への対応です。"
 draft: false
 categories:
   - "souji"

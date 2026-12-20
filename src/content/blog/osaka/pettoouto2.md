@@ -6,6 +6,8 @@ region: "osaka"
 regionFull: "大阪府"
 areaLabel: "大阪・近畿エリア"
 thumbnail: "愛犬オート.png"
+seo:
+  meta_description: "大阪府で、運転席の隙間も5分で無臭！愛犬の嘔吐跡を消す3つの手順についてまとめています。毛の除去だけで終わらせず、尿や嘔吐の跡まで洗う考え方です。"
 draft: false
 ---
 

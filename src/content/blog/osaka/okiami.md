@@ -5,6 +5,8 @@ region: "osaka"
 regionFull: "大阪府"
 areaLabel: "大阪・近畿エリア"
 thumbnail: "DSC02774.jpg"
+seo:
+  meta_description: "大阪府で、車にオキアミ悪臭をDIYで完全消去できるかも！！についてまとめています。魚の汁やオキアミの臭いを中和し、フロア下まで確認する手順です。"
 draft: false
 categories:
   - "blog"

@@ -5,6 +5,8 @@ region: "siga"
 regionFull: "滋賀県"
 areaLabel: "滋賀・近畿エリア"
 thumbnail: "こひ.jpg"
+seo:
+  meta_description: "滋賀県で、お気に入りのシートについたコーヒーのシミ、諦めたくない！についてまとめています。熱を加えず、吸い取りと中和でシミを広げる前に止める手順です。"
 draft: false
 categories:
   - "seisou"

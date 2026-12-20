@@ -6,6 +6,8 @@ region: "siga"
 regionFull: "滋賀県"
 areaLabel: "滋賀・近畿エリア"
 thumbnail: "nioi1.jpg"
+seo:
+  meta_description: "滋賀県で、3年目のシエンタが5分で蘇る！100均でできる3つの消臭術についてまとめています。芳香剤で隠さず、シート奥の汚れから落とす手順です。"
 draft: false
 ---
 

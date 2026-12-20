@@ -5,6 +5,8 @@ region: "siga"
 regionFull: "滋賀県"
 areaLabel: "滋賀・近畿エリア"
 thumbnail: "touyukoboreta.jpg"
+seo:
+  meta_description: "滋賀県で、どうしよう！やってしまった車内灯油こぼしたこまった助けてSOS！についてまとめています。火気厳禁で換気し、こすらず吸い取る初動と残臭への対応です。"
 draft: false
 categories:
   - "seisou"

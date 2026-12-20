@@ -6,6 +6,8 @@ region: "osaka"
 regionFull: "大阪府"
 areaLabel: "大阪・近畿エリア"
 thumbnail: "febreze-smell-tobacco_3.jpg"
+seo:
+  meta_description: "大阪府で、８年間のこびり付いたタバコのヤニ変色とニオイを完全に消す方法についてまとめています。天井のヤニとタバコ臭を、芳香剤で隠さない落とし方です。"
 draft: false
 ---
 

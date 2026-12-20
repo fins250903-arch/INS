@@ -5,6 +5,8 @@ region: "fukuoka"
 regionFull: "福岡県"
 areaLabel: "福岡・九州エリア"
 thumbnail: "rankurukoubu.jpg"
+seo:
+  meta_description: "福岡県で、【福岡市】トヨタランドクルーザー泥と汗臭をオゾン発生器で解決についてまとめています。表面の拭き掃除で終わらせず、くすみや生活汚れを落とす手順です。"
 draft: false
 categories:
   - "fukuokasagyou"

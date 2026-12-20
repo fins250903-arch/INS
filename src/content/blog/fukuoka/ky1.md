@@ -5,6 +5,8 @@ region: "fukuoka"
 regionFull: "福岡県"
 areaLabel: "福岡・九州エリア"
 thumbnail: "25368698-e1762427107485.jpg"
+seo:
+  meta_description: "福岡県で、薬いらず！家族が酔わない5つのコツアルファードでの遠出を快適にについてまとめています。こすらず固形分を取り、早めに洗浄する判断の目安です。"
 draft: false
 categories:
   - "outo1"

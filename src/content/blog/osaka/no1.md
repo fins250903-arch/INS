@@ -5,6 +5,8 @@ region: "osaka"
 regionFull: "大阪府"
 areaLabel: "大阪・近畿エリア"
 thumbnail: "88022677.png"
+seo:
+  meta_description: "大阪府で、【実証済み】愛車のニオイ撃退！プロが教える車内徹底消臭クリーニング術についてまとめています。芳香剤で隠さず、シート奥の汚れから落とす手順です。"
 draft: false
 categories:
   - "blog"

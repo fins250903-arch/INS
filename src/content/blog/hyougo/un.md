@@ -5,6 +5,8 @@ region: "hyougo"
 regionFull: "兵庫県"
 areaLabel: "兵庫・近畿エリア"
 thumbnail: "うんち.jpg"
+seo:
+  meta_description: "兵庫県で、入ったほうが良い保険でカバーできる！賠償保険は味方ですについてまとめています。排泄物をこすらず取り、保険の確認まで含めた対処です。"
 draft: false
 categories:
   - "seisou"

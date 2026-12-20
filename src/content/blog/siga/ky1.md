@@ -5,6 +5,8 @@ region: "siga"
 regionFull: "滋賀県"
 areaLabel: "滋賀・近畿エリア"
 thumbnail: "25368698-e1762427107485.jpg"
+seo:
+  meta_description: "滋賀県で、ヴェルファイアで家族ドライブを快適に薬に頼らない「酔わせない」コツについてまとめています。こすらず固形分を取り、早めに洗浄する判断の目安です。"
 draft: false
 categories:
   - "outo1"

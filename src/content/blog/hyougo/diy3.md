@@ -5,6 +5,8 @@ region: "hyougo"
 regionFull: "兵庫県"
 areaLabel: "兵庫・近畿エリア"
 thumbnail: "car_zaseki_pikapika.jpg"
+seo:
+  meta_description: "兵庫県で、プロの道具不要！身近なもので週末1時間の解決についてまとめています。自宅でできる範囲と、プロへ切り替える境目を整理しています。"
 draft: false
 categories:
   - "seisou"

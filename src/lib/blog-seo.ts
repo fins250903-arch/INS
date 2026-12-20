@@ -3,6 +3,7 @@ import { getBlogSlug, resolveBlogCanonical, resolveBlogImage } from './blog-cont
 import { SITE_CANONICAL_ORIGIN } from '../data/site';
 import { getBlogTopic } from '../data/blog-topics';
 import { replaceRegionPlaceholder } from './blog-aio-text';
+import { formatBlogMetaDescription } from './blog-meta-description';
 
 const SITE_TITLE_SUFFIX = '｜アイエヌエス車内清掃';
 
@@ -36,7 +37,9 @@ export function resolveBlogSeoMeta(entry: BlogEntry, pagePath: string): BlogSeoM
   const topic = getBlogTopic(getBlogSlug(entry), entry.data.title, entry.data.categories);
 
   const title = seo?.meta_title?.trim() || `${entry.data.title}${SITE_TITLE_SUFFIX}`;
-  const description = seo?.meta_description?.trim() || topicFallbackDescription(entry);
+  const description = formatBlogMetaDescription(
+    seo?.meta_description?.trim() || topicFallbackDescription(entry)
+  );
 
   const ogImageSrc = ogp?.og_image?.trim() || entry.data.thumbnail?.trim() || '';
   const ogImage = ogImageSrc ? resolveAbsoluteBlogImageUrl(ogImageSrc) : undefined;

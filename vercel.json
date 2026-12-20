@@ -1,6 +1,76 @@
 {
   "redirects": [
     {
+      "source": "/touyuo",
+      "destination": "https://insbs.net/osaka/touyu-kobosi/",
+      "permanent": true
+    },
+    {
+      "source": "/touyuo/",
+      "destination": "https://insbs.net/osaka/touyu-kobosi/",
+      "permanent": true
+    },
+    {
+      "source": "/osakatouyu",
+      "destination": "https://insbs.net/osaka/touyu-kobosi/",
+      "permanent": true
+    },
+    {
+      "source": "/osakatouyu/",
+      "destination": "https://insbs.net/osaka/touyu-kobosi/",
+      "permanent": true
+    },
+    {
+      "source": "/osikoo",
+      "destination": "https://insbs.net/osaka/omorashi/",
+      "permanent": true
+    },
+    {
+      "source": "/osikoo/",
+      "destination": "https://insbs.net/osaka/omorashi/",
+      "permanent": true
+    },
+    {
+      "source": "/coffeeo",
+      "destination": "https://insbs.net/osaka/",
+      "permanent": true
+    },
+    {
+      "source": "/coffeeo/",
+      "destination": "https://insbs.net/osaka/",
+      "permanent": true
+    },
+    {
+      "source": "/nioio",
+      "destination": "https://insbs.net/osaka/shanai-nioi/",
+      "permanent": true
+    },
+    {
+      "source": "/nioio/",
+      "destination": "https://insbs.net/osaka/shanai-nioi/",
+      "permanent": true
+    },
+    {
+      "source": "/houkouzaio",
+      "destination": "https://insbs.net/osaka/",
+      "permanent": true
+    },
+    {
+      "source": "/houkouzaio/",
+      "destination": "https://insbs.net/osaka/",
+      "permanent": true
+    },
+    {
+      "source": "/outoseeto",
+      "destination": "https://insbs.net/kyouto/shanai-outo/",
+      "permanent": true
+    },
+    {
+      "source": "/outoseeto/",
+      "destination": "https://insbs.net/kyouto/shanai-outo/",
+      "permanent": true
+    },
+    {
       "source": "/osaka/vomit",
       "destination": "https://insbs.net/osaka/shanai-outo/",
       "permanent": true

@@ -5,6 +5,8 @@ region: "fukuoka"
 regionFull: "福岡県"
 areaLabel: "福岡・九州エリア"
 thumbnail: "こひ.jpg"
+seo:
+  meta_description: "福岡県で、うっかりこぼしたコーヒーのシミ、諦めないで！についてまとめています。熱を加えず、吸い取りと中和でシミを広げる前に止める手順です。"
 draft: false
 categories:
   - "souji"

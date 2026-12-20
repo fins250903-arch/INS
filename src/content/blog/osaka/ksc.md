@@ -5,6 +5,8 @@ region: "osaka"
 regionFull: "大阪府"
 areaLabel: "大阪・近畿エリア"
 thumbnail: "513bd9fb4c81975c3a979906c4c1aba8_t.jpeg"
+seo:
+  meta_description: "大阪府で、100均で揃う家族のホンダフリード救うプロ直伝の魚臭撃退についてまとめています。魚の汁やオキアミの臭いを中和し、フロア下まで確認する手順です。"
 draft: false
 categories:
   - "blog"
