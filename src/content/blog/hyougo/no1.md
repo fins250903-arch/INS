@@ -5,6 +5,8 @@ region: "hyougo"
 regionFull: "兵庫県"
 areaLabel: "兵庫・近畿エリア"
 thumbnail: "88022677.png"
+seo:
+  meta_description: "兵庫県で、【実証済】愛車のニオイ撃退！プロ実践車内徹底消臭クリーニング術についてまとめています。芳香剤で隠さず、シート奥の汚れから落とす手順です。"
 draft: false
 categories:
   - "souji"

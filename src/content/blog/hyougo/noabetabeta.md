@@ -5,6 +5,8 @@ region: "hyougo"
 regionFull: "兵庫県"
 areaLabel: "兵庫・近畿エリア"
 thumbnail: "トヨタ・ノアkoubuzaseki.jpg"
+seo:
+  meta_description: "兵庫県で、伊丹市：トヨタ・ノア、飛行機見た後床のベタベタ汚れについてまとめています。ホースの丸洗いを避け、水分を管理しながら吸引する手順です。"
 draft: false
 categories:
   - "blog"

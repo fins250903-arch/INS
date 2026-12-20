@@ -3,12 +3,12 @@ title: "友情に亀裂…友人の車の嘔吐、20万円超を個人賠償責�
 urlSlug: "funabasi-baisyou"
 date: "2026-09-15"
 region: "saitama"
-regionFull: "千葉県"
-areaLabel: "千葉・関東エリア"
+regionFull: "埼玉県"
+areaLabel: "埼玉・関東エリア"
 thumbnail: "/blog-images/ｱﾙﾌｧﾄﾞ床レール.jpg"
 draft: false
 categories:
-  - "tiba"
+  - "saitama"
   - "outo1"
   - "seisou"
 seo:
@@ -21,23 +21,23 @@ ogp:
 <!-- aio-answer-first -->
 ## 結論（先に読む）
 
-他人の車を嘔吐で汚したときは、汚した側の個人賠償責任保険が使えることがあります。火災保険・家財保険の特約として付いている場合が多く、清掃前の写真保存と保険会社への確認が先です。千葉県では見積書・領収書の発行に対応します。
+他人の車を嘔吐で汚したときは、汚した側の個人賠償責任保険が使えることがあります。火災保険・家財保険の特約として付いている場合が多く、清掃前の写真保存と保険会社への確認が先です。埼玉県では見積書・領収書の発行に対応します。
 
 - 撮影→保険会社へ連絡→見積、の順がトラブルになりにくい
 - 同居の親族の車は対象外になりやすい
 - 同乗者が車内で嘔吐したケースは個人賠償の相談が多い
 
-[千葉県の車内清掃費用と保険の判断目安](/tiba/#heading-insurance-matrix)もあわせて確認できます。
+[埼玉県の車内清掃費用と保険の判断目安](/saitama/#heading-insurance-matrix)もあわせて確認できます。
 
-- [出張車内清掃の料金表](/tiba/#heading-pricing)
-- [よくある質問](/tiba/#heading-faq)
+- [出張車内清掃の料金表](/saitama/#heading-pricing)
+- [よくある質問](/saitama/#heading-faq)
 
-### 今すぐ千葉県で依頼する
+### 今すぐ埼玉県で依頼する
 
 - [電話 070-8428-0866](tel:070-8428-0866)（365日24時間・見積無料・立会不要）
 - [LINEでお問い合わせ](https://lin.ee/Xs8Orp2)
 - [メールで問い合わせ](/contact/)
-- [千葉県の料金表](/tiba/#heading-pricing)
+- [埼玉県の料金表](/saitama/#heading-pricing)
 
 ### 関連する解説
 

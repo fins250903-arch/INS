@@ -6,6 +6,8 @@ region: "hyougo"
 regionFull: "兵庫県"
 areaLabel: "兵庫・近畿エリア"
 thumbnail: "-------------------0803-1.jpg"
+seo:
+  meta_description: "兵庫県で、【5分で解決】シエンタのシート汚れを消す3つの応急処置についてまとめています。排泄物をこすらず取り、保険の確認まで含めた対処です。"
 draft: false
 ---
 

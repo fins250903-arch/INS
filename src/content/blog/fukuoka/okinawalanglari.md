@@ -5,6 +5,8 @@ region: "fukuoka"
 regionFull: "福岡県"
 areaLabel: "福岡・九州エリア"
 thumbnail: "rangura-usiro.jpg"
+seo:
+  meta_description: "福岡県で、【沖縄市】ジープラングラぬかるみ走行後の泥汚れを奥まで掻き出についてまとめています。表面の拭き掃除で終わらせず、くすみや生活汚れを落とす手順です。"
 draft: false
 categories:
   - "okinawa"

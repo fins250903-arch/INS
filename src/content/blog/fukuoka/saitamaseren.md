@@ -5,6 +5,8 @@ region: "fukuoka"
 regionFull: "福岡県"
 areaLabel: "福岡・九州エリア"
 thumbnail: "ニッサン・セレナtornku.webp"
+seo:
+  meta_description: "福岡県で、【さいたま市】日産セレナの灯油漏れトラブルを根こそぎ脱臭洗浄についてまとめています。火気厳禁で換気し、こすらず吸い取る初動と残臭への対応です。"
 draft: false
 categories:
   - "saitama"

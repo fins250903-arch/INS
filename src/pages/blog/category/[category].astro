@@ -5,6 +5,7 @@ import Footer from '../../../components/Footer.astro';
 import FloatingCTA from '../../../components/FloatingCTA.astro';
 import BlogCta from '../../../components/BlogCta.astro';
 import { CHIIKI_REGIONS } from '../../../data/blog-chiiki';
+import { blogCategoryLabel } from '../../../data/blog-category-labels';
 import { buildPageJsonLd } from '../../../lib/json-ld-site';
 import {
   formatBlogDateLong,
@@ -29,6 +30,7 @@ interface Props {
 }
 
 const { category } = Astro.props;
+const categoryLabel = blogCategoryLabel(category);
 const filtered = await getPostsForCategory(category);
 const chiikiMatch = CHIIKI_REGIONS.find((r) => r.categoryLabel === category);
 
@@ -36,15 +38,15 @@ const formatDate = formatBlogDateLong;
 const categoryPath = `/blog/category/${encodeURIComponent(category)}/`;
 const categoryJsonLd = buildPageJsonLd({
   path: categoryPath,
-  title: `${category}｜ブログ一覧`,
-  description: `${category}カテゴリのブログ記事一覧です。`,
+  title: `${categoryLabel}｜ブログ一覧`,
+  description: `${categoryLabel}カテゴリのブログ記事一覧です。`,
   pageType: 'CollectionPage'
 });
 ---
 
 <Layout
-  title={`${category}｜ブログ一覧`}
-  description={`${category}カテゴリのブログ記事一覧です。`}
+  title={`${categoryLabel}｜ブログ一覧`}
+  description={`${categoryLabel}カテゴリのブログ記事一覧です。`}
   canonical={categoryPath}
   jsonLd={categoryJsonLd}
 >
@@ -54,9 +56,9 @@ const categoryJsonLd = buildPageJsonLd({
       <nav class="text-sm text-gray-500">
         <a href="/blog/" class="underline hover:text-primary">ブログ一覧</a>
         <span class="mx-2">/</span>
-        <span class="text-gray-800">{category}</span>
+        <span class="text-gray-800">{categoryLabel}</span>
       </nav>
-      <h1 class="mt-4 text-2xl font-bold sm:text-3xl">{category} の記事</h1>
+      <h1 class="mt-4 text-2xl font-bold sm:text-3xl">{categoryLabel}の記事</h1>
       <div class="mt-6 grid gap-4 sm:grid-cols-2">
         {filtered.map((post) => (
           <a href={getBlogPath(post)} class="block rounded-xl border border-gray-200 p-4 transition hover:shadow">

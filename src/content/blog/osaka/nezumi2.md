@@ -6,6 +6,8 @@ region: "osaka"
 regionFull: "大阪府"
 areaLabel: "大阪・近畿エリア"
 thumbnail: "nezumi2.jpg"
+seo:
+  meta_description: "大阪府で、車内の腐敗臭、原因特定やはりアレでした処理は業者にお任せです。についてまとめています。原因物の除去と汚染箇所の洗浄を先にする判断です。"
 draft: false
 ---
 

@@ -6,6 +6,7 @@ import FloatingCTA from '../../components/FloatingCTA.astro';
 import BlogCta from '../../components/BlogCta.astro';
 import { BLOG_REGIONS } from '../../data/blog-regions';
 import { CHIIKI_REGIONS } from '../../data/blog-chiiki';
+import { blogCategoryLabel } from '../../data/blog-category-labels';
 import { buildPageJsonLd } from '../../lib/json-ld-site';
 import {
   formatBlogDate,
@@ -184,7 +185,7 @@ const blogIndexJsonLd = buildPageJsonLd({
             <div class="mt-4 flex flex-wrap justify-center gap-2 sm:justify-start">
               {regionCategories.map((cat) => (
                 <a href={`/blog/category/${encodeURIComponent(cat)}/`} class="rounded-full border px-4 py-2 text-sm">
-                  {cat}
+                  {blogCategoryLabel(cat)}
                 </a>
               ))}
             </div>
@@ -197,7 +198,7 @@ const blogIndexJsonLd = buildPageJsonLd({
             <div class="mt-4 flex flex-wrap justify-center gap-2 sm:justify-start">
               {otherCategories.map((cat) => (
                 <a href={`/blog/category/${encodeURIComponent(cat)}/`} class="rounded-full border px-4 py-2 text-sm">
-                  {cat}
+                  {blogCategoryLabel(cat)}
                 </a>
               ))}
             </div>

@@ -6,6 +6,8 @@ region: "fukuoka"
 regionFull: "福岡県"
 areaLabel: "福岡・九州エリア"
 thumbnail: "0803-2.jpg"
+seo:
+  meta_description: "福岡県で、3年目のシエンタを救う！床下の素材を傷めない3分の簡単洗車術についてまとめています。ホースの丸洗いを避け、水分を管理しながら吸引する手順です。"
 draft: false
 ---
 

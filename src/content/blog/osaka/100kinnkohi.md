@@ -7,6 +7,8 @@ areaLabel: 大阪・近畿エリア
 thumbnail: /blog-images/ko-hikobosi.jpg
 images:
   - /blog-images/ko-hikobosi.jpg
+seo:
+  meta_description: "大阪府で、100均2品で解決！デリカのコーヒー染みを5分で消す方法についてまとめています。熱を加えず、吸い取りと中和でシミを広げる前に止める手順です。"
 draft: false
 categories: seisou,
 ---

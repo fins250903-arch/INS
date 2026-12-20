@@ -6,6 +6,8 @@ region: "fukuoka"
 regionFull: "福岡県"
 areaLabel: "福岡・九州エリア"
 thumbnail: "---------hidarikarazennseki.webp"
+seo:
+  meta_description: "福岡県で、【5分で解決】シエンタのシート汚れを消す3つの応急処置についてまとめています。排泄物をこすらず取り、保険の確認まで含めた対処です。"
 draft: false
 ---
 

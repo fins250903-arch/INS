@@ -6,6 +6,8 @@ region: "osaka"
 regionFull: "大阪府"
 areaLabel: "大阪・近畿エリア"
 thumbnail: "illust4847-1.png"
+seo:
+  meta_description: "大阪府で、生後3か月愛犬ヨークシャーテリアの車内おしっこ完全消臭シミ抜きについてまとめています。毛の除去だけで終わらせず、尿や嘔吐の跡まで洗う考え方です。"
 draft: false
 ---
 

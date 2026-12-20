@@ -5,6 +5,8 @@ region: "fukuoka"
 regionFull: "福岡県"
 areaLabel: "福岡・九州エリア"
 thumbnail: "DSC02774.jpg"
+seo:
+  meta_description: "福岡県で、オキアミ発酵臭をDIYで完全消去するためのロードマップについてまとめています。魚の汁やオキアミの臭いを中和し、フロア下まで確認する手順です。"
 draft: false
 categories:
   - "souji"

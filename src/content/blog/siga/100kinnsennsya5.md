@@ -7,6 +7,8 @@ areaLabel: 滋賀・近畿エリア
 thumbnail: /blog-images/700767.png
 images:
   - /blog-images/700767.png
+seo:
+  meta_description: "滋賀県で、100均5品で生活車のシエンタ復活！1週間後の嘔吐臭を消す5手順についてまとめています。こすらず固形分を取り、早めに洗浄する判断の目安です。"
 draft: false
 categories: souji,outo1,
 ---

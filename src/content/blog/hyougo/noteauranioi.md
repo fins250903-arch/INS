@@ -5,6 +5,8 @@ region: "hyougo"
 regionFull: "兵庫県"
 areaLabel: "兵庫・近畿エリア"
 thumbnail: "202603302-e1776344780283.jpg"
+seo:
+  meta_description: "兵庫県で、5分でノートオーラが新車の香り？パパでも簡単な消臭術3選についてまとめています。芳香剤で隠さず、シート奥の汚れから落とす手順です。"
 draft: false
 categories:
   - "souji"

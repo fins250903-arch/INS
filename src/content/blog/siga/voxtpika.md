@@ -6,6 +6,8 @@ region: "siga"
 regionFull: "滋賀県"
 areaLabel: "滋賀・近畿エリア"
 thumbnail: "voxy5.jpg"
+seo:
+  meta_description: "滋賀県で、15分で3年分の汚れをリセット！Voxyが輝きを取り戻す3つの秘策についてまとめています。表面の拭き掃除で終わらせず、くすみや生活汚れを落とす手順です。"
 draft: false
 ---
 

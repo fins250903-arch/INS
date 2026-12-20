@@ -5,6 +5,8 @@ region: "fukuoka"
 regionFull: "福岡県"
 areaLabel: "福岡・九州エリア"
 thumbnail: "トヨタ・シエンタ-hidarikarazennseki.webp"
+seo:
+  meta_description: "福岡県で、【世田谷区】トヨタシエンタの嘔吐のニオイ解決！消臭施工事例についてまとめています。こすらず固形分を取り、早めに洗浄する判断の目安です。"
 draft: false
 categories:
   - "tokio"

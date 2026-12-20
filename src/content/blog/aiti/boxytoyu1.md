@@ -9,10 +9,7 @@ areaLabel: 愛知・東海エリア
 thumbnail: voxyback.jpg
 draft: false
 seo:
-  meta_description: |
-    火気厳禁・すぐに換気する
-    新聞紙や布で吸い取り、こすらない
-    フロア下・断熱材まで達すると家庭では取れない
+  meta_description: 愛知県でボクシーの車内に1Lの灯油をこぼしたとき、火気厳禁で換気し、こすらず吸い取る手順と、フロア下まで達した場合の相談目安です。
   noindex: false
 ogp:
   og_type: article

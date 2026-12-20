@@ -6,6 +6,8 @@ region: "hyougo"
 regionFull: "兵庫県"
 areaLabel: "兵庫・近畿エリア"
 thumbnail: "animal_okojo.jpg"
+seo:
+  meta_description: "兵庫県で、3分で完結！シエンタの車内を守る3つの動物侵入対策についてまとめています。原因物の除去と汚染箇所の洗浄を先にする判断です。"
 draft: false
 ---
 

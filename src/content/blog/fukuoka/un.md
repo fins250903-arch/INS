@@ -5,6 +5,8 @@ region: "fukuoka"
 regionFull: "福岡県"
 areaLabel: "福岡・九州エリア"
 thumbnail: "うんち.jpg"
+seo:
+  meta_description: "福岡県で、車でウンチ！？友達の子ども粗相、自動車保険で本当にカバー？についてまとめています。排泄物をこすらず取り、保険の確認まで含めた対処です。"
 draft: false
 categories:
   - "souji"

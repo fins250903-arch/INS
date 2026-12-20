@@ -6,6 +6,8 @@ region: "hyougo"
 regionFull: "兵庫県"
 areaLabel: "兵庫・近畿エリア"
 thumbnail: "voxyback.jpg"
+seo:
+  meta_description: "兵庫県で、２００ｃｃこぼれた灯油の臭いを消す！セレナでできる洗浄術についてまとめています。火気厳禁で換気し、こすらず吸い取る初動と残臭への対応です。"
 draft: false
 ---
 

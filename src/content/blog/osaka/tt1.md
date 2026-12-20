@@ -5,6 +5,8 @@ region: "osaka"
 regionFull: "大阪府"
 areaLabel: "大阪・近畿エリア"
 thumbnail: "touyukoboreta.jpg"
+seo:
+  meta_description: "大阪府で、車内灯油こぼしたSOS！誰か助けて目に染み立ち込める臭気についてまとめています。火気厳禁で換気し、こすらず吸い取る初動と残臭への対応です。"
 draft: false
 categories:
   - "blog"

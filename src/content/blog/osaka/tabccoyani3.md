@@ -6,6 +6,8 @@ region: "osaka"
 regionFull: "大阪府"
 areaLabel: "大阪・近畿エリア"
 thumbnail: "tennjyo.jpg"
+seo:
+  meta_description: "大阪府で、5分で激落ち！車内天井のヤニを真っ白にする3つの時短テクについてまとめています。天井のヤニとタバコ臭を、芳香剤で隠さない落とし方です。"
 draft: false
 ---
 

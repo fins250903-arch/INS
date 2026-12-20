@@ -6,6 +6,8 @@ region: "osaka"
 regionFull: "大阪府"
 areaLabel: "大阪・近畿エリア"
 thumbnail: "usiro.jpg"
+seo:
+  meta_description: "大阪府で、フイットハイブリッド３分で再生100均3つのニオイ消についてまとめています。芳香剤で隠さず、シート奥の汚れから落とす手順です。"
 draft: false
 ---
 

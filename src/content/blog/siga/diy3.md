@@ -5,6 +5,8 @@ region: "siga"
 regionFull: "滋賀県"
 areaLabel: "滋賀・近畿エリア"
 thumbnail: "car_zaseki_pikapika.jpg"
+seo:
+  meta_description: "滋賀県で、車内そうじプロの道具要りませんよ！週末1時間で解決についてまとめています。自宅でできる範囲と、プロへ切り替える境目を整理しています。"
 draft: false
 categories:
   - "seisou"

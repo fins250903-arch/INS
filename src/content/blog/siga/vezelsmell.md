@@ -4,6 +4,8 @@ date: "2026-04-16"
 region: "siga"
 regionFull: "滋賀県"
 areaLabel: "滋賀・近畿エリア"
+seo:
+  meta_description: "滋賀県で、家族に褒められる！ヴェゼルの臭いを5分で消す簡単消臭術3選についてまとめています。芳香剤で隠さず、シート奥の汚れから落とす手順です。"
 draft: false
 categories:
   - "souji"

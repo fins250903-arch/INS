@@ -17,7 +17,7 @@ export const LINE_OFFICIAL_URL = 'https://lin.ee/Xs8Orp2' as const;
  * Last editorial review of shared LP copy (pricing, FAQ, JSON-LD dateModified, 「最終更新」).
  * Bump this when that copy changes. Do not derive it from the build clock.
  */
-export const SITE_CONTENT_UPDATED = '2026-12-11' as const;
+export const SITE_CONTENT_UPDATED = '2026-12-20' as const;
 
 export const BUSINESS_NAME = 'アイエヌエスINS出張車内清掃' as const;
 
@@ -57,8 +57,8 @@ export const TEL_HREF = 'tel:070-8428-0866' as const;
 export const TEL_DISPLAY = '070-8428-0866' as const;
 
 /**
- * Undated antimicrobial line. Still used outside the Osaka hub
- * (other prefecture LPs and blog CTAs). The Osaka hub uses
- * `osaka-antimicrobial-campaign.ts` and hides that offer after 2026-12-31 JST.
+ * Dated antimicrobial line for prefecture LPs outside the Osaka hub.
+ * The Osaka hub uses `osaka-antimicrobial-campaign.ts` and hides that offer
+ * after 2026-12-31 JST. Keep the same deadline wording on both surfaces.
  */
-export const ANTIMICROBIAL_CAMPAIGN_LINE = '今月末まで無料（通常2,000円）' as const;
+export const ANTIMICROBIAL_CAMPAIGN_LINE = '12月31日まで無料（通常2,000円）' as const;

@@ -5,6 +5,8 @@ region: "fukuoka"
 regionFull: "福岡県"
 areaLabel: "福岡・九州エリア"
 thumbnail: "三菱ﾃﾞﾘｶ後ろ席-e1775034106519.jpg"
+seo:
+  meta_description: "福岡県で、【船橋市】三菱デリカD:5海水のベタつきと砂を特殊洗浄で一掃についてまとめています。表面の拭き掃除で終わらせず、くすみや生活汚れを落とす手順です。"
 draft: false
 categories:
   - "tiba"

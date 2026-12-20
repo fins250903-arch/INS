@@ -5,6 +5,8 @@ region: "siga"
 regionFull: "滋賀県"
 areaLabel: "滋賀・近畿エリア"
 thumbnail: "トヨタ・ノア.jpg"
+seo:
+  meta_description: "滋賀県で、【豊田市】トヨタヴォクシー溜まった埃とダニ吸引アレルギー施工についてまとめています。表面の拭き掃除で終わらせず、くすみや生活汚れを落とす手順です。"
 draft: false
 categories:
   - "blog"

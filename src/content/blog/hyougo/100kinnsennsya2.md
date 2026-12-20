@@ -7,6 +7,8 @@ areaLabel: 兵庫・近畿エリア
 thumbnail: /blog-images/25368698.jpg
 images:
   - /blog-images/25368698.jpg
+seo:
+  meta_description: "兵庫県で、100均5品で家族の愛車復活！1週間後の嘔吐臭を消す5手順についてまとめています。こすらず固形分を取り、早めに洗浄する判断の目安です。"
 draft: false
 categories: souji,outo1,
 ---

@@ -13,6 +13,76 @@
   ],
   "rules": [
     {
+      "from": "/touyuo",
+      "to": "/osaka/touyu-kobosi/",
+      "status": 301
+    },
+    {
+      "from": "/touyuo/",
+      "to": "/osaka/touyu-kobosi/",
+      "status": 301
+    },
+    {
+      "from": "/osakatouyu",
+      "to": "/osaka/touyu-kobosi/",
+      "status": 301
+    },
+    {
+      "from": "/osakatouyu/",
+      "to": "/osaka/touyu-kobosi/",
+      "status": 301
+    },
+    {
+      "from": "/osikoo",
+      "to": "/osaka/omorashi/",
+      "status": 301
+    },
+    {
+      "from": "/osikoo/",
+      "to": "/osaka/omorashi/",
+      "status": 301
+    },
+    {
+      "from": "/coffeeo",
+      "to": "/osaka/",
+      "status": 301
+    },
+    {
+      "from": "/coffeeo/",
+      "to": "/osaka/",
+      "status": 301
+    },
+    {
+      "from": "/nioio",
+      "to": "/osaka/shanai-nioi/",
+      "status": 301
+    },
+    {
+      "from": "/nioio/",
+      "to": "/osaka/shanai-nioi/",
+      "status": 301
+    },
+    {
+      "from": "/houkouzaio",
+      "to": "/osaka/",
+      "status": 301
+    },
+    {
+      "from": "/houkouzaio/",
+      "to": "/osaka/",
+      "status": 301
+    },
+    {
+      "from": "/outoseeto",
+      "to": "/kyouto/shanai-outo/",
+      "status": 301
+    },
+    {
+      "from": "/outoseeto/",
+      "to": "/kyouto/shanai-outo/",
+      "status": 301
+    },
+    {
       "from": "/osaka/vomit",
       "to": "/osaka/shanai-outo/",
       "status": 308

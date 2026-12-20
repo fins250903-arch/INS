@@ -137,7 +137,7 @@ export function aioPrimaryLinks(): { href: string; label: string }[] {
 
 function pricingMarkdown(): string[] {
   return [
-    '## 料金（税込。src/data/lp-pricing.ts と同一）',
+    '## 料金（税込）',
     '',
     `料金範囲（priceRange）: ${baseInteriorPriceRange()}`,
     '',
@@ -174,6 +174,8 @@ export function renderLlmsTxt(): string {
     '',
     '> お客様のご自宅・勤務先の駐車場へ専門スタッフが訪問し、シートやフロアを洗浄・消臭する出張車内清掃です。店舗に車を預ける必要はありません。',
     '',
+    `最終更新: ${SITE_CONTENT_UPDATED}`,
+    '',
     `- 電話: ${TEL_DISPLAY}`,
     '- 受付: 365日24時間',
     `- LINE: ${LINE_OFFICIAL_URL}`,
@@ -185,10 +187,23 @@ export function renderLlmsTxt(): string {
     '',
     ...links.map((link) => `- [${link.label}](${link.href})`),
     '',
+    ...latestOsakaBlogLlmsSection(),
+    '',
     ...touyuHokenLlmsSection(),
     ''
   ];
   return lines.join('\n');
+}
+
+/** Newly published Osaka case notes. Titles are the public article names, not file slugs. */
+export function latestOsakaBlogLlmsSection(): string[] {
+  const root = origin();
+  return [
+    '## 新着の大阪ブログ',
+    '',
+    `- [大阪で車内にビールやお酒をこぼしたとき、戻る発酵臭を押し込まない](${root}/blog/osaka/beer-kobosi/)`,
+    `- [大阪で車内に香水や液体の芳香剤をこぼしたとき、強い香りを押し込まない](${root}/blog/osaka/kousui-kobosi/)`
+  ];
 }
 
 /** Pickup pages have no published price. Keep them out of the price table above. */
@@ -254,6 +269,8 @@ export function renderLlmsFullTxt(): string {
     '## 主要ページ',
     '',
     ...aioPrimaryLinks().map((link) => `- [${link.label}](${link.href})`),
+    '',
+    ...latestOsakaBlogLlmsSection(),
     '',
     ...touyuHokenLlmsSection(),
     ''

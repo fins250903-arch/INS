@@ -5,6 +5,8 @@ region: "hyougo"
 regionFull: "兵庫県"
 areaLabel: "兵庫・近畿エリア"
 thumbnail: "kohikobosi2.jpg"
+seo:
+  meta_description: "兵庫県で、100均2品で解決！フリードのコーヒー染みを5分で消す方法についてまとめています。熱を加えず、吸い取りと中和でシミを広げる前に止める手順です。"
 draft: false
 categories:
   - "seisou"

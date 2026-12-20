@@ -5,6 +5,8 @@ region: "hyougo"
 regionFull: "兵庫県"
 areaLabel: "兵庫・近畿エリア"
 thumbnail: "touyukoboreta.jpg"
+seo:
+  meta_description: "兵庫県で、車内灯油こぼしたSOS！その時の対処方法ですについてまとめています。火気厳禁で換気し、こすらず吸い取る初動と残臭への対応です。"
 draft: false
 categories:
   - "seisou"

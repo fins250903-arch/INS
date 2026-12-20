@@ -5,6 +5,8 @@ region: "fukuoka"
 regionFull: "福岡県"
 areaLabel: "福岡・九州エリア"
 thumbnail: "car_zaseki_pikapika.jpg"
+seo:
+  meta_description: "福岡県で、週末1時間！車のシート汚れとニオイを消す5つの簡単ステップについてまとめています。芳香剤で隠さず、シート奥の汚れから落とす手順です。"
 draft: false
 categories:
   - "souji"

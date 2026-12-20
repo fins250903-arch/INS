@@ -5,6 +5,8 @@ region: "hyougo"
 regionFull: "兵庫県"
 areaLabel: "兵庫・近畿エリア"
 thumbnail: "pose_kusai_woman.jpg"
+seo:
+  meta_description: "兵庫県で、トヨタノア車内臭根本解決ガイドについてまとめています。芳香剤で隠さず、シート奥の汚れから落とす手順です。"
 draft: false
 categories:
   - "seisou"

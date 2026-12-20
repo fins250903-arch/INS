@@ -6,6 +6,8 @@ region: "siga"
 regionFull: "滋賀県"
 areaLabel: "滋賀・近畿エリア"
 thumbnail: "voxyback.jpg"
+seo:
+  meta_description: "滋賀県で、1Lこぼれた灯油の臭いを消す！ボクシー専用5分でできる洗浄術についてまとめています。火気厳禁で換気し、こすらず吸い取る初動と残臭への対応です。"
 draft: false
 ---
 

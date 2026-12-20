@@ -5,6 +5,8 @@ region: "fukuoka"
 regionFull: "福岡県"
 areaLabel: "福岡・九州エリア"
 thumbnail: "床水.jpg"
+seo:
+  meta_description: "福岡県で、ニッサン・セレナの水洗いは廃車直結安全清掃3STEPについてまとめています。ホースの丸洗いを避け、水分を管理しながら吸引する手順です。"
 draft: false
 categories:
   - "souji"

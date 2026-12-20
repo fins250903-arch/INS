@@ -6,6 +6,8 @@ region: "fukuoka"
 regionFull: "福岡県"
 areaLabel: "福岡・九州エリア"
 thumbnail: "voxyback.jpg"
+seo:
+  meta_description: "福岡県で、100mlこぼれた灯油の臭いを消す！ボクシー専用5分でできる洗浄術についてまとめています。火気厳禁で換気し、こすらず吸い取る初動と残臭への対応です。"
 draft: false
 ---
 

@@ -6,6 +6,8 @@ region: "hyougo"
 regionFull: "兵庫県"
 areaLabel: "兵庫・近畿エリア"
 thumbnail: "nezumi2.jpg"
+seo:
+  meta_description: "兵庫県で、なんやわからん腐敗臭対応と処理は専門の業者にお任せについてまとめています。原因物の除去と汚染箇所の洗浄を先にする判断です。"
 draft: false
 ---
 

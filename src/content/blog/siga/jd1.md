@@ -5,6 +5,8 @@ region: "siga"
 regionFull: "滋賀県"
 areaLabel: "滋賀・近畿エリア"
 thumbnail: "pose_kusai_woman.jpg"
+seo:
+  meta_description: "滋賀県で、トヨタノア車内臭根本解決ガイドについてまとめています。芳香剤で隠さず、シート奥の汚れから落とす手順です。"
 draft: false
 categories:
   - "seisou"

@@ -6,6 +6,8 @@ region: "osaka"
 regionFull: "大阪府"
 areaLabel: "大阪・近畿エリア"
 thumbnail: "犬.jpg"
+seo:
+  meta_description: "大阪府で、シエンタ救済！大型犬の尿臭を15分で消す3つの自宅洗浄術についてまとめています。毛の除去だけで終わらせず、尿や嘔吐の跡まで洗う考え方です。"
 draft: false
 ---
 

@@ -6,6 +6,8 @@ region: "osaka"
 regionFull: "大阪府"
 areaLabel: "大阪・近畿エリア"
 thumbnail: "/blog-images/times_sienta_4779-scaled.webp"
+seo:
+  meta_description: "大阪府で、【3分で無臭】魚の汁の臭いを家にある2つで消す簡単掃除術についてまとめています。魚の汁やオキアミの臭いを中和し、フロア下まで確認する手順です。"
 draft: false
 ---
 
