@@ -1,4 +1,6 @@
 ---
+import CampaignAwareFaqAnswer from './CampaignAwareFaqAnswer.astro';
+
 interface Props {
   faqs: { q: string; a: string }[];
   regionFull: string;
@@ -16,7 +18,9 @@ const { faqs, regionFull } = Astro.props;
       faqs.map((faq) => (
         <div class="rounded-xl border border-gray-100 overflow-hidden">
           <h3 class="bg-gray-50 px-4 py-3 text-sm font-semibold text-gray-900">{faq.q}</h3>
-          <p class="px-4 py-3 text-sm leading-relaxed text-gray-700">{faq.a}</p>
+          <p class="px-4 py-3 text-sm leading-relaxed text-gray-700">
+            <CampaignAwareFaqAnswer answer={faq.a} />
+          </p>
         </div>
       ))
     }

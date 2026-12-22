@@ -57,8 +57,7 @@ export const TEL_HREF = 'tel:070-8428-0866' as const;
 export const TEL_DISPLAY = '070-8428-0866' as const;
 
 /**
- * Dated antimicrobial line for prefecture LPs outside the Osaka hub.
- * The Osaka hub uses `osaka-antimicrobial-campaign.ts` and hides that offer
- * after 2026-12-31 JST. Keep the same deadline wording on both surfaces.
+ * Dated antimicrobial banner line. Osaka and every other prefecture LP hide
+ * this offer after 2026-12-31 JST through `osaka-antimicrobial-campaign.ts`.
  */
 export const ANTIMICROBIAL_CAMPAIGN_LINE = '12月31日まで無料（通常2,000円）' as const;

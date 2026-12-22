@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Analytics from '../components/Analytics.astro';
 import BaseHead from '../components/BaseHead.astro';
+import OsakaAntimicrobialCampaignExpiry from '../components/OsakaAntimicrobialCampaignExpiry.astro';
 import { canonicalUrl } from '../lib/canonical-url';
 import { buildPageJsonLd } from '../lib/json-ld-site';
 
@@ -62,6 +63,7 @@ const resolvedJsonLd =
 			ogImage={ogImage}
 			ogType={ogType}
 		/>
+		<OsakaAntimicrobialCampaignExpiry />
 		<Analytics />
 	</head>
 	<body class="bg-white">

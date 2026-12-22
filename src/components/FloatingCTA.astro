@@ -1,10 +1,12 @@
 ---
+import { floatingCtaPhoneLabel } from '../data/floating-cta';
+
 interface Props {
-  /** Small label above the phone number. Defaults to the shared emergency label. */
+  /** Optional override. When omitted, the label follows the current path. */
   phoneLabel?: string;
 }
 
-const { phoneLabel = '嘔吐の緊急' } = Astro.props;
+const { phoneLabel = floatingCtaPhoneLabel(Astro.url.pathname) } = Astro.props;
 ---
 
 <div class="fixed bottom-0 left-0 right-0 z-50 md:hidden flex h-16 shadow-[0_-2px_10px_rgba(0,0,0,0.1)]">

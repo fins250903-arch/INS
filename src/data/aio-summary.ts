@@ -4,6 +4,7 @@
  */
 import { LP_FV_BASE_PRICE_LINE, LP_FV_PARTIAL_ENTRY_LINE } from './lp-aio-content';
 import { baseLpFaqs, serviceDefinitionFaq, type LpFaq } from './lp-faqs';
+import { withOsakaAntimicrobialCampaignFaq } from './osaka-antimicrobial-campaign';
 import {
   additionalNotes,
   baseInteriorPriceRange,
@@ -110,7 +111,10 @@ export function aioFaqs(): AioFaq[] {
 }
 
 export function aioFaqEntities(): LpFaq[] {
-  return aioFaqs().map((faq) => ({ q: faq.question, a: faq.answer }));
+  return aioFaqs().map((faq) => ({
+    q: faq.question,
+    a: withOsakaAntimicrobialCampaignFaq(faq.answer)
+  }));
 }
 
 export function aioPrimaryLinks(): { href: string; label: string }[] {

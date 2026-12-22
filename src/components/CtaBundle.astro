@@ -17,8 +17,9 @@ interface Props {
   buttonMain?: string;
   compact?: boolean;
   /**
-   * Osaka hub only. Dated antimicrobial offer, hidden after 2026-12-31 JST
-   * by OsakaAntimicrobialCampaignExpiry. Ignored when benefitHighlight is set.
+   * Dated antimicrobial offer, hidden after 2026-12-31 JST by
+   * OsakaAntimicrobialCampaignExpiry. Ignored when benefitHighlight is set.
+   * Defaults to on so blog and regional CTAs share the same deadline.
    */
   osakaAntimicrobialCampaign?: boolean;
 }
@@ -28,10 +29,9 @@ const {
   benefitBadge = '限定特典',
   benefitHighlight,
   buttonMain = '今すぐ相談！',
-  compact = false,
-  osakaAntimicrobialCampaign = false
+  compact = false
 } = Astro.props;
-const showOsakaAntimicrobial = osakaAntimicrobialCampaign && !benefitHighlight;
+const showOsakaAntimicrobial = !benefitHighlight;
 ---
 <div class={`cta-bundle-box ${compact ? 'cta-bundle-compact' : ''} ${className}`}>
   <div class="cta-attention" data-osaka-antimicrobial={showOsakaAntimicrobial ? 'promo' : undefined}>
@@ -48,13 +48,9 @@ const showOsakaAntimicrobial = osakaAntimicrobialCampaign && !benefitHighlight;
           {benefitHighlight}
           <span class="cta-subtext cta-subtext-line">365日24時間・見積無料</span>
         </>
-      ) : showOsakaAntimicrobial ? (
-        <>
-          {ANTIMICROBIAL_COAT_LABEL} {OSAKA_ANTIMICROBIAL_DEADLINE_LABEL}<span class="cta-highlight">{OSAKA_ANTIMICROBIAL_FREE_LABEL}</span><span class="cta-subtext cta-usual">{OSAKA_ANTIMICROBIAL_USUAL_LABEL}</span>
-        </>
       ) : (
         <>
-          抗菌コート 12月31日まで <span class="cta-highlight">無料</span> <span class="cta-subtext">（通常￥2,000）</span>
+          {ANTIMICROBIAL_COAT_LABEL} {OSAKA_ANTIMICROBIAL_DEADLINE_LABEL}<span class="cta-highlight">{OSAKA_ANTIMICROBIAL_FREE_LABEL}</span><span class="cta-subtext cta-usual">{OSAKA_ANTIMICROBIAL_USUAL_LABEL}</span>
         </>
       )}
     </p>

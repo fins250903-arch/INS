@@ -1,0 +1,22 @@
+---
+import { withOsakaAntimicrobialCampaignFaq } from '../data/osaka-antimicrobial-campaign';
+
+interface Props {
+  answer: string;
+}
+
+const { answer } = Astro.props;
+const campaignAnswer = withOsakaAntimicrobialCampaignFaq(answer);
+const swapped = campaignAnswer !== answer;
+---
+
+{
+  swapped ? (
+    <>
+      <span data-osaka-antimicrobial="campaign">{campaignAnswer}</span>
+      <span data-osaka-antimicrobial="regular">{answer}</span>
+    </>
+  ) : (
+    answer
+  )
+}

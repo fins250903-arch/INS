@@ -1,8 +1,8 @@
 import { basePriceFaqAnswer, pricingOptions } from './lp-pricing';
 
 /**
- * Osaka hub (`/osaka/`, and the `/` document that redirects there) only.
- * Other prefecture LPs use the dated line in `ANTIMICROBIAL_CAMPAIGN_LINE`.
+ * Dated antimicrobial offer shared by the Osaka hub, every other prefecture LP,
+ * keyword LPs, and blog surfaces that mention the free coat.
  *
  * The offer is valid through 2026-12-31 Japan time. The first instant it is
  * over is 2027-01-01 00:00:00+09:00. The browser compares `Date.now()` to this
@@ -39,7 +39,7 @@ export const OSAKA_ANTIMICROBIAL_CAMPAIGN_PRICE =
 export const ANTIMICROBIAL_FAQ_REGULAR_CLAUSE =
   '抗菌コートや地域による出張費も料金表のとおり別途です。' as const;
 
-/** Osaka hub FAQ / JSON-LD replacement while the offer is active. */
+/** FAQ / JSON-LD replacement while the offer is active. */
 export const ANTIMICROBIAL_FAQ_CAMPAIGN_CLAUSE =
   `${ANTIMICROBIAL_COAT_LABEL}はキャンペーン中（${OSAKA_ANTIMICROBIAL_DEADLINE_LABEL}）${OSAKA_ANTIMICROBIAL_FREE_LABEL}です${OSAKA_ANTIMICROBIAL_USUAL_LABEL}。地域による出張費は料金表のとおり別途です。` as const;
 
@@ -55,4 +55,9 @@ export function isOsakaAntimicrobialCampaignOver(nowMs: number): boolean {
 export function withOsakaAntimicrobialCampaignFaq(answer: string): string {
   if (!answer.includes(ANTIMICROBIAL_FAQ_REGULAR_CLAUSE)) return answer;
   return answer.replaceAll(ANTIMICROBIAL_FAQ_REGULAR_CLAUSE, ANTIMICROBIAL_FAQ_CAMPAIGN_CLAUSE);
+}
+
+/** JSON-LD / crawler copy while the offer is still dated as active at build time. */
+export function withOsakaAntimicrobialCampaignFaqs<T extends { a: string }>(faqs: T[]): T[] {
+  return faqs.map((faq) => ({ ...faq, a: withOsakaAntimicrobialCampaignFaq(faq.a) }));
 }

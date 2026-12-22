@@ -19,6 +19,7 @@ import {
 import { resolveBlogSeoMeta } from '../../../lib/blog-seo';
 import { collectLpHeadingLinks, collectRelatedBlogLinks, getBlogTopic, replaceRegionPlaceholder, buildTopicFaqs } from '../../../lib/blog-aio';
 import { resolveStoreLpPath } from '../../../data/region-lp-links';
+import { withOsakaAntimicrobialCampaignFaqs } from '../../../data/osaka-antimicrobial-campaign';
 import { blogCategoryLabel } from '../../../data/blog-category-labels';
 import { SITE_PERSON_NAME, SITE_PERSON_JOB_TITLE } from '../../../data/site';
 
@@ -74,7 +75,7 @@ const blogJsonLd = buildBlogPostJsonLd({
   answer,
   related: [...lpLinks, ...related].map((item) => ({ href: item.href, name: item.label })),
   lpUrl: storePath,
-  faqs,
+  faqs: withOsakaAntimicrobialCampaignFaqs(faqs),
   howtoName: `${topic.label}の応急処置`,
   howtoSteps: topic.bullets
 });

@@ -5,7 +5,7 @@ import Footer from '../components/Footer.astro';
 import FloatingCTA from '../components/FloatingCTA.astro';
 import LandingPage from '../components/LandingPage.astro';
 import { buildRegionFaqs } from '../data/lp-faqs';
-import { withOsakaAntimicrobialCampaignFaq } from '../data/osaka-antimicrobial-campaign';
+import { withOsakaAntimicrobialCampaignFaqs } from '../data/osaka-antimicrobial-campaign';
 import { getCaseStudiesForSlug } from '../data/lp-region-case-studies';
 import { buildLpJsonLd } from '../lib/lp-json-ld';
 import { buildPageJsonLd } from '../lib/json-ld-site';
@@ -74,10 +74,7 @@ const regionFaqs =
   props.mode === 'region'
     ? buildRegionFaqs(props.regionLp.regionName, props.regionLp.regionFull, props.regionLp.slug)
     : undefined;
-const regionFaqsForJsonLd =
-  regionFaqs && props.mode === 'region' && props.regionLp.slug === 'osaka'
-    ? regionFaqs.map((faq) => ({ ...faq, a: withOsakaAntimicrobialCampaignFaq(faq.a) }))
-    : regionFaqs;
+const regionFaqsForJsonLd = regionFaqs ? withOsakaAntimicrobialCampaignFaqs(regionFaqs) : regionFaqs;
 const regionJsonLd =
   props.mode === 'region'
     ? buildLpJsonLd({
