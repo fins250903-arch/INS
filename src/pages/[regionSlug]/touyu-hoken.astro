@@ -269,7 +269,14 @@ const nearbyPages = nearbyTouyuHokenRegions(region.slug).map(touyuHokenNeighborH
       <ul>
         {kobosi && (
           <li>
-            <a href={kobosi}>{region.regionFull}で灯油をこぼした直後のページ</a>
+            {region.slug === 'osaka' ? (
+              <>
+                このページは車両保険を使う場合のお預かり洗浄です。
+                <a href={kobosi}>出張での灯油洗浄はこちら</a>
+              </>
+            ) : (
+              <a href={kobosi}>{region.regionFull}で灯油をこぼした直後のページ</a>
+            )}
           </li>
         )}
         {nearbyKobosi && (
