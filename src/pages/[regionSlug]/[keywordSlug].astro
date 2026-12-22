@@ -131,7 +131,13 @@ const isOsakaVomit = regionSlug === 'osaka' && isVomitKeyword;
 const isOsakaKerosene = regionSlug === 'osaka' && keyword.slug === 'touyu-kobosi';
 const touyuHokenLink =
   keyword.slug === 'touyu-kobosi' && touyuHokenRegion(regionSlug)
-    ? { href: touyuHokenPath(regionSlug), label: `${regionFull}の灯油お預かり洗浄（車両保険の相談）` }
+    ? {
+        href: touyuHokenPath(regionSlug),
+        // Osaka copy distinguishes on-site cleaning from custody. Other prefectures keep the existing label.
+        label: isOsakaKerosene
+          ? '車両保険を使う場合のお預かり洗浄はこちら'
+          : `${regionFull}の灯油お預かり洗浄（車両保険の相談）`
+      }
     : null;
 const isOsakaFocus = isOsakaVomit || isOsakaKerosene;
 /** Osaka keyword LPs have no region-lp serviceAreas; reuse the /osaka/ list. */
@@ -322,9 +328,19 @@ const flowSteps = [
       <aside class="border-b border-amber-200 bg-amber-50" aria-label="灯油のお預かり洗浄">
         <div class="max-w-6xl mx-auto px-6 py-5">
           <p class="text-sm font-bold leading-relaxed text-slate-900 sm:text-base">
-            車を預けて洗う場合は
-            <a href={touyuHokenLink.href} class="text-emerald-800 underline">{touyuHokenLink.label}</a>
-            をご覧ください。補償の承認や費用ゼロは保証しません。
+            {isOsakaKerosene ? (
+              <>
+                このページは出張での灯油洗浄です。
+                <a href={touyuHokenLink.href} class="text-emerald-800 underline">{touyuHokenLink.label}</a>
+                。補償の承認や費用ゼロは保証しません。
+              </>
+            ) : (
+              <>
+                車を預けて洗う場合は
+                <a href={touyuHokenLink.href} class="text-emerald-800 underline">{touyuHokenLink.label}</a>
+                をご覧ください。補償の承認や費用ゼロは保証しません。
+              </>
+            )}
           </p>
         </div>
       </aside>
