@@ -38,6 +38,9 @@ assert.equal(detectTopicId('unknown-slug', '車のシートにお酒をこぼし
 assert.equal(detectTopicId('kousui-kobosi'), 'perfume');
 assert.equal(detectTopicId('unknown-slug', '大阪で車内に香水をこぼした'), 'perfume');
 assert.equal(detectTopicId('unknown-slug', '車 芳香剤 こぼした 臭い 取れない'), 'perfume');
+assert.equal(detectTopicId('sheet-wajimi'), 'wajimi');
+assert.equal(detectTopicId('unknown-slug', '大阪で車のシートに輪ジミが出た'), 'wajimi');
+assert.equal(detectTopicId('unknown-slug', '車 シート 水拭き 輪ジミ 落とし方'), 'wajimi');
 assert.equal(detectTopicId('100kinnkohi'), 'coffee');
 assert.equal(detectTopicId('sakaimilk'), 'milk');
 assert.equal(detectTopicId('nioi1'), 'smell');
@@ -309,6 +312,50 @@ const perfumeChars = perfumeBody
 assert.equal(perfumeChars, 980);
 assert.equal(sitemapLastmod('https://insbs.net/blog/osaka/kousui-kobosi/'), '2026-12-17');
 
+const wajimiFaqs = buildTopicFaqs({ slug: 'sheet-wajimi', regionFull: '大阪府' });
+assert.equal(wajimiFaqs.length, 7);
+assert.equal(wajimiFaqs[0].q, BLOG_TOPIC_FAQ_QUESTIONS.wajimi);
+for (const label of ['何を', 'なぜ', '誰が', 'いつ', 'どこで', 'どのように', 'いくら']) {
+  assert.equal(wajimiFaqs.some((faq) => faq.q.includes(label)), true, label);
+}
+const wajimiPrice = wajimiFaqs.find((faq) => faq.q.includes('いくら'));
+assert.ok(wajimiPrice);
+assert.match(wajimiPrice.a, /24,000円/);
+assert.match(wajimiPrice.a, /18,000円/);
+assert.match(wajimiPrice.a, /嘔吐、うんち/);
+assert.equal(wajimiPrice.a.includes('E-E-A-T'), false);
+const wajimiWho = wajimiFaqs.find((faq) => faq.q.includes('誰が'));
+assert.ok(wajimiWho);
+assert.match(wajimiWho.a, /今井雄策/);
+assert.match(wajimiWho.a, /070-8428-0866/);
+assert.match(wajimiWho.a, /岡山県岡山市南区西市５９１/);
+
+const wajimiBlock = buildAnswerFirstMarkdown({
+  slug: 'sheet-wajimi',
+  title: '大阪で車のシートに輪ジミが出たとき',
+  regionFull: '大阪府',
+  regionSlug: 'osaka'
+});
+assert.ok(wajimiBlock.includes('<!-- aio-answer-first -->'));
+assert.ok(wajimiBlock.includes('## 結論（先に読む）'));
+assert.ok(wajimiBlock.includes('/osaka/#heading-pricing'));
+assert.ok(wajimiBlock.includes('/osaka/#heading-areas'));
+assert.ok(wajimiBlock.includes('輪ジミ'));
+
+const wajimiArticle = fs.readFileSync(new URL('../src/content/blog/osaka/sheet-wajimi.md', import.meta.url), 'utf8');
+assert.match(wajimiArticle, /^---[\s\S]*\ndraft: true\n/);
+assert.equal(wajimiArticle.includes('*'), false);
+assert.equal(wajimiArticle.includes('いかがでしたか'), false);
+assert.equal(wajimiArticle.includes('E-E-A-T'), false);
+const wajimiBody = wajimiArticle.replace(/^---[\s\S]*?---\r?\n/, '');
+const wajimiChars = wajimiBody
+  .replace(/<!--[\s\S]*?-->/g, '')
+  .replace(/^#+\s*/gm, '')
+  .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+  .replace(/[\s\u3000]+/g, '').length;
+assert.equal(wajimiChars >= 930 && wajimiChars <= 1030, true);
+assert.equal(sitemapLastmod('https://insbs.net/blog/osaka/sheet-wajimi/'), undefined);
+
 function articleSentences(markdown: string): string[] {
   const body = markdown.replace(/^---[\s\S]*?---\r?\n/, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
   return body
@@ -320,6 +367,10 @@ function articleSentences(markdown: string): string[] {
 const beerSentences = new Set(articleSentences(beerArticle));
 const sharedSentences = articleSentences(perfumeArticle).filter((sentence) => beerSentences.has(sentence));
 assert.deepEqual(sharedSentences, []);
+const wajimiShared = articleSentences(wajimiArticle).filter(
+  (sentence) => beerSentences.has(sentence) || articleSentences(perfumeArticle).includes(sentence)
+);
+assert.deepEqual(wajimiShared, []);
 assert.equal(sitemapLastmod('https://insbs.net/blog/osaka/childseat-yogore/'), undefined);
 
 for (const question of Object.values(BLOG_TOPIC_FAQ_QUESTIONS)) {
