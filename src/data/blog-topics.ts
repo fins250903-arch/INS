@@ -667,7 +667,7 @@ export const BLOG_TOPICS: Record<BlogTopicId, BlogTopic> = {
     id: 'wajimi',
     label: 'シートの輪ジミ',
     answer:
-      `車のシートに輪ジミが出たときは、輪の内側を濡れタオルでなぞらず、水分を足さないでください。布の奥の皮脂やホコリが乾くときに縁へ寄り、輪だけが残ります。縁が消えない場合は{regionFull}の出張車内清掃（${keiInteriorPriceClause()}）で座面ごと見ます。`,
+      `車のシートに輪ジミが出たら、輪の内側をまた濡らさないこと。水分を足すほど、輪は外へ広がります。布の奥の皮脂やホコリが乾くときに縁へ寄り、輪だけが残ります。縁が消えない場合は{regionFull}の出張車内清掃（${keiInteriorPriceClause()}）で座面ごと見ます。`,
     bullets: [
       '輪の内側を、また濡らさない',
       '乾くときに汚れは縁へ寄る',
