@@ -36,7 +36,7 @@ categories:
 ### 関連する解説
 
 - [愛犬生後3か月ダックの車内おしっこ 完全消臭・シミ抜きガイド](/blog/fukuoka/siko/)
-- [CX-５救済！大型犬の尿臭を15分で消す3つの自宅洗浄術](/blog/fukuoka/dgog2/)
+- [福岡でCX-5救済！大型犬の尿臭を15分で消す3つの自宅洗浄術](/blog/fukuoka/dgog2/)
 - [車でウンチ！？友達の子ども粗相、自動車保険で本当にカバー？](/blog/fukuoka/un/)
 - [車内で嘔吐！](/blog/fukuoka/outo1/)
 <!-- /aio-answer-first -->

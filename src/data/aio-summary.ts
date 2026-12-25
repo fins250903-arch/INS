@@ -2,6 +2,10 @@
  * Human summary (/aio/) and the llms.txt pair. Prices, phone, areas, and FAQ
  * answers are read from the same sources as the landing pages.
  */
+import {
+  antimicrobialOptionListPrice,
+  withAntimicrobialCampaignFaq
+} from './antimicrobial-campaign';
 import { LP_FV_BASE_PRICE_LINE, LP_FV_PARTIAL_ENTRY_LINE } from './lp-aio-content';
 import { baseLpFaqs, serviceDefinitionFaq, type LpFaq } from './lp-faqs';
 import {
@@ -76,7 +80,7 @@ export function aioAreaSentence(): string {
 }
 
 export function aioFaqs(): AioFaq[] {
-  const howMuch = `${LP_FV_BASE_PRICE_LINE}。${LP_FV_PARTIAL_ENTRY_LINE}。料金範囲（priceRange）は${baseInteriorPriceRange()}です。${basePriceFaqAnswer()}`;
+  const howMuch = `${LP_FV_BASE_PRICE_LINE}。${LP_FV_PARTIAL_ENTRY_LINE}。料金範囲（priceRange）は${baseInteriorPriceRange()}です。${withAntimicrobialCampaignFaq(basePriceFaqAnswer())}`;
   return [
     {
       question: '何を（What）：出張車内清掃とは何ですか？',
@@ -158,7 +162,7 @@ function pricingMarkdown(): string[] {
     '',
     '### オプション',
     '',
-    ...pricingOptions.map((row) => `- ${row.label}: ${row.price}`),
+    ...pricingOptions.map((row) => `- ${row.label}: ${antimicrobialOptionListPrice(row.label, row.price)}`),
     '',
     '### 別途お見積り',
     '',

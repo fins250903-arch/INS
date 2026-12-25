@@ -1,0 +1,42 @@
+---
+import {
+  ANTIMICROBIAL_CAMPAIGN_ENDS_AT,
+  ANTIMICROBIAL_FAQ_CAMPAIGN_CLAUSE,
+  ANTIMICROBIAL_FAQ_REGULAR_CLAUSE
+} from '../data/antimicrobial-campaign';
+
+/**
+ * Included once from Layout. Campaign markup stays hidden unless this script
+ * confirms the Japan-time deadline has not passed, so a static build cannot
+ * keep showing "free" after it. `Date.parse` of an offset instant does not
+ * use the visitor's local zone.
+ */
+const endIso = ANTIMICROBIAL_CAMPAIGN_ENDS_AT;
+const campaignClause = ANTIMICROBIAL_FAQ_CAMPAIGN_CLAUSE;
+const regularClause = ANTIMICROBIAL_FAQ_REGULAR_CLAUSE;
+---
+
+<style is:inline>
+  html:not(.antimicrobial-campaign-active) [data-antimicrobial-campaign="promo"],
+  html:not(.antimicrobial-campaign-active) [data-antimicrobial-campaign="campaign"] {
+    display: none !important;
+  }
+  html.antimicrobial-campaign-active [data-antimicrobial-campaign="regular"] {
+    display: none !important;
+  }
+</style>
+<script is:inline define:vars={{ endIso, campaignClause, regularClause }}>
+  (function () {
+    var end = Date.parse(endIso);
+    if (!(Date.now() >= end)) {
+      document.documentElement.classList.add('antimicrobial-campaign-active');
+      return;
+    }
+    var nodes = document.querySelectorAll('script[type="application/ld+json"]');
+    for (var i = 0; i < nodes.length; i++) {
+      var text = nodes[i].textContent || '';
+      if (text.indexOf(campaignClause) === -1) continue;
+      nodes[i].textContent = text.split(campaignClause).join(regularClause);
+    }
+  })();
+</script>

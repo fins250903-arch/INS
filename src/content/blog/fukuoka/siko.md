@@ -35,7 +35,7 @@ categories:
 
 ### 関連する解説
 
-- [CX-５救済！大型犬の尿臭を15分で消す3つの自宅洗浄術](/blog/fukuoka/dgog2/)
+- [福岡でCX-5救済！大型犬の尿臭を15分で消す3つの自宅洗浄術](/blog/fukuoka/dgog2/)
 - [大阪でシエンタ救済！大型犬の尿臭を15分で消す3つの自宅洗浄術](/blog/osaka/gorudendog1/)
 - [大阪で運転席の隙間も5分で無臭！愛犬の嘔吐跡を消す3つの手順](/blog/osaka/pettoouto2/)
 - [犬臭が激減オゾン脱臭でスッキリ車内快適プロ技](/blog/hyougo/ozon1/)
