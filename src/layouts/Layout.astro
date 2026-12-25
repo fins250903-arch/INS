@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Analytics from '../components/Analytics.astro';
+import AntimicrobialCampaignExpiry from '../components/AntimicrobialCampaignExpiry.astro';
 import BaseHead from '../components/BaseHead.astro';
 import { canonicalUrl } from '../lib/canonical-url';
 import { buildPageJsonLd } from '../lib/json-ld-site';
@@ -65,6 +66,7 @@ const resolvedJsonLd =
 		<Analytics />
 	</head>
 	<body class="bg-white">
+		<AntimicrobialCampaignExpiry />
 		<slot />
 	</body>
 </html>

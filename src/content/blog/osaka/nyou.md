@@ -37,7 +37,7 @@ categories:
 ### 関連する解説
 
 - [イタグレの車内　粗相を丸ごと消臭・完全シミ抜きガイド](/blog/osaka/siko/)
-- [CX-５救済！大型犬の尿臭を15分で消す3つの自宅洗浄術](/blog/fukuoka/dgog2/)
+- [福岡でCX-5救済！大型犬の尿臭を15分で消す3つの自宅洗浄術](/blog/fukuoka/dgog2/)
 - [ママ友のヴェルファイアで嘔吐パニック…COOP賠償保険の全記録](/blog/osaka/un/)
 - [車内で嘔吐！でも大丈夫な対応方法](/blog/osaka/outo1/)
 <!-- /aio-answer-first -->

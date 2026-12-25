@@ -22,6 +22,12 @@ import {
   pricingPartialDeodorizeNote,
   pricingSet
 } from '../data/lp-pricing';
+import {
+  ANTIMICROBIAL_CAMPAIGN_PRICE,
+  ANTIMICROBIAL_COAT_LABEL,
+  ANTIMICROBIAL_FAQ_CAMPAIGN_CLAUSE,
+  ANTIMICROBIAL_FAQ_REGULAR_CLAUSE
+} from '../data/antimicrobial-campaign';
 import { GRADE_LINE, TOUYU_HOKEN_REGIONS, touyuHokenPath } from '../data/touyu-hoken';
 import { CONTACT_FORM_PATH, LINE_OFFICIAL_URL, TEL_DISPLAY, TEL_HREF } from '../data/site';
 import { buildAioJsonLd } from '../lib/aio-json-ld';
@@ -113,7 +119,19 @@ const jsonLd = buildAioJsonLd();
         </ul>
         <h3 class="mt-6 text-lg font-bold">オプション</h3>
         <ul class="mt-2 list-disc pl-5 text-sm leading-7">
-          {pricingOptions.map((row) => <li>{row.label}：{row.price}</li>)}
+          {pricingOptions.map((row) =>
+            row.label === ANTIMICROBIAL_COAT_LABEL ? (
+              <li>
+                {row.label}：
+                <span data-antimicrobial-campaign="campaign">{ANTIMICROBIAL_CAMPAIGN_PRICE}</span>
+                <span data-antimicrobial-campaign="regular">{row.price}</span>
+              </li>
+            ) : (
+              <li>
+                {row.label}：{row.price}
+              </li>
+            )
+          )}
         </ul>
         <h3 class="mt-6 text-lg font-bold">別途お見積り</h3>
         <ul class="mt-2 list-disc pl-5 text-sm leading-7">
@@ -143,7 +161,21 @@ const jsonLd = buildAioJsonLd();
             faqs.map((faq) => (
               <div>
                 <h3 class="text-base font-bold">{faq.question}</h3>
-                <p class="mt-2 text-sm leading-relaxed">{faq.answer}</p>
+                <p class="mt-2 text-sm leading-relaxed">
+                  {faq.answer.includes(ANTIMICROBIAL_FAQ_CAMPAIGN_CLAUSE) ? (
+                    <>
+                      <span data-antimicrobial-campaign="campaign">{faq.answer}</span>
+                      <span data-antimicrobial-campaign="regular">
+                        {faq.answer.replaceAll(
+                          ANTIMICROBIAL_FAQ_CAMPAIGN_CLAUSE,
+                          ANTIMICROBIAL_FAQ_REGULAR_CLAUSE
+                        )}
+                      </span>
+                    </>
+                  ) : (
+                    faq.answer
+                  )}
+                </p>
               </div>
             ))
           }

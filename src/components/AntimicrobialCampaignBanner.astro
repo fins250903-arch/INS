@@ -1,5 +1,9 @@
 ---
-import { ANTIMICROBIAL_CAMPAIGN_LINE } from '../data/site';
+import {
+  ANTIMICROBIAL_CAMPAIGN_LINE,
+  ANTIMICROBIAL_CAMPAIGN_OFFER,
+  ANTIMICROBIAL_COAT_LABEL
+} from '../data/antimicrobial-campaign';
 
 interface Props {
   /** Overrides the shared dated line. The Osaka hub passes the same deadline wording. */
@@ -8,9 +12,9 @@ interface Props {
   ariaLabel?: string;
 }
 
-const label = '抗菌コート';
+const label = ANTIMICROBIAL_COAT_LABEL;
 const line = Astro.props.line ?? ANTIMICROBIAL_CAMPAIGN_LINE;
-const ariaLabel = Astro.props.ariaLabel ?? `${label}。${line}`;
+const ariaLabel = Astro.props.ariaLabel ?? ANTIMICROBIAL_CAMPAIGN_OFFER;
 ---
 
 <div

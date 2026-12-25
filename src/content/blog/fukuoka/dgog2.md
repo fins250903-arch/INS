@@ -1,5 +1,5 @@
 ---
-title: CX-５救済！大型犬の尿臭を15分で消す3つの自宅洗浄術
+title: 福岡でCX-5救済！大型犬の尿臭を15分で消す3つの自宅洗浄術
 urlSlug: dgog2
 date: 2026-09-02
 updatedDate: 2026-12-18
@@ -9,10 +9,7 @@ areaLabel: 福岡・九州エリア
 thumbnail: 犬.jpg
 draft: false
 seo:
-  meta_description: |
-    固形分を先に除去し、尿は吸い取る
-    市販スプレーの重ねがけは獣臭を閉じ込める
-    大型犬の尿はシート奥まで体重をかけて吸引する
+  meta_description: "福岡でCX-5の大型犬の尿臭に悩む方向けに、自宅でできるシートとフロアの洗浄手順と、臭いが残るときの相談先をまとめています。"
   noindex: false
 ogp:
   og_type: article
