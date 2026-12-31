@@ -81,6 +81,7 @@ export type BlogTopicId =
   | 'beer'
   | 'perfume'
   | 'wajimi'
+  | 'ink'
   | 'general';
 
 export type LpHeadingLink = {
@@ -707,6 +708,50 @@ export const BLOG_TOPICS: Record<BlogTopicId, BlogTopic> = {
       }
     ]
   },
+  ink: {
+    id: 'ink',
+    label: 'シートのインク・油性ペン',
+    answer:
+      `車のシートにボールペンや油性ペンのインクがついたときは、こすって線を太くしないでください。除光液やアルコールの多用は素材を傷めることがあるので、先に布か革かを見て、目立たない場所で試します。色が残る場合は{regionFull}の出張車内清掃（${keiInteriorPriceClause()}）で座面ごと見ます。`,
+    bullets: [
+      'こすらず、線を太くしない',
+      '除光液やアルコールを、いきなり重ねない',
+      '布か革かを見て、目立たない場所で試す'
+    ],
+    lpHeadings: [H('heading-pricing'), H('heading-areas'), H('heading-compare-outreach')],
+    relatedSlugs: ['100kinnkohi', 'diy3', 'ketsueki-shimi', 'oilwash1'],
+    keywords: ['大阪 車 シート インク', '車 シート ボールペン 落とし方', '車内 油性ペン 汚れ'],
+    faqs: [
+      {
+        q: '何を（What）：シートについたボールペンや油性ペンのインクは、何を見る仕事ですか？',
+        a: '布や革のシートに残ったボールペン、油性ペンの色を、駐車場で座面ごと見る出張の車内清掃です。子どもの落書きや、キャップの外れたペンの相談を扱います。コーヒーの茶色い染みや、血液の赤いシミとは別のテーマです。'
+      },
+      {
+        q: 'なぜ（Why）：車のシートのインクは、なぜこすると線が太くなるのですか？',
+        a: '油性のインクは水に溶けにくく、布の糸のすきまに残りやすいです。ティッシュや指でこすると、色が横へにじみ、線が太く見えます。除光液やアルコールを何度も重ねると、生地の色が抜けたり表面が荒れたりすることがあります。先に素材を見て、目立たない場所で試す、というのが慎重な扱いです。'
+      },
+      {
+        q: '誰が（Who）：シートのインク汚れは、誰が見に来ますか？',
+        a: `${BUSINESS_NAME}の仕事です。${SITE_PERSON_JOB_TITLE}は${SITE_PERSON_NAME}で、専門スタッフがご自宅や勤務先の駐車場へ出ます。本社は${HQ_ADDRESS_LINE}。電話は${TEL_DISPLAY}です。`
+      },
+      {
+        q: 'いつ（When）：インクが残ったシートは、いつ頼めますか？',
+        a: '受付は365日24時間です。見積は無料で、清掃のあいだに立ち会う必要はありません。案内では、作業時間は2時間程で、汚れがひどい場合は4時間くらいかけて洗浄する、とあります。'
+      },
+      {
+        q: 'どこで（Where）：インクの残った車は、どこで洗いますか？',
+        a: '{regionFull}では、ご自宅か勤務先の駐車場が作業場所です。対応する市区は、地区ページの出張対応エリアに載っています。指定エリアの外、主に島しょ部では出張費が加算されます。コインパーキングを使う場合、その料金は別です。'
+      },
+      {
+        q: 'どのように（How）：シートのインク汚れは、どのように頼みますか？',
+        a: `電話 ${TEL_DISPLAY}、または問い合わせフォームです。訪問して現車を確認し、見積もります。了承のあとで作業を始めます。支払いは現金、または銀行振込（先入金のみ）です。`
+      },
+      {
+        q: 'いくら（How much）：シートのインクの車内清掃は、いくらですか？',
+        a: `${keiInteriorPriceClause()}。座席シート単体は${seatOnlyPrice}からです。料金表の加算欄は「嘔吐、うんち」で、インクにこの加算が付くとは書いてありません。革張りは「${additionalNote('革張り')}」です。お見積り後の追加請求はありません。金額は、訪問して現車を見てから出します。`
+      }
+    ]
+  },
   general: {
     id: 'general',
     label: '車内清掃（総合）',
@@ -762,6 +807,7 @@ export const BLOG_TOPIC_FAQ_QUESTIONS: Record<BlogTopicId, string> = {
   beer: '何を（What）：車内にこぼしたビールやお酒は、何を扱う仕事ですか？',
   perfume: '何を（What）：窓を閉めた車に残る香水や芳香剤は、何を吸い上げる仕事ですか？',
   wajimi: '何を（What）：水拭きのあとに残るシートの輪ジミは、何を見る仕事ですか？',
+  ink: '何を（What）：シートについたボールペンや油性ペンのインクは、何を見る仕事ですか？',
   general: '車のシミや臭いが戻るときはどうすればいい？'
 };
 
@@ -879,6 +925,7 @@ export const SLUG_TO_TOPIC: Record<string, BlogTopicId> = {
   'beer-kobosi': 'beer',
   'kousui-kobosi': 'perfume',
   'sheet-wajimi': 'wajimi',
+  'sheet-ink': 'ink',
   '他人の車に嘔吐　個人賠償責任保険で解決できる': 'insurance',
   '車の魚臭さ撃退': 'fish'
 };
@@ -923,6 +970,7 @@ export function detectTopicId(
   if (/ペット|犬|猫/.test(haystack)) return 'pet';
   if (/タバコ|ヤニ/.test(haystack)) return 'tobacco';
   if (/輪ジミ|輪じみ|輪染み/.test(haystack)) return 'wajimi';
+  if (/インク|ボールペン|油性ペン/.test(haystack)) return 'ink';
   if (/雨漏り|水濡れ/.test(haystack)) return 'rain';
   if (/魚|海鮮/.test(haystack)) return 'fish';
   if (/ビール|お酒|日本酒|焼酎|ワイン|麦酒/.test(haystack)) return 'beer';
