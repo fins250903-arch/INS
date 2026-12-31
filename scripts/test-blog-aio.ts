@@ -41,6 +41,9 @@ assert.equal(detectTopicId('unknown-slug', '車 芳香剤 こぼした 臭い �
 assert.equal(detectTopicId('sheet-wajimi'), 'wajimi');
 assert.equal(detectTopicId('unknown-slug', '大阪で車のシートに輪ジミが出た'), 'wajimi');
 assert.equal(detectTopicId('unknown-slug', '車 シート 水拭き 輪ジミ 落とし方'), 'wajimi');
+assert.equal(detectTopicId('sheet-ink'), 'ink');
+assert.equal(detectTopicId('unknown-slug', '大阪で車のシートにボールペンのインクがついた'), 'ink');
+assert.equal(detectTopicId('unknown-slug', '車内 油性ペン 汚れ'), 'ink');
 assert.equal(detectTopicId('100kinnkohi'), 'coffee');
 assert.equal(detectTopicId('sakaimilk'), 'milk');
 assert.equal(detectTopicId('nioi1'), 'smell');
@@ -371,6 +374,58 @@ const wajimiShared = articleSentences(wajimiArticle).filter(
   (sentence) => beerSentences.has(sentence) || articleSentences(perfumeArticle).includes(sentence)
 );
 assert.deepEqual(wajimiShared, []);
+
+const inkFaqs = buildTopicFaqs({ slug: 'sheet-ink', regionFull: '大阪府' });
+assert.equal(inkFaqs.length, 7);
+assert.equal(inkFaqs[0].q, BLOG_TOPIC_FAQ_QUESTIONS.ink);
+for (const label of ['何を', 'なぜ', '誰が', 'いつ', 'どこで', 'どのように', 'いくら']) {
+  assert.equal(inkFaqs.some((faq) => faq.q.includes(label)), true, label);
+}
+const inkPrice = inkFaqs.find((faq) => faq.q.includes('いくら'));
+assert.ok(inkPrice);
+assert.match(inkPrice.a, /24,000円/);
+assert.match(inkPrice.a, /18,000円/);
+assert.match(inkPrice.a, /嘔吐、うんち/);
+assert.equal(inkPrice.a.includes('E-E-A-T'), false);
+const inkWho = inkFaqs.find((faq) => faq.q.includes('誰が'));
+assert.ok(inkWho);
+assert.match(inkWho.a, /今井雄策/);
+assert.match(inkWho.a, /070-8428-0866/);
+assert.match(inkWho.a, /岡山県岡山市南区西市５９１/);
+
+const inkBlock = buildAnswerFirstMarkdown({
+  slug: 'sheet-ink',
+  title: '大阪で車のシートにボールペンのインクがついたとき',
+  regionFull: '大阪府',
+  regionSlug: 'osaka'
+});
+assert.ok(inkBlock.includes('<!-- aio-answer-first -->'));
+assert.ok(inkBlock.includes('## 結論（先に読む）'));
+assert.ok(inkBlock.includes('/osaka/#heading-pricing'));
+assert.ok(inkBlock.includes('/osaka/#heading-areas'));
+assert.ok(inkBlock.includes('インク'));
+
+const inkArticle = fs.readFileSync(new URL('../src/content/blog/osaka/sheet-ink.md', import.meta.url), 'utf8');
+assert.match(inkArticle, /^---[\s\S]*\ndraft: true\n/);
+assert.equal(inkArticle.includes('*'), false);
+assert.equal(inkArticle.includes('いかがでしたか'), false);
+assert.equal(inkArticle.includes('E-E-A-T'), false);
+const inkBody = inkArticle.replace(/^---[\s\S]*?---\r?\n/, '');
+const inkChars = inkBody
+  .replace(/<!--[\s\S]*?-->/g, '')
+  .replace(/^#+\s*/gm, '')
+  .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+  .replace(/[\s\u3000]+/g, '').length;
+assert.equal(inkChars >= 930 && inkChars <= 1030, true);
+assert.equal(sitemapLastmod('https://insbs.net/blog/osaka/sheet-ink/'), undefined);
+const inkShared = articleSentences(inkArticle).filter(
+  (sentence) =>
+    beerSentences.has(sentence) ||
+    articleSentences(perfumeArticle).includes(sentence) ||
+    articleSentences(wajimiArticle).includes(sentence) ||
+    articleSentences(hairArticle).includes(sentence)
+);
+assert.deepEqual(inkShared, []);
 assert.equal(sitemapLastmod('https://insbs.net/blog/osaka/childseat-yogore/'), undefined);
 
 for (const question of Object.values(BLOG_TOPIC_FAQ_QUESTIONS)) {
